@@ -15871,11 +15871,10 @@ const supportInstance = String(process.env.EVOLUTION_INSTANCE || '').trim();
 const supportInstancePath = encodeURIComponent(supportInstance);
 // Grupos de motoboys no WhatsApp por cidade. Conchal e o grupo configurado no painel;
 // Aguai, Engenheiro Coelho e Araras sao achados pelo convite (o numero do bot precisa estar neles).
-// Araras: sem WHATSAPP_INVITE_ARARAS configurado, os avisos de Araras so nao vao para o WhatsApp.
 const WHATSAPP_CITY_GROUP_INVITES = {
   aguai: String(process.env.WHATSAPP_INVITE_AGUAI || 'J158HwE8CqTBxl2sED0p9h').trim(),
   engenheiro_coelho: String(process.env.WHATSAPP_INVITE_ENGENHEIRO_COELHO || 'CSWASGndxeDGNzulpsks2Y').trim(),
-  araras: String(process.env.WHATSAPP_INVITE_ARARAS || '').trim()
+  araras: String(process.env.WHATSAPP_INVITE_ARARAS || 'CMtx4ftpfuHGYE1JuME2oX').trim()
 };
 const whatsappCityGroups = new Map();
 async function whatsappGroupFor(city, settings = {}) {
