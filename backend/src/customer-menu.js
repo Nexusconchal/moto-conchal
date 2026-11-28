@@ -1,3 +1,4 @@
+import { SERVED_CITIES } from './served-cities.js';
 import crypto from 'node:crypto';
 
 // Funcoes do menu do cliente: lista publica de motoboys e programa "Indique e ganhe".
@@ -30,7 +31,7 @@ export function publicDriverCard(cpf, data = {}, presence = {}) {
     media,
     avaliacoes: total,
     online: presence.available === true,
-    cidades: ['conchal', 'aguai', 'engenheiro_coelho'].filter((city) => city === 'conchal' ? cidades.conchal !== false : cidades[city] === true)
+    cidades: SERVED_CITIES.filter((city) => city === 'conchal' ? cidades.conchal !== false : cidades[city] === true)
   };
 }
 

@@ -560,7 +560,7 @@
       }
       .city-options {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
       }
       .city-option {
@@ -740,7 +740,7 @@
       .driver-tags { margin-top: 2px; }
       .driver-tags span { background: #1a1c22; border-color: var(--driver-line); color: #d7d9df; }
       .city-selector { padding: 16px; border: 1px solid var(--driver-line); border-radius: 16px; background: var(--driver-surface); }
-      .city-options { grid-template-columns: repeat(3, 1fr); }
+      .city-options { grid-template-columns: repeat(2, 1fr); }
       .city-option { background: #181a20; border-color: var(--driver-line); }
       .driver-home-title { display: flex; align-items: end; justify-content: space-between; gap: 12px; }
       .driver-home-title h2 { font-size: 1.25rem; }
@@ -964,6 +964,7 @@
             <button type="button" class="ok" data-grupo-cidade="conchal">Grupo de Conchal</button>
             <button type="button" class="ok" data-grupo-cidade="aguai">Grupo de Aguaí</button>
             <button type="button" class="ok" data-grupo-cidade="engenheiro_coelho">Grupo de Engenheiro Coelho</button>
+            <button type="button" class="ok" data-grupo-cidade="araras">Grupo de Araras</button>
           </div>
           <p class="access-code-note">Depois que o dono liberar, é só abrir o app: ele entra sozinho.</p>
         </div>
@@ -1064,6 +1065,7 @@
           <button type="button" class="secondary" data-telegram-cidade="conchal">Conchal</button>
           <button type="button" class="secondary" data-telegram-cidade="aguai">Aguaí</button>
           <button type="button" class="secondary" data-telegram-cidade="engenheiro_coelho">Engenheiro Coelho</button>
+          <button type="button" class="secondary" data-telegram-cidade="araras">Araras</button>
         </div
         ><button id="btn-push-device" class="secondary" type="button">
           Ativar notificacoes neste aparelho</button
@@ -1091,11 +1093,11 @@
     <script src="./motoboy-call-alerts.js?v=4"></script>
     <script src="./ride-call-ui.js?v=2"></script>
     <script src="./ride-chat.js?v=236"></script>
-    <script src="./motoboy-avisos.js?v=5"></script>
+    <script src="./motoboy-avisos.js?v=6"></script>
     <script src="./motoboy-tela-acesa.js?v=1" defer></script>
     <script src="./motoboy-nav.js?v=curvas-1" defer></script>
-    <script src="./motoboy-home.js?v=9" defer></script>
-    <script src="./motoboy-food.js?v=9-cancelada"></script>
+    <script src="./motoboy-home.js?v=10" defer></script>
+    <script src="./motoboy-food.js?v=10-araras"></script>
     <script src="./motoboy-perfil.js?v=1"></script>
     <script src="./motoboy-ganhos.js?v=1"></script>
     <script type="module">
@@ -1103,24 +1105,27 @@
           conchal: true,
           aguai: false,
           engenheiro_coelho: false,
+          araras: false,
         },
         cidadesCarregadasCpf = "";
       // A cidade vem do GPS: so uma fica verde e o motoboy recebe servicos so dela.
       let cidadeGpsLabel = "";
-      const NOMES_CIDADES = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Eng. Coelho" };
+      const NOMES_CIDADES = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Eng. Coelho", araras: "Araras" };
+      const CIDADES_FORA = { conchal: false, aguai: false, engenheiro_coelho: false, araras: false };
       function normalizarCidadesAtivas(value) {
         const cidades = {
           conchal: value?.conchal === true,
           aguai: value?.aguai === true,
           engenheiro_coelho: value?.engenheiro_coelho === true,
+          araras: value?.araras === true,
         };
-        // Sem informacao do servidor: Conchal. Tudo falso vindo do servidor = fora da area (ex.: Araras).
+        // Sem informacao do servidor: Conchal. Tudo falso vindo do servidor = fora da area (ex.: Limeira).
         if (!value || typeof value !== "object") cidades.conchal = true;
         return cidades;
       }
       function nomesCidadesAtivas() {
         const nomes = Object.keys(NOMES_CIDADES).filter((cidade) => cidadesAtivas[cidade]).map((cidade) => NOMES_CIDADES[cidade]).join(", ");
-        // GPS fora de Conchal, Aguai e Eng. Coelho (ex.: Araras): nao recebe chamadas.
+        // GPS fora de Conchal, Aguai, Eng. Coelho e Araras (ex.: Limeira): nao recebe chamadas.
         return nomes || "Fora da área atendida";
       }
       function montarSeletorCidades() {
@@ -1129,7 +1134,7 @@
         if (!perfil) return;
         perfil.insertAdjacentHTML(
           "afterend",
-          '<div id="cidadeCorridas" class="city-selector"><div class="city-selector-head"><strong>Sua cidade pelo GPS</strong><span id="cidadeGpsInfo">Fique Disponível para confirmar</span></div><div class="city-options"><label class="city-option"><span>Conchal</span><input id="cidade-conchal" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label><label class="city-option"><span>Aguaí</span><input id="cidade-aguai" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label><label class="city-option"><span>Eng. Coelho</span><input id="cidade-engenheiro-coelho" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label></div></div>',
+          '<div id="cidadeCorridas" class="city-selector"><div class="city-selector-head"><strong>Sua cidade pelo GPS</strong><span id="cidadeGpsInfo">Fique Disponível para confirmar</span></div><div class="city-options"><label class="city-option"><span>Conchal</span><input id="cidade-conchal" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label><label class="city-option"><span>Aguaí</span><input id="cidade-aguai" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label><label class="city-option"><span>Eng. Coelho</span><input id="cidade-engenheiro-coelho" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label><label class="city-option"><span>Araras</span><input id="cidade-araras" type="checkbox" disabled><span class="city-switch" aria-hidden="true"></span></label></div></div>',
         );
         renderCidadesAtivas();
       }
@@ -1145,6 +1150,8 @@
         if (aguai) aguai.checked = !!cidadesAtivas.aguai;
         if (engenheiroCoelho)
           engenheiroCoelho.checked = !!cidadesAtivas.engenheiro_coelho;
+        const araras = document.getElementById("cidade-araras");
+        if (araras) araras.checked = !!cidadesAtivas.araras;
         if (info) info.textContent = cidadeGpsLabel ? `Você está em ${nomesCidadesAtivas()}` : "Fique Disponível para confirmar";
         window.MotoHome?.atualizar();
       }
@@ -1176,7 +1183,7 @@
           if (!r.ok && d.error === "fora_da_area") {
             // Saiu da area atendida: para de mostrar e aceitar chamadas da cidade antiga.
             const mudou = Object.values(cidadesAtivas).some(Boolean);
-            cidadesAtivas = { conchal: false, aguai: false, engenheiro_coelho: false };
+            cidadesAtivas = { ...CIDADES_FORA };
             cidadeGpsLabel = "Fora da área atendida";
             cidadesCarregadasCpf = motoboyCpf;
             renderCidadesAtivas();
@@ -1363,6 +1370,7 @@
         conchal: "https://chat.whatsapp.com/HNDcqL2PZEl3KScGrhnigd",
         aguai: "https://chat.whatsapp.com/J158HwE8CqTBxl2sED0p9h",
         engenheiro_coelho: "https://chat.whatsapp.com/CSWASGndxeDGNzulpsks2Y",
+        araras: "", // grupo de Araras ainda nao criado: o botao aparece como "em breve"
       };
       const btnGrupoCidade = document.getElementById("btnGrupoCidade"),
         gruposCidade = document.getElementById("gruposCidade");
@@ -1553,6 +1561,7 @@
         if (c.regiaoEntrega === "martinho_prado") return "Martinho Prado, Mogi Guaçu";
         if (c.cidadeOperacao === "aguai") return "Aguaí";
         if (c.cidadeOperacao === "engenheiro_coelho") return "Engenheiro Coelho";
+        if (c.cidadeOperacao === "araras") return "Araras";
         return "Conchal";
       }
       // Para o motoboy so aparece o que ele ganha (o valor cobrado do cliente fica no app do
@@ -1569,7 +1578,7 @@
           criadaMs = buscaDesdeMs(c),
           paradas = Number(c.paradas || 1),
           loteNota = entrega && c.entregaNaNota === true,
-          cidade = c.cidadeOperacao === "aguai" ? "Aguaí" : c.cidadeOperacao === "engenheiro_coelho" ? "Eng. Coelho" : "Conchal",
+          cidade = cidadeServico(c),
           pontos = pontosServico(c);
         if (loteNota)
           pontos.destino = {
@@ -2433,7 +2442,7 @@
             avisos: () => (document.getElementById("avisosMotoboy") || $("btn-push-device"))?.scrollIntoView({ behavior: "smooth", block: "start" }),
             indicar: () => {
               const msg =
-                "Quer trabalhar no Nexus MotoJa em Conchal, Aguaí ou Engenheiro Coelho? Cadastre-se como motoboy pelo app: https://nexusmotoja.com.br/motoboy.html";
+                "Quer trabalhar no Nexus MotoJa em Conchal, Aguaí, Engenheiro Coelho ou Araras? Cadastre-se como motoboy pelo app: https://nexusmotoja.com.br/motoboy.html";
               location.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
             },
           });
@@ -2575,18 +2584,13 @@
           return `<p><strong>Servico exclusivo:</strong> Motoboy reservado para ${c.empresa || "empresa"}</p><p><strong>Empresa:</strong> ${c.empresa || "-"}</p><p><strong>Você recebe:</strong> ${moeda(ganhoMotoboy(c.valor, c))}</p><p><strong>Horario:</strong> ${c.horario || c.periodo || "A combinar com o suporte MotoJa"}</p><p class="muted">Aceite somente se voce combinou essa escala com o suporte MotoJa.</p>`;
         if (modoEntrega() || c.tipo === "entrega_empresarial")
           return `${c.entregaNaNota ? `<p class="warn"><strong>Lote de ${Number(c.paradas || 1)} entregas — endereços nas notas.</strong> Um motoboy retira todos os pedidos. Finalize após entregar o lote inteiro.</p>` : ""}<p><strong>Empresa:</strong> ${c.empresa || "-"}</p><p><strong>Responsavel:</strong> ${c.responsavel || "-"}</p><p><strong>Tipo:</strong> ${c.tipoEntrega || "Delivery / encomendas"}</p><p><strong>Retirada:</strong> ${c.retirada || "-"}</p><p><strong>Entrega:</strong> ${c.entrega || "-"}</p>${Array.isArray(c.pontosExtras) && c.pontosExtras.length ? `<p><strong>Pontos extras:</strong><br>${c.pontosExtras.map((p) => `${p.ordem || ""}. ${p.digitado || "-"}${p.recebedor ? `<br>Recebe: ${p.recebedor}` : ""}${p.telefoneRecebedor ? `<br>WhatsApp: ${p.telefoneRecebedor}` : ""}${p.mapa ? `<br><a href="${p.mapa}" target="_blank">Abrir ponto no mapa</a>` : ""}`).join("<br><br>")}</p>` : c.enderecosExtras ? `<p><strong>Pontos extras:</strong><br>${String(c.enderecosExtras).replace(/\n/g, "<br>")}</p>` : ""}<p class="muted"><strong>Encontrado:</strong> ${c.entregaEncontrada || c.entrega || "-"}</p>${c.recebedor ? `<p><strong>Recebedor:</strong> ${c.recebedor}</p>` : ""}${c.telefoneRecebedor ? `<p><strong>WhatsApp recebedor:</strong> ${c.telefoneRecebedor}</p>` : ""}${c.dadosNaNota ? '<p class="warn"><strong>Dados do cliente:</strong> conferir na nota impressa.</p>' : ""}<p><strong>WhatsApp empresa:</strong> ${telefoneCliente(c) || "-"}</p><p><strong>Paradas:</strong> ${c.paradas || 1}</p>${c.descricao ? `<p><strong>Pedido:</strong> ${c.descricao}</p>` : ""}<p><strong>Distancia:</strong> ${c.entregaNaNota ? "Rota nas notas" : `${String(c.km || "-").replace(".", ",")} km`}</p>${c.observacao ? `<p><strong>Obs:</strong> ${c.observacao}</p>` : ""}<p><strong>Você recebe:</strong> ${moeda(ganhoMotoboy(c.valor, c))}</p>`;
-        const cidadeCorrida =
-          c.cidadeOperacao === "aguai"
-            ? "Aguaí"
-            : c.cidadeOperacao === "engenheiro_coelho"
-              ? "Engenheiro Coelho"
-              : "Conchal";
+        const cidadeCorrida = c.cidadeOperacao === "engenheiro_coelho" ? "Engenheiro Coelho" : cidadeServico(c);
         if (entregaAvulsa(c))
           return `<span class="tag-entrega-avulsa">ENTREGA AVULSA</span><p><strong>Cidade:</strong> ${cidadeCorrida}</p><p><strong>O que levar:</strong> ${c.itemEntrega || "-"}</p><p><strong>Buscar em:</strong> ${c.origem || "-"}</p><p><strong>Entregar em:</strong> ${c.destino || "-"}</p><p class="muted"><strong>Encontrado:</strong> ${c.destinoEncontrado || c.destino || "-"}</p><p><strong>Quem recebe:</strong> ${c.nomeRecebedor || "-"}</p>${c.telefoneRecebedor ? `<p><strong>WhatsApp de quem recebe:</strong> ${c.telefoneRecebedor}</p>` : ""}${c.observacaoEntrega ? `<p><strong>Obs:</strong> ${c.observacaoEntrega}</p>` : ""}<p><strong>WhatsApp de quem pediu:</strong> ${telefoneCliente(c) || "-"}</p><p><strong>Distancia:</strong> ${String(c.km || "-").replace(".", ",")} km</p><p><strong>Você recebe:</strong> ${moeda(ganhoMotoboy(c.valor, c))}</p><p class="warn"><strong>Para finalizar, peca o codigo de 4 numeros para quem receber.</strong></p>`;
         return `<p><strong>Cidade:</strong> ${cidadeCorrida}</p><p><strong>Origem:</strong> ${c.origem || "-"}</p><p><strong>Destino:</strong> ${c.destino || "-"}</p><p class="muted"><strong>Encontrado:</strong> ${c.destinoEncontrado || c.destino || "-"}</p><p><strong>WhatsApp cliente:</strong> ${telefoneCliente(c) || "-"}</p><p><strong>Distancia:</strong> ${String(c.km || "-").replace(".", ",")} km</p><p><strong>Você recebe:</strong> ${moeda(ganhoMotoboy(c.valor, c))}</p>`;
       }
       function cidadeServico(c) {
-        return c.cidadeOperacao === "aguai" ? "Aguaí" : c.cidadeOperacao === "engenheiro_coelho" ? "Eng. Coelho" : "Conchal";
+        return NOMES_CIDADES[c.cidadeOperacao] || "Conchal";
       }
       function paradasServico(c, extras) {
         return `<div class="job-stops"><div class="job-st"><b>${escSeguro(extras.coleta.titulo)}</b>${extras.coleta.sub ? `<span>${escSeguro(extras.coleta.sub)}</span>` : ""}</div><div class="job-st fim"><b>${escSeguro(extras.destino.titulo)}</b>${extras.destino.sub ? `<span>${escSeguro(extras.destino.sub)}</span>` : ""}</div></div>`;
@@ -4051,6 +4055,7 @@
           conchal: "https://t.me/+M49aycYVf_kyZjUx",
           aguai: "https://t.me/+-4wK_5c2Rks3OTMx",
           engenheiro_coelho: "https://t.me/+hxfRgsNR1VcxYzVh",
+          araras: "", // grupo de Araras ainda nao criado: o botao aparece como "em breve"
         };
         // O motoboy escolhe o grupo da cidade dele; a cidade do GPS aparece marcada.
         const gruposTelegram = $("gruposTelegram");
@@ -4062,11 +4067,12 @@
             const cidade = botao.dataset.telegramCidade;
             botao.textContent = NOMES_CIDADES[cidade] === "Eng. Coelho" ? "Engenheiro Coelho" : NOMES_CIDADES[cidade];
             if (cidadesAtivas[cidade] && cidadeGpsLabel) botao.textContent += " (sua cidade pelo GPS)";
+            if (!GRUPOS_TELEGRAM_CIDADE[cidade]) { botao.disabled = true; botao.textContent += " (em breve)"; }
           });
         };
         gruposTelegram.querySelectorAll("[data-telegram-cidade]").forEach((botao) => {
           // Open directly in the click gesture; joining must not depend on an API request.
-          botao.onclick = () => { location.href = GRUPOS_TELEGRAM_CIDADE[botao.dataset.telegramCidade]; };
+          botao.onclick = () => { const link = GRUPOS_TELEGRAM_CIDADE[botao.dataset.telegramCidade]; if (link) location.href = link; };
         });
         const sair = $("sair-conta");
         if (sair)

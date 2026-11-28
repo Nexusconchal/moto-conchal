@@ -1,0 +1,1647 @@
+"ARR 428"||4472,-14684
+ARR 010 José Baggio Primo||6527,-19976
+ARR 020 Doutor Fábio da Silva Prado||11402,-9193
+ARR 020 Estrada Municipal Dr Fabio da Silva Prado||12023,-7583
+ARR 035||-8773,-18746
+ARR 040||-9164,-19618
+ARR 118||2771,-9367
+ARR 122||-3204,-9806
+ARR 132||5057,-15169
+ARR 134 Vicente Malvestiti||-7394,-15071
+ARR 138 - "Durval Bonato"||-7832,-12829
+ARR 142||-11655,-19324
+ARR 160||5379,-29220
+ARR 178||2512,-28225
+ARR 210 "Antônio da Silva"||10088,-8314
+ARR 235 Giorgina Assunção Castro||2166,-12493
+ARR 281 Armando Sanfelice||-9068,-11518
+ARR 283 - Agostinho Buschinelli||-10633,-24378
+ARR 293||-10181,-14698
+ARR 314||5819,-7183
+ARR 323 - "Estrada Municipal Mario Privatti"||8324,-20484
+ARR 323 - Estrada Municipal Mario Privatti||7057,-22120
+ARR 336 - Oswaldo Salvador Baggio||3566,-18681
+ARR 336 Oswaldo Salvador Baggio||4025,-21584
+ARR 342||-7056,-10662
+ARR 347 Narciso Ometto||22,-25079
+ARR 352||-12059,-13133
+ARR 369||-10401,-19829
+ARR 380||-5036,-29358
+ARR 382||-8523,-26479
+ARR 421||6742,-23494
+ARR 423 "José Gonçalves Castro"||4998,-22075
+ARR 433 Helena da Conceição Cason Chignolli||2270,-19369
+ARR 435||1941,-6312
+ARR 436 Avenida João Rossi||-1323,-18602
+ARR 439||427,-13178
+ARR 440 José Estevan Zurita||469,-17211
+ARR 443|ARR 443|-165,-5038
+ARR 444||-1025,-14442
+ARR 457||-11395,-22722
+ARR 466||-6725,-23217
+ARR 468 César Ziani||-6006,-23855
+ARR 476||-8470,-6554
+ARR 478||-7811,-28815
+ARR 490||-11949,-9570
+ARR 495 Luiz Buzolin||7160,-30691
+ARR-040||-9273,-16639
+ARR-364||-10399,-18046
+AVENIDA HEYDER LÉO CAMARGO PRETO||-5178,-21126
+AVENIDA NELLY FRANCHINE VIEL||-6464,-22157
+Acesso Araguaia||6313,-5867
+Acompanha os ranchos de pescaria||10935,-8331
+Alameda Amarílis||-1641,-20456
+Alameda Açaí||-1890,-20467
+Alameda Begônias||-1626,-20255
+Alameda Cerejeiras||-1866,-20266
+Alameda Dália||-1856,-20407
+Alameda Estrelícia||-1690,-20060
+Alameda Gérbera||-1828,-20209
+Alameda Hibiscos||-1813,-20076
+Alameda Indaiá||-1807,-20147
+Alameda Jamim||-1641,-20456
+Alameda Jataí||-1903,-20531
+Alameda Margarida||-1669,-20324
+Alameda Pinheiros||-1859,-20338
+Alameda Pitangueiras||-1620,-20189
+Alameda Prímula||-1644,-20391
+Alameda Resedá||-1637,-20521
+Alameda Sapucaia||-1637,-20125
+Alameda das Marias||-3603,-24668
+Auto Posto 7 Araras Norte||-7965,-22843
+Auto Posto 7 Araras Sul||-8105,-23025
+Avenida Antônia Maria Milanello||-5415,-22017
+Avenida Antônio Aparecido Ortiz|Avenida C|-4186,-25339
+Avenida Antônio Michelo||-4132,-25048
+Avenida Antônio Pedro|Rua Pedro Della Coletta|-4618,-19312
+Avenida Antônio Prudente|Rua Hercules Florence;Avenida Carlos Chagas|-4172,-21097
+Avenida Antônio Remédio||-2162,-24737
+Avenida Arnaldo Mazon|Avenida das Acácias|-4171,-23643
+Avenida Augusta Viola da Costa|Avenida Orfeu Manenti;Rua do Estudante|-2881,-18506
+Avenida A||-343,-18630
+Avenida Brasil|Rua dos Topazios;Rua Carolina Augusta|-3506,-23427
+Avenida Camille Flammarion||-3930,-21257
+Avenida Capitão Arthur dos Santos|Rua José Marangoni;Rua Pedro Pessoto|-2480,-21572
+Avenida Carlos Chagas|Avenida José Ometto;Avenida Antônio Prudente;Rua José Bressan;Rua Joaquim Leite;Avenida David Nasser|-4046,-21267
+Avenida Carlos Zucchini|Avenida Carlos Zuchini|-85,-21593
+Avenida Carola|Rua Carola;Rua Benedito de Rossi Bolli;Rua Carmen Marquezani Ferreira da Silva|-3463,-18645
+Avenida Cesário Coimbra||-2732,-23069
+Avenida Clementino Dalla Costa|Rua São Joaquim|-3381,-22220
+Avenida Condessa Alvares Penteado||-2627,-23267
+Avenida David Nasser|Avenida José Ometto;Avenida Carlos Chagas|-4213,-21176
+Avenida Deputado Emílio Carlos||-583,-22177
+Avenida Dona Maria Dela Coleta||-3415,-19837
+Avenida Dona Renata|Rua Fioravante Daltro;Rua Condessa Alvares;Rua Jeremias Geromel;Rua Nunes Machado;Rua Peru;Rua Paul Harris;Rua Natal|-2048,-22200
+Avenida Doutor Olindo Russolo||-4472,-19882
+Avenida Dênis Adriano da Silva||-3577,-17181
+Avenida Ernani Lacerda Oliveira||-1456,-24135
+Avenida Ernâni Lacerda de Oliveira||-1764,-23856
+Avenida Fabio da Silva Padro|Rua Frei Galvão|-2160,-21805
+Avenida Ferdinando Pietro Pavan||-3264,-17806
+Avenida Flamboyant||-4252,-24123
+Avenida Francisco Baraldi||396,-20211
+Avenida Francisco Borges|Rua Leonildo e de Oliveira;Rua Carlina Picolo dos Passos|-4513,-19551
+Avenida Fábio da Silva Prado||-1343,-21198
+Avenida Godoffredo Teixeira da Silva||-4005,-20935
+Avenida Godofredo Teixeira da Silva Telles|Avenida Godoffredo Teixeira da Silva|-4893,-19793
+Avenida Goffredo Teixeira da Silva Telles||-4542,-20474
+Avenida Governador Garcês||-3692,-22797
+Avenida Guerino Turatti||-4610,-23991
+Avenida Henrique Volpe||-639,-20487
+Avenida Heyder Léo Camargo Preto||-5486,-21311
+Avenida Horácio Krespichi||-2835,-20958
+Avenida Humberto Bolognesi Netto|Avenida Humberto Bolognesi Neto|-804,-22501
+Avenida Ignácio Zurita Neto|Rua 10;Rua Dez;Rua Tapajós;Avenida Horacio Krepschi;Rua João Crspschi;Rua Tapajos|-2952,-21326
+Avenida Industrial|Avenida dos Ipes;Rua das Tulipas;Avenida das Acacias|-3562,-23753
+Avenida Irineu Cabonezi||-70,-18750
+Avenida Irineu Carrocci|Rua Irineu Carrocci|-2279,-17439
+Avenida Jeronymo Ometto|Rua Maceio|-1927,-24518
+Avenida Jorge Orfali|Rua Julia Luiz Ruete|-4440,-20004
+Avenida José Favaro||-2942,-25838
+Avenida José Marques da Silva||-3429,-20712
+Avenida José Nicolau Filho||-5177,-21216
+Avenida José Ometto|Rua Julieta Camargo|-7349,-20348
+Avenida José Pavan|Rua Loreto;Rua Paulo Pascotti;Avenida José Pavan;Rua José Luiz Melari|-3433,-19543
+Avenida José Severino Sobrinho|Rua São Joaquim;Rua São Paulo|-3284,-22087
+Avenida João Alfredo Graf|Rua José Sorrosal;Rua 5;Rua Cinco;Rua Leopoldo Mazon Netto;Rua Laerte Tognasca|-2113,-16305
+Avenida João Rossi||-599,-19679
+Avenida Júlio Ulson||-1203,-23975
+Avenida Júlio Victorello||-7265,-22924
+Avenida Leme||-173,-22645
+Avenida Loreto|Avenida Luiz Carlos Tunes;Rua do Autonomo;Rua Herminio Rosseti|-3012,-20162
+Avenida Lourenço Batistella||-2497,-17867
+Avenida Luis Carlos Tunes Branco||-2475,-16304
+Avenida Luiz Carlos Tunes|Avenida João Alfredo Graf;Rua Reinaldo Cavenaghi;Rua Luiz Carlos Tunes;Rua Francisco Borges de Oliveira;Rua Nacere Cosme;Avenida João Carlos Antunes;Rua 4;Rua Quatro|-3060,-17119
+Avenida Luiz Humberto Maselli||-2426,-24727
+Avenida Luiz Pollo||824,-22217
+Avenida Luíz Carlos Tunes||-3407,-17569
+Avenida Lázaro Mariano||-2351,-25632
+Avenida Maestro Rubens Parada||-1362,-22695
+Avenida Maria Aparecida Muniz Michielin||-1314,-22514
+Avenida Maria Virgínia Pacífico Homem Ometto||-7539,-25288
+Avenida Maximiliani Baruto||-4139,-20617
+Avenida Maximiliano Baruto||-4241,-20797
+Avenida Maximiliano Bruto||-3868,-20585
+Avenida Melvin Jones||-3754,-20702
+Avenida Michelin|Alameda Clementino Costa;Alameda Clementino Dalla Costa|-3340,-21976
+Avenida Nello José Scarcella||-4016,-24898
+Avenida Nelly Francine Viel||-6189,-22421
+Avenida Nestlé|Avenida Ângelo Michiellin|-3379,-21878
+Avenida Nilze Maria Guidugli Sanchez||-1719,-20258
+Avenida Orpheu Manenti|Rua do Autonomo;Rua do Estudante;Avenida Loreto|-2064,-18401
+Avenida Oswaldo Menegasso||-2202,-20093
+Avenida Otto Barreto|Avenida Dona Renata|-3969,-24326
+Avenida Padre Alarico Zacarias||-3311,-22942
+Avenida Padre Alarico Zacharias|Rua VItal Brasil;Rua dos Buritis;Rua São Frnacisco;Avenida Dona Renata|-3828,-23167
+Avenida Padre Atílio||-3440,-22757
+Avenida Prefeito Milton Severino||-2397,-20535
+Avenida Presidente Café Filho||-5164,-22864
+Avenida Presidente Castello Branco||-4961,-22936
+Avenida Presidente Castelo Branco||-4975,-22529
+Avenida Presidente Costa e Silva||-5311,-23065
+Avenida Presidente Dutra||-5102,-22618
+Avenida Presidente Getúlio Vargas||-2691,-17466
+Avenida Presidente Juscelino Kubitscheck||-5066,-22851
+Avenida Presidente Juscelino Kubitschek|Rua Santa Catarina|-4912,-22973
+Avenida Presidente Vargas|Rua Eduardo Volk|-2487,-17572
+Avenida Professor Dirçon Kammer||644,-22271
+Avenida Renata Crespi da São Prado||-3518,-22885
+Avenida Roberto Lacerda de Oliveira||-1317,-23642
+Avenida Romana Ometto||-2413,-23720
+Avenida Romano Zorzo||-4173,-23512
+Avenida Rubens Franco||-2282,-21106
+Avenida Senador César Lacerda de Oliveira|Avenida Senador César Lacerda de Vergueiro|-2536,-23925
+Avenida Senador César Lacerda de Vergueiro||-2680,-23534
+Avenida São Pedro||-1421,-20806
+Avenida Thereza Bovo Remédio||-2215,-20599
+Avenida Thereza Maria Michielon Pavan||-3310,-19256
+Avenida Torque||-3669,-22326
+Avenida Washington Luiz|Avenida Dona Renata;Avenida Zurita;Alamesa Clementino Costa;Rua Dez;Rua 10|-3082,-21968
+Avenida Zurita|Rua Uruguai;Avenida Michelin;Rua da Consolacao;Rua São Joaquim;Avenida Padre Atillio|-3354,-22340
+Avenida Zózimo Guimarães||1143,-21788
+Avenida da Saudade||-3489,-21741
+Avenida das Sibipurunas||444,-19772
+Avenida dos Ypês||-4184,-23974
+Avenida Ângelo Bollis|Rua João Constantino Gasparotto|-3787,-19111
+Avenida Ângelo Franzini|Avenida Ângelo Michiellin;Rua Padre Oswaldo Vieira de Andrade;Avenida Limeira;Rua Rau Marquzani;Rua José Olivio Ribeiro;Rua José Luiz Borges|-5158,-22455
+Avenida Ângelo Michelin||-3365,-22117
+Calçadão do Lago||-3055,-22311
+Captação de água Mogi-Guaçu - Araras||3812,-5226
+Doutor Fábio da Silva Prado||-495,-20507
+Escadaria do Lago||-3001,-22479
+Estrada Elihu Root||2530,-16740
+Estrada Fazenda Morro Azul||9571,-11370
+Estrada Fazenda Santa Maria||3441,-16373
+Estrada José Baggio Primo||2037,-20644
+Estrada Municipal ARR 448||-2278,-14837
+Estrada Municipal Adelino Chignolli||2741,-18271
+Estrada Municipal Conchal||-283,-3244
+Estrada Municipal José Estevan Zurita||-118,-19341
+Estrada Municipal LME 121||10864,-11189
+Estrada Municipal LME 338||11031,-12610
+Estrada Municipal LME 469||10268,-14933
+Estrada Municipal Luiz Segundo D'Alessandri||-812,-11184
+Estrada Municipal sem Denominação||-2907,-4923
+Estrada Municipal sem Denominção||-6688,-2923
+Estrada Municipal sem Denomição||-10697,-15956
+Estrada Municipal sem denominação||-9474,-9438
+Estrada Rural da Cabreuva||-2524,-14968
+Estrada Rural da Canela||-2940,-15479
+Estrada Rural da Peroba||259,-16672
+Estrada Rural das Amoreiras||32,-16290
+Estrada Rural das Goiabeiras||532,-15909
+Estrada Rural das Paineiras||-2940,-15479
+Estrada Rural das Palmeiras||-1613,-16167
+Estrada Rural do Pau Brasil||-270,-17186
+Estrada Rural do Pau Ferro||-906,-18045
+Estrada Rural dos Angicos||-2492,-15322
+Estrada Rural dos Coqueiros||590,-16317
+Estrada Rural dos Flamboyants||-568,-16169
+Estrada Rural dos Jacarandás||32,-16290
+Estrada Rural dos Manacás||-4576,-15349
+Estrada de servidão||-10559,-11499
+Estrada municipal s/ denominação||2840,-7917
+Fernando Herz||-9862,-23352
+Ivan Inácio Zurita||397,-27428
+Luiz Buzolin||5243,-30756
+Maria Virgínia Pacífico Homem Ometto||-6008,-30421
+Praça Barão de Araras||-3020,-22005
+Praça José Dante Rodini||-3765,-21333
+Praça Nélson Bovo||-1647,-23799
+Praça da Fraternidade||-3894,-23005
+Praça dos Exp. da Segunda Guerra Mundia||-3926,-22874
+RUA ANGELO ANTONIO BUSO||-6211,-22176
+Rodovia ARR 466||-7589,-23831
+Rodovia Anhanguera||-4149,-23452
+Rodovia Gilberto Silva Telles||-6669,-21793
+Rodovia Wilson Finardi||-5815,-16519
+Rua 01||-480,-18743
+Rua 02||-110,-19578
+Rua 03||-114,-19642
+Rua 04||93,-19675
+Rua 05||-674,-18666
+Rua 06||-619,-18895
+Rua 07||-591,-18833
+Rua 08||-599,-18657
+Rua 09||-6262,-22148
+Rua 10||-2635,-19849
+Rua 11||-3695,-16557
+Rua 12||-3708,-17274
+Rua 13||-3408,-17027
+Rua 14 Bis||-138,-19806
+Rua 16||-2426,-16781
+Rua 17||-2317,-16833
+Rua 21 de Setembro|Avenida Dona Renata;Rua Padre Casemiro;Rua Santos Dumont;Rua José Marango|-2618,-21626
+Rua Abondio Marchetti||-2723,-17529
+Rua Abramo Baraldi||-882,-20615
+Rua Abílio Bizão||-2247,-25379
+Rua Achilina Fachini|Rua 10;Rua Achilina Fachini;Rua Doutor Luiz Nougues;Rua Dez|-3120,-21159
+Rua Achilles Bovo||-3530,-20264
+Rua Acre||-4280,-22480
+Rua Adelina Zambon||-3036,-17376
+Rua Adelino Pereira de Camargo||-2064,-24952
+Rua Adelino Zanca||-3341,-19280
+Rua Ademir Sanfelice||-5588,-21212
+Rua Adilson Agenor Corbanezi||-3172,-20165
+Rua Admilson Roberto Martoni||-2626,-16508
+Rua Adolfo Matthiensen||-4620,-22754
+Rua Adolpho Fachini|Rua Paulo Marquês de Figueiredo|-3539,-21787
+Rua Adolpho Pastorello||-2637,-19030
+Rua Adoniran Barbosa||-3547,-20804
+Rua Adriano Ap. Elias||-1179,-22705
+Rua Adriano Eduardo Lépora|Rua Auceu Scanavine|-2671,-20034
+Rua Adriano Gonçalvez Barreto||-2309,-20535
+Rua Adão Cacemiro de Moraes|Rua 19|-4796,-19373
+Rua Affonso Rossini||-3983,-25260
+Rua Afonso Bueno||-1977,-23817
+Rua Afonso Pena||-3232,-22889
+Rua Agenor J. dos Santos||-2091,-17194
+Rua Agostinho Dalla Costa||-4592,-22696
+Rua Agostinho Perico||-5953,-21678
+Rua Aguaí||-1907,-22020
+Rua Alagoas||-4381,-23092
+Rua Albert Einstein||-4270,-21141
+Rua Albertino Barreta||-2459,-16066
+Rua Alberto Agostini||-2788,-17655
+Rua Alberto Carpini||155,-21483
+Rua Alberto Castro||-729,-22497
+Rua Alberto Dalla Costa||-2602,-16255
+Rua Alberto Lotto|Rua Raul Marquezani|-4557,-22018
+Rua Alberto Manente|Avenida Melvin Jones;Rua dos Tapuias|-3277,-21019
+Rua Alberto Volpe|Avenida Senador César Lacerda de Vergueiro;Rua Francisco Graziano|-2475,-23879
+Rua Alberto de Castro||-698,-22576
+Rua Albino Campagna||-3251,-25884
+Rua Albino Cardoso||-2241,-22562
+Rua Albino Cressoni||455,-22086
+Rua Albino Franzini||-1848,-16695
+Rua Albino Schultz|Rua Leopoldo Mazon Neto|-2051,-16886
+Rua Alcides Antônio Agostini||868,-22486
+Rua Alcides Borelli||-4301,-20249
+Rua Alcides Diseppi|Rua José Fernandes|-1741,-16922
+Rua Alcides Pedro||-2751,-17244
+Rua Alcides Sottini||-4454,-24124
+Rua Alcides Vicentin||-5996,-21718
+Rua Alcindo de Campos||-4807,-23263
+Rua Alcídes Ferreira Petrucci|Rua Guiherme Devoglio|-4426,-20010
+Rua Alessandro Volta||-4044,-20439
+Rua Alexandre Fleming|Praça Barbao de Araras|-3010,-22020
+Rua Alexandre Grahan Bell||-3930,-21257
+Rua Alexandre José Franzini||-2267,-25319
+Rua Alfredo Antônio Borges||-4579,-22740
+Rua Alfredo Custódio||-1950,-24934
+Rua Alfredo Dalgé||-2219,-22828
+Rua Alfredo Dias Cardoso|Rua Silverio Cressoni|-2991,-20537
+Rua Alfredo da Silva||-795,-20616
+Rua Alice Araújo Ferreira||-6094,-22055
+Rua Alice Pires da Silva Carrocini||-2291,-20190
+Rua Aline Roberta Viola Oma||-3600,-17555
+Rua Allan Kardec||-4460,-22751
+Rua Alpheu Francisco Morandim||-5270,-22109
+Rua Altemar Petroni||-6245,-22257
+Rua Alvaro Monteiro Perdigão||-4519,-20246
+Rua Amadeu Gava||-3389,-17290
+Rua Amadeu Luiz Conte||-5054,-22373
+Rua Amancio Gomes de Melo||-309,-18875
+Rua Amarildo Câmara||-3598,-17127
+Rua Amaury Luiz de Oliveira||-5196,-22253
+Rua Amazonas||-4241,-22605
+Rua Americana||-1385,-21491
+Rua Amos Bonini|Rua Antônio Sanfelice;Rua Carlos A. Naitzel|-2769,-16945
+Rua Amélia Della Costa Bonini||-1148,-22863
+Rua Amélio Ferreira Cardoso||-6126,-22286
+Rua América||-2075,-22038
+Rua Américo Inocente|Rua Alcides Borelli;Rua Antônio Pesse|-4537,-19834
+Rua Américo Victório Padula||-4131,-18952
+Rua Américo Vitória Padula||-4207,-18930
+Rua Ana da Silva||-3663,-20734
+Rua Anderson Fernando Bordim|Avenida João Alfredo Graf;Rua Lauro Beinotti|-2052,-16138
+Rua Andorinha||-5001,-22642
+Rua André Beretta||-4770,-22779
+Rua André Buzolin Filho||-1563,-22860
+Rua Angela Cordeiro de Moraes||-1677,-15475
+Rua Angelim Zambom||-2361,-20244
+Rua Angelina Meneghin Dalla Costa||-5783,-21557
+Rua Angelino Ferreira Vinagre||936,-22034
+Rua Angelo Francatto||-2184,-16720
+Rua Anna Carolina Marciano Mallaman||-5881,-21865
+Rua Anna Helena Delolo Ferreira da Silva|Rua 08|-3712,-16768
+Rua Antenor Beraldo||-3514,-20881
+Rua Antenor Elias||-2855,-20321
+Rua Antonia Gomes da Silva Malvestiti|Avenida João Carlos Antunes;Rua Luiza Metzner de Moares;Rua Francisco Borges de Oliveira;Rua Durval Belattini|-2589,-16695
+Rua Antonieta Seravalu Ramos||-2281,-25260
+Rua Antonio Casarin||-885,-20304
+Rua Antônia Dente Vechietin||-3325,-26006
+Rua Antônia Rocco de Ponti||936,-22306
+Rua Antônio Alfredo Matihesen|Rua Júlio Mesquita|-2466,-21866
+Rua Antônio Alves|Rua Wadih Georges Hoche|-1992,-17162
+Rua Antônio Appolari||-3070,-18311
+Rua Antônio B. P. Arruda||-1288,-21846
+Rua Antônio Benedito||-2893,-24356
+Rua Antônio Boza|Rua João Wibel;Rua João Melari|-5098,-21965
+Rua Antônio Brambila||-1689,-25149
+Rua Antônio Buzolin Sobrinho||-3667,-23329
+Rua Antônio Canassa||-4710,-20448
+Rua Antônio Cantieiro|Avenida dos Flamboyant|-3985,-23918
+Rua Antônio Carlos Beteghuella|RUA ANTÔNIO CARLOS BETEGHUELLA|-3506,-17974
+Rua Antônio Casella|Rua Antônio Boza|-4909,-22152
+Rua Antônio Castro|Rua Coronel Justiniano|-2988,-21880
+Rua Antônio Celtron||-1157,-21996
+Rua Antônio Corte||38,-22352
+Rua Antônio Delmonde|Rua Waldir Antônio Pohl|-2840,-20177
+Rua Antônio Dente|Rua 2;Rua Dois|-4427,-24863
+Rua Antônio Domingos Eufrozino de Souza||-1457,-20966
+Rua Antônio Felipe||878,-22363
+Rua Antônio Ferreira||-3193,-26130
+Rua Antônio Francisco Spatti||-1836,-15764
+Rua Antônio Frederico Ozanan||-2195,-23929
+Rua Antônio Guerreiro|Avenida Francisco Borges|-5042,-19820
+Rua Antônio Guirau Alonso||-516,-19349
+Rua Antônio Marim|Rua Antônio Marin|-309,-22206
+Rua Antônio Marquês Neto||-5240,-21887
+Rua Antônio Martoni||-2541,-16746
+Rua Antônio Pascote|Rua Pedro Feres|-2722,-24579
+Rua Antônio Peixoto|Rua Antônio Ferreira Peixoto|-3101,-19767
+Rua Antônio Pereira da Silva|Rua Italo Bovo|-4710,-22382
+Rua Antônio Pereira||-3209,-20431
+Rua Antônio Pesse||-4518,-20145
+Rua Antônio Pintom|Avenida Capitão Arthur dos Santos;Rua 21 de Setembro;Rua Vinte e Um de Setembro|-2559,-21451
+Rua Antônio Rebelatto||-1049,-22537
+Rua Antônio Remédio Filho||-2089,-20513
+Rua Antônio Ricardo Moro||-2602,-16255
+Rua Antônio Roveroni|Rua Elydia Zuntini Gandara;Rua Alpheo Francisco Morandim|-4932,-22094
+Rua Antônio Sanfelice|Rua Luiz Carlos Tunes;Rua Francisco Borges de Oliveira;Rua Antonia Gomes da Silva Malvest|-2690,-16849
+Rua Antônio Scardua||-1686,-19873
+Rua Antônio Stou||-2621,-19843
+Rua Antônio Torrezan||-2944,-17018
+Rua Antônio Tófollo||954,-21703
+Rua Antônio Vigano||-4172,-20434
+Rua Antônio Zago|Avenida Jeronymo Ometto|-1819,-25006
+Rua Antônio Zambon||-3182,-20822
+Rua Antônio Zorzo||-1903,-17286
+Rua Antônio Zutin||-6137,-22451
+Rua Aníbal Denardi|Rua Natal Mussarelli|-3184,-23885
+Rua Aníbal Lopes da Silva||-5151,-22236
+Rua Aparecida Diogo Carmelo||-3596,-18023
+Rua Aparecida da Cruz Mazetto||-3155,-18309
+Rua Aparecido Leite||-5215,-21931
+Rua Aparecido Orlando Cabrini||-4534,-19314
+Rua Aparecido Pedro Carapeba Turati||-2798,-16642
+Rua Aparecido Souza Britto|Rua Benedito Antônio Rosa|-3237,-16958
+Rua Aparecido de Carvalho||-3625,-17374
+Rua Apparecido de Oliveira||-4620,-22754
+Rua Aracaju||-2673,-23832
+Rua Araponga||-5317,-23124
+Rua Araraquara||-1269,-21406
+Rua Arara||-5057,-22993
+Rua Aratu||-2118,-24191
+Rua Araçatuba||-1535,-21513
+Rua Arcenio Mioto Bizão||-1206,-22901
+Rua Arceu Scanavini||-2939,-20590
+Rua Ardoino Zaniboni||-1862,-17466
+Rua Ardoíno Migliari||-1288,-21846
+Rua Argemiro Luiz Cagnin||-1917,-23126
+Rua Argentina||-3104,-21861
+Rua Aristeu Franzini||-2919,-19798
+Rua Aristídes Dias||-2935,-20528
+Rua Arlindo Cressoni||-5270,-22109
+Rua Arlindo Gomes||-3217,-24337
+Rua Arlindo Segatto|Rua Armando Giacomini;Avenida Doutor Olindo Russolo|-4915,-20159
+Rua Armando Cagnin||-3779,-19887
+Rua Armando Gasparotto||-871,-22822
+Rua Armando Giacomini||-5040,-20280
+Rua Armando Lagazzi||-837,-22790
+Rua Armando Pastorello||-2799,-19056
+Rua Armando Salles da Oliveira|Rua da Liberdade|-2544,-22025
+Rua Armando Tófollo||319,-21769
+Rua Armelindo Baghin||275,-22339
+Rua Armindo dos Santos Muniz||-2233,-17134
+Rua Arnaldo Russo|Rua Macapá|-2039,-24447
+Rua Arthur Bernardes||-3812,-22774
+Rua Arthur Nogueira|Rua B;Rua C|-1753,-22235
+Rua Astride Salete Maestrello Muller||-765,-19149
+Rua Augusto Lagazi||-1720,-22860
+Rua Augusto Massucato||-638,-19072
+Rua Augusto Meneghetti||-5343,-21868
+Rua Augusto Metzker||82,-22375
+Rua Augusto Ruegger||-1347,-24170
+Rua Augusto Siveiro||-5031,-20061
+Rua Aurino Conceição Gomes||-2960,-16770
+Rua Avelino Barreta|Rua Ricardo Luizon;Avenida Ângelo Bollis;Rua João Roveroni|-3964,-19415
+Rua Aydes Corona||-1499,-23189
+Rua Azulão||-5153,-23221
+Rua Açu||-1313,-22022
+Rua Bahia||-4296,-22763
+Rua Bandeirantes||-118,-19341
+Rua Baptista Argenton||-2402,-24914
+Rua Baptista Chinaglia||-4579,-19340
+Rua Barretos||-1643,-22274
+Rua Barão de Arary||-2496,-22752
+Rua Basílio Furlan||-4840,-19644
+Rua Bauru||-1422,-21431
+Rua Beija-Flor||-5364,-22945
+Rua Belo Horizonte||-1579,-23979
+Rua Belém||-1989,-23619
+Rua Bem-Te-Vi||-5126,-23120
+Rua Benedicta Ferreira Mosca||-2291,-20190
+Rua Benedicto Barboza||-4981,-23380
+Rua Benedicto de Moraes|Rua Alberto Lotto;Avenida Ângelo Franzini|-4716,-22144
+Rua Benedita Nogueira||-2345,-22256
+Rua Benedito Antônio Rosa|Rua Eduardo Volk|-2966,-17060
+Rua Benedito Aparecido Marianno||-5163,-21463
+Rua Benedito Chiari||-839,-20573
+Rua Benedito Corrente||-5014,-21421
+Rua Benedito Fabrício dos Santos||-219,-22438
+Rua Benedito Ferraz de Arruda||-4700,-19918
+Rua Benedito Ferreira de Melo||-4310,-19361
+Rua Benedito Ferreira||-77,-21863
+Rua Benedito Pires||-3761,-21226
+Rua Benedito de Rossi Bolli||-2799,-19056
+Rua Benjamin Constant||-2628,-23252
+Rua Benjamin Francklin||-4074,-20663
+Rua Berilda Carloto Luperin||455,-22086
+Rua Bernardino de Campos||-3961,-22928
+Rua Blair Belão||-2836,-16457
+Rua Blumenau||-1611,-24115
+Rua Bolívia||-3153,-21966
+Rua Bragança||-1800,-22200
+Rua Brasília||-2825,-21866
+Rua Bruno Fiori||-4454,-24124
+Rua Bruno Morani||-4957,-20245
+Rua Caetano Frungillo||-2700,-18196
+Rua Cafelândia||-1178,-21266
+Rua Campinas||-1837,-22117
+Rua Campos Sales||-3146,-22731
+Rua Candida Lacerda||-2633,-23175
+Rua Candido Zutin||-1625,-20917
+Rua Canário||-5314,-22868
+Rua Cardeal||-5316,-22927
+Rua Carlina Picolo dos Passos|Rua Romeu Dai Pietro|-4917,-19829
+Rua Carlindo Fernandes||93,-21717
+Rua Carlos Alberto Naitzel|Rua Giocondo Batistela;Rua Luiza Metzner de Moraes|-2662,-17077
+Rua Carlos Alexandre Begnam||-2765,-25915
+Rua Carlos Antônio Custódio||-2616,-16450
+Rua Carlos Borromeu de Milha||-4723,-22640
+Rua Carlos Cabriene||-5939,-22133
+Rua Carlos Cerri|Rua Wadih Georges Hoche;Rua Leopoldo Mazon Netto|-1981,-16732
+Rua Carlos Eduardo Scanavini||-2220,-20391
+Rua Carlos Favetta||-3124,-17553
+Rua Carlos Giovani Bollis||300,-21554
+Rua Carlos Gomes|Rua São Paulo|-3145,-22063
+Rua Carlos Mazon||-507,-22233
+Rua Carlos Roberto Aleva||-5302,-22379
+Rua Carlos Roberto Beretta||-3632,-17949
+Rua Carlos Roberto Carbonero||-2559,-20236
+Rua Carmelo Melare||-3066,-20704
+Rua Carmen M. Ferreira da Silva|Rua Olivia Baptistela Rosseti|-2645,-19322
+Rua Carolina Augusta|Rua São Franciso;Rua dos Diamantes;Avenida Padre Alarico Zacharias;Avenida Brasil|-3276,-23244
+Rua Casabranca||-1249,-21202
+Rua Castro Alves||-3233,-23151
+Rua Catanduva||-1385,-21491
+Rua Catharina Agostini|Rua Franciso Grecco|-4835,-21427
+Rua Caçapava||-1718,-21952
+Rua Ceará||-4388,-22828
+Rua Cecília Bollis Spatti||-2076,-16689
+Rua Celeste Proni||-992,-22278
+Rua Celia Alves Paes||-2816,-20508
+Rua Celio Lima de Almeida||-3722,-17444
+Rua Celso Luz||-5204,-21978
+Rua Cesaro Furlan||-2072,-20407
+Rua Cesário Coimbra||-2682,-23654
+Rua Cezar Zanca|Rua Victorino Antognolli;Rua Leopoldo Mazon Neto|-2128,-16724
+Rua Chico Pinto||-2299,-22928
+Rua Chile|Avenida Nestle|-3381,-21955
+Rua Christiano Augusto Beck||-4502,-19374
+Rua Ciro Lagazzi||-2263,-24206
+Rua Ciro fernandes Lagazzi Zeni||-3375,-19156
+Rua Cisne||-5185,-23352
+Rua Clara de Souza Geromel||-2307,-25202
+Rua Clarindo Mani||-70,-21994
+Rua Claudina Rodini Buzollin||-3649,-20419
+Rua Claudine Attizani Daniel||-3071,-26070
+Rua Clemente Bersanetti||-3348,-20623
+Rua Clementino Coselli|Rua Euzebio Cosmo|-1509,-16767
+Rua Cláudio Pierobom|Rua Cláudio Pierobon|-857,-22610
+Rua Clóvis Beviláqua||-3943,-22804
+Rua Coaracy Oliveira||-2922,-19103
+Rua Coghi|Rua Princessa Isabel|-3619,-22207
+Rua Colavide Jacovetti||-5343,-21868
+Rua Coleirinha||-4774,-23016
+Rua Colombia||-2036,-22437
+Rua Conchal||-2091,-21839
+Rua Cordeirópolis|Rua Tiete|-1416,-22077
+Rua Coronel André Ulson Júnior||-2710,-22202
+Rua Coronel Justiniano|Rua Domingos Graziano|-2806,-22127
+Rua Coronel Primo||-2934,-16585
+Rua Cristovão Colombo||-2995,-22078
+Rua Cristóvão Colombo||-2775,-22505
+Rua Cruz e Souza||-3397,-22924
+Rua Cruzeiro||-3504,-22921
+Rua Curitiba||-1607,-24263
+Rua Curió||-4994,-22854
+Rua Cybel de Oliveira||-2762,-24444
+Rua Cássia Gonzaga|Avenida João Carlos Antunes;Rua Nacere Cosme;Rua Luiz Carlos Tunes|-2662,-16794
+Rua Cândido Torales de Gimenes||-1470,-24261
+Rua Célio Benedito da Costa||189,-22702
+Rua Célio Lima de Almeida||-5730,-21413
+Rua César Dezotti|Rua Cezar Dezotti;Rua José Felicio Gasperoto|746,-22070
+Rua Dagmar Ferreira da Silva Fermino|Rua Ângelo Lussari|-2072,-24878
+Rua Dalton Bird de Camargo Preto||-1955,-17576
+Rua Dalva Ruegger Ferreira||-1535,-20887
+Rua Danilo Antônio Colombini||-3359,-19825
+Rua Danio Mazon|Rua José Simonato Filho;Avenida Silvio Begnami|-4600,-19717
+Rua Dante Maróstica|Avenida Otto Barreto|-3727,-23931
+Rua Darci Luiza Carneiro||-5196,-21228
+Rua Darly Gândara|Rua Laerte Tognasca|-1795,-17175
+Rua Davi Ferreira Celidório||-3586,-18709
+Rua David Daltro||-2050,-20871
+Rua Deralda Alves de Moura|Rua 5|-4088,-24588
+Rua Descalvado||-1924,-21963
+Rua Dezesseis|Rua 16|-914,-21633
+Rua Dezoito|Rua 18|-5215,-21931
+Rua Diadema||-775,-22147
+Rua Dolores de Brito Baggio||-2283,-21007
+Rua Dom Bosco||-2913,-22988
+Rua Domingos Bueno||-1551,-16857
+Rua Domingos Carbonero||-2414,-16130
+Rua Domingos Carrocini||-5098,-21965
+Rua Domingos Genaro||-3515,-19243
+Rua Domingos Graziano||-2928,-21751
+Rua Domingos Jeremias||681,-21905
+Rua Domingos Marcucci|Rua Nicola Ricci|-2037,-17149
+Rua Domingos Michielon||-3907,-24849
+Rua Dona Aquilina Fachini|Rua Dez|-3271,-21458
+Rua Dona Regina Michelin|Rua Dona Regina;Rua Silvio Bonini|-3430,-22574
+Rua Dona Sophie Delamain||-3558,-22944
+Rua Dona Teresa Cristina||-4110,-20194
+Rua Dona Zita|Rua Dona Mariquinha|-3829,-21196
+Rua Donizetti Aparecido Anselmo||-3615,-17523
+Rua Doutor Armando Sales de Oliveira||-2723,-22047
+Rua Doutor Fabio da Silva Prado||-1924,-21732
+Rua Doutor Francisco Nucci Neto||-2310,-25147
+Rua Doutor Fábio Fachini|Rua João Crepischi;Rua Domingos Graziano;Rua dos Tapajós;Rua os Tapajós|-2756,-21023
+Rua Doutor Hélio Furlan||-5594,-21485
+Rua Doutor Jair Appolari||-4400,-19186
+Rua Doutor Luís Nougues|Rua Achilina fachini|-3281,-21327
+Rua Doutor Olindo Russolo||-3081,-17464
+Rua Doutor Oriovaldo Antônio Carminatti||-2227,-25439
+Rua Doutor Orlando Petrucci||551,-22246
+Rua Doutor Oscar Ulson||-3409,-21127
+Rua Doutor Roberto Mercatelli|Rua Ernesto Meneguetti;Rua Paschoal Battel|-2950,-20104
+Rua Duilio Deserti||-2214,-20203
+Rua Duque de Caxias||-3706,-22434
+Rua Durival Jacobasso||-2207,-25580
+Rua Durval Belattini|Rua Amos Bonini;Avenida João Carlos Antunes|-2662,-16794
+Rua Durval Monteiro do Nascimento||-314,-18815
+Rua Durval Pereira Soares||-4257,-20195
+Rua Durvalino Silva|Rua 10;Rua Dez|-2756,-17592
+Rua Duzolina Pereira da Silva Viel||-5727,-21739
+Rua Duílio Carnevalli|Rua Maceio|-2080,-24458
+Rua Dário Mazzon||-139,-18891
+Rua Edgar Saragossa||-5837,-21824
+Rua Edi de Queiroz Fuzaro||743,-21835
+Rua Edimar Luiz||-562,-19207
+Rua Edmir Magdalon||-1603,-19923
+Rua Edmundo Mazon||-1063,-23888
+Rua Edson Antônio Custódio||-3212,-20503
+Rua Edson Aparecido Rosada||-4400,-19186
+Rua Edson Wanderley Russo||-1300,-22911
+Rua Eduardo César Rocha||-1201,-24181
+Rua Eduardo Lagazzi||-4579,-22740
+Rua Eduardo Paitl|Rua Oswaldo Vigano|-2196,-24902
+Rua Eduardo Pesse||-3600,-18687
+Rua Eduardo Spatti|Rua Dois|-2633,-24665
+Rua Eduardo Volk||-3325,-17022
+Rua Eliza B. Daltro|Rua Aratu|-2326,-24544
+Rua Eliza Zuntini Figueiredo||-4997,-21685
+Rua Elydia Zuntini Gandara||-5023,-21865
+Rua Elza Pianca||-6312,-22115
+Rua Emerson Luiz de Carvalho||-1911,-15699
+Rua Emília Bretão Russolo||-2637,-19030
+Rua Emílio Ferreira Neto||-2669,-24325
+Rua Emílio Ferreira||-2384,-21728
+Rua Emílio Guerreiro||1013,-19706
+Rua Emílio Pacagnella||310,-22001
+Rua Emílio Pastorello||-2192,-22097
+Rua Emílio Zorer|Rua Paschoal Battel|-2701,-20096
+Rua Eraldo Mariano||-3476,-18155
+Rua Erison Diego Francisco|Rua 05|-3663,-16922
+Rua Erly Maynardi de Queiroz||-2169,-25044
+Rua Ernesto Guidugli||-4484,-21538
+Rua Ernesto Lucari||-4710,-20448
+Rua Ernesto Meneghetti|Rua Roberto Mercatelli;Rua Waldir Antônio Pohl|-3037,-20418
+Rua Ernesto Montagner||-1562,-22616
+Rua Esmeraldas||-3008,-22999
+Rua Espírito Santo||-4224,-22664
+Rua Ettore Narcizo Vanzetti||-3275,-19971
+Rua Euclides Felizatti||-2072,-24878
+Rua Eudécio Bedo||23,-21816
+Rua Eufrásio Brusco||-5431,-21972
+Rua Eugenio Petroni|Rua Rony Correa Gomes|-1401,-21073
+Rua Eugenio Rugger||-1123,-24102
+Rua Eugênio Ruegger|Rua Germano Quenzer|-936,-23970
+Rua Eugênio Russo||434,-22218
+Rua Euzébio Cosmo|Rua Ângelo Francatto|-1489,-16724
+Rua Fagundes Varella||-3313,-22859
+Rua Faisão||-5330,-22789
+Rua Faustino Antônio Bovo||-1431,-22485
+Rua Fausto Francisco||-1206,-22901
+Rua Ferdinando Delamain||-2539,-21926
+Rua Fernando Carrero||-4005,-20600
+Rua Fernando Giorgini||-3652,-18133
+Rua Fernando Guerreiro Franco||-3228,-17610
+Rua Fernando Salomé||-1401,-21073
+Rua Fernando Zurita Fernandes||1007,-19583
+Rua Fioravante Daltro||-2072,-23207
+Rua Fioravante Mazon||-4765,-20411
+Rua Fioravante Zaniboni||-4579,-19547
+Rua Firmino Denardi||766,-21811
+Rua Firmo Lacerda de Vergueira|Rua Doutor Firmo Lacerda Vergueira|-3479,-20963
+Rua Fleide Montagner Câmara||-5881,-21865
+Rua Florenia V. Ribeiro||-5049,-20153
+Rua Florianópolis||-2536,-25661
+Rua Florindo Péricles Romanzini|Avenida João Alfredo Graf;Rua Wadih Georges Hoche;Rua Ângelo Francatto|-1871,-16627
+Rua Floriza Maria da Conceição||-2784,-24374
+Rua Flávio Bonini||-4452,-19216
+Rua Flávio Souza Ferreira||-3191,-25945
+Rua Flávio Zago||-1893,-25191
+Rua Fortaleza||-1752,-24331
+Rua Fortunato Baghin|Rua Domingos Carrocini;Rua Arlindo Cressoni;Rua José Antônio Cressoni;Rua João Wibel|-4932,-22094
+Rua Fortunato Lagazzi|Avenida dos Flamboyant|-3762,-23690
+Rua Franca|Rua Joaquim da Cruz|-1493,-21975
+Rua Francisco Antônio Pesce||-3501,-20020
+Rua Francisco Baptista||465,-21650
+Rua Francisco Beinotti||165,-21618
+Rua Francisco Benetti||-496,-19416
+Rua Francisco Bernardo||-3362,-19218
+Rua Francisco Borges de Oliveira|Rua Cassio Gonzaga;Rua Amos Bonini|-2719,-16903
+Rua Francisco Botelho||-3293,-17932
+Rua Francisco Bovo||-2350,-20307
+Rua Francisco Cressoni||-1805,-17055
+Rua Francisco Graziano||-2460,-24077
+Rua Francisco Grecco||-4925,-21591
+Rua Francisco Henrique Dahmen||-4922,-21598
+Rua Francisco Kammer Filho||30,-22348
+Rua Francisco Leite||-2664,-22768
+Rua Francisco Longo||-2197,-24510
+Rua Francisco Luiz Garcia|Avenida dos Flamboyant|-3833,-23768
+Rua Francisco Natal||-238,-21932
+Rua Francisco Paulo Russo||-2539,-21926
+Rua Francisco Perin|Rua Joaquim de Oliveira|-4710,-19362
+Rua Francisco Russo||-2820,-17718
+Rua Francisco Trevizan||-768,-18889
+Rua Frederico Pohl||-146,-22588
+Rua Frederico Romeu Gaino||-855,-23058
+Rua Frederico Ruegger|Viela Geraldino Curriel|-2432,-23540
+Rua Frei Galvão||-2153,-21882
+Rua Fábio Cassiano||-5514,-21780
+Rua Gaivota||-5266,-22783
+Rua Galdino Fioravante Maestrello||-4782,-22495
+Rua Garça|Rua Osvaldo Russo Junior|-1198,-22145
+Rua General Osório||-3886,-22390
+Rua Geni Claudino Martoni||-3664,-18574
+Rua Genésio Gaboli||-3059,-17420
+Rua Geraldo Caliman||-5588,-21212
+Rua Geraldo Carbonero||-3683,-17645
+Rua Geraldo Maria Gino||-5838,-21972
+Rua Geremias Geromel||-3210,-22556
+Rua Germano Bellatine||-5210,-22195
+Rua Germano Chiarotto||-5258,-22156
+Rua Germano Chiradia||-928,-22870
+Rua Germano Kenzer||-1210,-24094
+Rua Germano Quenzer||-1194,-23821
+Rua Gerolamo Gaiano|Avenida Melvin Jones|-3506,-21322
+Rua Gervásio Salomé||-4460,-22751
+Rua Gino Bolognesi||-916,-22495
+Rua Giocondo Batistella|Rua Luiz Ribeiro;Rua Antônio Martoni|-2368,-16783
+Rua Giácomo Delolo|Rua Giacomo de Lolo|-3293,-17932
+Rua Giácomo Spatti||-1907,-24737
+Rua Goiás||-4536,-22876
+Rua Goiânia||-1691,-24312
+Rua Gonçalves Ledo||-4028,-20835
+Rua Gralha||-5141,-22968
+Rua Guaianazes||-3563,-20977
+Rua Guaratingueta||-1821,-21662
+Rua Guaratinguetá||-1701,-21840
+Rua Guarulhos|Rua Franca|-966,-22333
+Rua Guerino Bargieri||-1950,-24934
+Rua Guerino Storolli||-3042,-16957
+Rua Guerino de Salvi||-2708,-17949
+Rua Guido Bertolini||-3191,-23996
+Rua Guido Zanotti||-925,-20656
+Rua Guilherme Devoglio|Rua Maria Pascotti Moraes|-4871,-20207
+Rua Guilherme Leme Escobar|Rua das Palmas|-4546,-25398
+Rua Guilherme Nardi||-33,-21706
+Rua Guilherme Ozari||-1166,-21707
+Rua Gumercindo Baretta||940,-21893
+Rua Gélcio Rodnei Sgobi||-796,-20700
+Rua Helena Maria de Jesus Gonsalves do Nascimento||-762,-18697
+Rua Helison Eden Fioramonte||-5909,-21637
+Rua Henrique Dias|Rua Bahia|-4140,-22634
+Rua Henrique Gaino||-4641,-19513
+Rua Henrique Schinttler Pontes|Rua Antônio Vigano|-3941,-20673
+Rua Hercília Dal Pietro||-3480,-20555
+Rua Hermano Malaman||-2671,-20704
+Rua Hermenegildo Simioni||-1593,-22512
+Rua Hermino Rossetti||-3078,-19584
+Rua Higino Turatti||-3055,-25923
+Rua Hildesbrando Furlan||-5523,-21698
+Rua Hollando Fávaro||-3552,-18851
+Rua Honduras||-2141,-23012
+Rua Horácio Bombonatto||-5648,-21213
+Rua Horácio Casellato|Rua Horácio Castellato|-5289,-22269
+Rua Hugo Lagazzi||-5410,-22478
+Rua Hugo de Campos Martins||-2489,-17514
+Rua Humberto Bonini||-3714,-19865
+Rua Humberto Ciacomar||-3059,-17178
+Rua Humberto Rodrigues Júnior||-6188,-21879
+Rua Humberto de Oliveira Souza||-104,-18794
+Rua Hélio Doutor Ferreira da Silva|Rua Laercio Corte|-3447,-21357
+Rua Hélio Ferreira da Silva||-3277,-21019
+Rua Hélio de Oliveira||-987,-22500
+Rua Hércules Florence|Rua Johan Gutemberg;Avenida David Nasser;Rua Padre Bartolomeu de Gusmao;Avenida Carlos Chagas|-4155,-21213
+Rua Ilio Roberto Zanfolin||-3464,-17951
+Rua Imperatriz Leopoldina||-4061,-20742
+Rua Industriário|Rua da Domestica;Rua Servidor Publico|-2664,-18111
+Rua Inocente dal Pietro||-4581,-22593
+Rua Inês Siqueira Gomes||-2773,-16377
+Rua Ipês||-2885,-17804
+Rua Iracema Pereira da Costa Morande||-2259,-15999
+Rua Iracy de Arruda||-2657,-16548
+Rua Irineu Carpini||-2096,-21597
+Rua Irineu Carrocci||-2507,-17294
+Rua Irineu Carroci||-2577,-17196
+Rua Irineu Constantino Curtulo||-3401,-20806
+Rua Irineu Desuó||-1792,-25170
+Rua Irineu Lozan||-3228,-24275
+Rua Irineu Oswaldo Paralupp||-2942,-25838
+Rua Irineu Scamparini||-2079,-17699
+Rua Irineu Torres||-4546,-24550
+Rua Irio Dario Delbem||-2706,-17155
+Rua Irmã Diva Patarra||-1500,-22170
+Rua Irmã Martha Silva Bhering||-1118,-22802
+Rua Irmão Francisco Canossiano||-3031,-16727
+Rua Irmão Tarciso Giovanni Verza||-2367,-21470
+Rua Irmãos Lumiere|Avenida Carlos Chagas|-3963,-21319
+Rua Isaac Newton|Avenida Carlos Chagas|-4079,-21331
+Rua Itatiba||-1969,-22150
+Rua Itu||-1958,-22042
+Rua Ivan Inácio Zurita||1090,-28029
+Rua Ivan Petrovich Pavlov||-3885,-21069
+Rua Ivo della Torre|Rua Cinco;Rua 5|-4735,-22474
+Rua Ivone Monteiro Dias Roveroni||-5930,-22413
+Rua Jacarei||-1656,-21852
+Rua Jacinto Franzini||-3095,-22946
+Rua Jacob Maretto||-3191,-25945
+Rua Jair Borges Barbosa||-6206,-21561
+Rua Jair Luiz da Silva||-6075,-22311
+Rua Janina Seivallos Pentado|Rua do Mecanico|-2558,-19162
+Rua Jarbas Leme de Godoy||-2555,-17418
+Rua Jayme Canelli||-4397,-24388
+Rua Jeferson Lopes da Silva||-555,-19409
+Rua Jhonatan Lopes da Silva||-676,-19544
+Rua Joana Maynard||-2791,-16990
+Rua Joaquim Leite de Castro|Rua Isaac Newton;Rua Joaquim Leite de Castro;Rua Padre Oswaldo Vieira de Andrade|-4476,-21713
+Rua Joaquim Martins Pereira|Rua Primo Santo Antônio;Rua Oswaldo Russo|-2420,-23838
+Rua Joaquim Nunes Silvio||-2220,-21931
+Rua Joaquim Pereira|Rua Ricardo Luizon;Avenida Ângelo Bollis;Rua João Roveroni|-4005,-19440
+Rua Joaquim da Cruz|Rua Osvaldo Russo Junior;Rua Guarulhos|-1425,-22183
+Rua Joaquim de Oliveira||-4670,-19459
+Rua Joaquim de Souza Barbosa||-4715,-20019
+Rua Joaquim dos Santos||-4624,-20614
+Rua Johan Gutemberg||-4272,-21287
+Rua Joinville|Rua Laerte Cressoni|-2097,-24399
+Rua Jorge Jesus de Goes||-2730,-19843
+Rua Jorge Orfali|Avenida Doutor Olindo Russolo;Rua Mário Femena;Rua Alcides Ferreira Petrucci;Avenida Doutor Olindo Russoio|-4060,-19621
+Rua Josino Antônio|Rua das Gardenias|-4381,-25266
+Rua José Abílio Rêco||-3362,-19218
+Rua José Acanaro||-2953,-19274
+Rua José Alencar||-3926,-22874
+Rua José Alves Crispim|Rua 09|-3741,-16728
+Rua José Antônio Cressoni||-5178,-21919
+Rua José Antônio Martini||-3203,-20353
+Rua José Antônio Zanfrill||-2578,-21818
+Rua José Apparecido Pavan||-1127,-23826
+Rua José Arnaldo da Costa||-6311,-21754
+Rua José Augusto Júnior||-5273,-22317
+Rua José Bedo||-235,-21999
+Rua José Bellini||-2895,-20047
+Rua José Benedicto Carneiro||-1472,-22805
+Rua José Bonifácio||-2166,-22449
+Rua José Bordini||-3208,-18296
+Rua José Botezelli||-4883,-22539
+Rua José Bressan||-4358,-21648
+Rua José Bueno de Oliveira||-4496,-24917
+Rua José Camargo Schimidt||-1071,-24033
+Rua José Campagna||-4837,-23317
+Rua José Carrocci|Avenida Otto Barreto;Avenida Industrial|-3472,-24320
+Rua José Casarin||-4566,-20283
+Rua José Chiarádia||-2182,-20334
+Rua José Chignolli||-1215,-20986
+Rua José Claudinei Michielin||-3188,-20224
+Rua José Costa||-3517,-21191
+Rua José Daltro Sobrinho||-2786,-25747
+Rua José Denardi Filho||-4904,-19758
+Rua José Denardi||-3159,-19767
+Rua José Destefani||-5300,-21985
+Rua José Dezotti||165,-21744
+Rua José Eduardo Melega||-5148,-21365
+Rua José Felício Gasperoto||936,-22034
+Rua José Fernandes||-1656,-17081
+Rua José Ferreira Marques||-3910,-18499
+Rua José Fornaro||-3787,-18353
+Rua José Francelino do Prado||-5297,-21723
+Rua José Garcia Simões||-3207,-20022
+Rua José Gonçalves da Silva||-2317,-16833
+Rua José Grandi|Rua Vereador Éolo Camargo Preto|-2524,-21380
+Rua José Graziano|Rua das Flores|-4608,-23943
+Rua José Guirau Allonso||-3138,-26103
+Rua José Humberto Boza||-5877,-21547
+Rua José Kauffmann|Rua Luiz Ribeiro|-2262,-17072
+Rua José Luiz Borges||-5302,-22379
+Rua José Luiz Melari||-4131,-18952
+Rua José Luiz de Oliveira Ferraz|Avenida Ângelo Franzini|-4636,-21828
+Rua José Lussari Sobrinho||-3632,-18631
+Rua José Maiochi||-1257,-20831
+Rua José Marangoni||-2343,-21383
+Rua José Meneghin|Rua 13;Rua Treze|-5001,-19935
+Rua José Natal||-2192,-16432
+Rua José Nelson Guirau||-519,-19111
+Rua José Olívio Ribeiro|Rua Odemir Gambini|-4557,-22018
+Rua José Otávio Fontanetti|Rua José Antônio Cressoni|-5791,-21507
+Rua José Palhares Lemos||-4069,-23865
+Rua José Pelegata||-1425,-22669
+Rua José Pesce||941,-21961
+Rua José Remédio||-2137,-20395
+Rua José Romanelli||-1159,-23102
+Rua José Roveroni||842,-19623
+Rua José Rê||878,-22363
+Rua José Salomé||-2855,-19991
+Rua José Sentinela||-6235,-21938
+Rua José Simionato Filho||-4341,-20035
+Rua José Simionato||-803,-22007
+Rua José Siqueira||-2915,-17906
+Rua José Sorrosal|Rua 6|-2129,-16684
+Rua José Sorrossal|Rua Santiago Sorrossal|-3067,-20033
+Rua José Sottini|Rua Valdemar Cressoni;Rua Antônio Canassa|-5005,-20396
+Rua José Tofolli||-3705,-18752
+Rua José Tognoli||-5078,-21706
+Rua José Tonetti||-454,-22269
+Rua José Wolf||-119,-22533
+Rua José Zorzenon||-3618,-20031
+Rua José Zorzo||-1553,-20816
+Rua José de Lima||-1970,-20784
+Rua José de Oliveira Dorta||-884,-20439
+Rua José de Oliveira||11,-22265
+Rua José de Paula||-2198,-21745
+Rua José do Nascimento||-2696,-16171
+Rua Jovina de Freitas Bonato|Rua Alcides Borelli;Avenida Silvio Begnami;Rua Antônio Pesse|-4567,-19776
+Rua João Antônio Moscon|Rua 16;Rua Dezesseis|-3771,-25012
+Rua João Antônio da Silva||-4825,-20187
+Rua João Armando Eliseu||472,-21855
+Rua João Buzolin||-3380,-20372
+Rua João Buzo|Rua Vitória Régia;Rua Anibal Denardi|-3377,-24434
+Rua João Campagna|Rua Renato Bortolucci;Rua Aristides de Natal|-2673,-20043
+Rua João Carlos Teixeira||-6252,-21749
+Rua João Carrocini Filho||-6196,-21745
+Rua João Centin||-5661,-21399
+Rua João Constantino Gasparotto||-4151,-19038
+Rua João Crepischi|Avenida Augusta Viola da Costa|-2591,-19416
+Rua João Crspschi||-2701,-20096
+Rua João Della Costa||-6211,-22176
+Rua João Domingos Marchi||-3377,-17754
+Rua João Domingos de Oliveira||-548,-19254
+Rua João Favetta|Rua Diadema;Rua João Faveta|-1156,-22061
+Rua João Fazanaro||-664,-22459
+Rua João Felipe Meneses||-1811,-17407
+Rua João Ferreira de Melo||-3249,-16833
+Rua João Ferreira||-3824,-24782
+Rua João Francisco Basqueira||-3232,-17376
+Rua João Geraldo Gorbanezzi|Rua João Buzo|-4627,-25463
+Rua João Giacomini||-3218,-19961
+Rua João Grigoletto||-3985,-23918
+Rua João Guimarães||319,-21769
+Rua João Lucredi||-4874,-19989
+Rua João Luzetti||-3849,-18246
+Rua João Luís Borella|Rua Laerte Tognasca|-1869,-16739
+Rua João Marreto||-4595,-19211
+Rua João Mathias Menegatti||-3738,-18322
+Rua João Melari|Rua Germano Chiarotto;Rua José Destefani;Rua Antônio Boza|-4955,-22037
+Rua João Menegasso Filho||-5910,-22225
+Rua João Morande||-1750,-19976
+Rua João Morgado||135,-22404
+Rua João Narcizo Filho||-932,-23828
+Rua João Paulo de Oliveira||-3759,-18785
+Rua João Pousel||-3683,-17645
+Rua João Privatti||-3679,-20106
+Rua João Prolin||-1629,-19923
+Rua João Puppi||-2038,-16886
+Rua João Roveroni||-3939,-19566
+Rua João Severino|Rua Maria Bellini Fachini;Rua Doutor Oscar Ulson|-3288,-21039
+Rua João Sierra||-3718,-23994
+Rua João Turatti||-3096,-17590
+Rua João Wibel|Rua Júlio Storolli|-4928,-21891
+Rua João Zorzenon Filho||-4569,-22639
+Rua João da Silva||-1753,-22596
+Rua João de Freitas Pataca||-3072,-17537
+Rua João de Moraes Sanfoneiro||-5807,-21895
+Rua João de Moraes||-1999,-20754
+Rua João do Espirito Santo||-6104,-21894
+Rua João-de-Barro||-5027,-22693
+Rua Juliana Cristina Furlan||-1722,-15886
+Rua Julieta Camargo|Rua Ernesto Guidugli|-4280,-21510
+Rua Julieta Racy Pastorello Barboza||-4865,-23175
+Rua Julieta de Oliveira||-1656,-17081
+Rua Juventina Silva Michelin|Rua das Tulipas;Rua Guido Bertolini|-3175,-23746
+Rua Jácomo Vivaldini||-1218,-24311
+Rua Júlia Luiz Ruette||-4680,-20358
+Rua Júlio César Paes||-3202,-20284
+Rua Júlio Guevara Filho||-4164,-25056
+Rua Júlio Guidotti|Rua Roberto Pauloo Ramos|-2914,-17560
+Rua Júlio Mesquita||-2587,-22659
+Rua Júlio Rebellato Filho||-5727,-21739
+Rua Júlio Storolli|Rua Fortunato Baghin|-4777,-22025
+Rua Júlio Verne||-3843,-20878
+Rua Labruna José Baptistella|Rua Labruna José Batistella|-5391,-21603
+Rua Laerte Daltro|Rua Ricardo Luizon;Avenida Ângelo Bollis|-3833,-19465
+Rua Laerte Franzini|Rua Fortunato Baghin|-4887,-22208
+Rua Laerte Gressoni|Rua Laerte Cressoni|-1978,-24797
+Rua Laerte Marqês da Silva||-3705,-18752
+Rua Laerte Tognasca||-1741,-16922
+Rua Laurindo Fazanaro|Rua Durval Belattini|-2426,-16781
+Rua Lauro Beinotti||-2123,-16287
+Rua Lauro Muller||-3003,-16745
+Rua Lazara Irene Pipa Zotin||618,-22142
+Rua Laércio Corte||-3487,-21584
+Rua Laércio Gomes||-1265,-22162
+Rua Leonídio Euzébio Oliveira||-4151,-19038
+Rua Leopoldo Mazon Netto|Rua Lauro Beinotti;Rua Victorino Antognolli;Rua Três|-2231,-16661
+Rua Leotil L F Belini||-2593,-24506
+Rua Liberdade|Rua America;Rua Marechal Deodoro|-2894,-22135
+Rua Lilian Talita Maria||-2484,-16778
+Rua Lino Colladelte||-1172,-23009
+Rua Lins||-1664,-22402
+Rua Louis Pasteur||-4392,-21223
+Rua Lourdes Barboza Bisão||-6051,-22554
+Rua Lourdes Chaib de Oliveira||-1920,-17615
+Rua Lourdes Geraldini Fiori||-1747,-19916
+Rua Lourdes Petruz Siviero|Rua Mario Neudini|-4993,-21364
+Rua Lourenço Dias||-2569,-22857
+Rua Lourenço Morelli||-4733,-19427
+Rua Lovido Campagnollo||-3339,-17259
+Rua Loyse Felisberto Mercatelli||-6137,-21742
+Rua Luciana Aparecida Francisco Silvestre|Rua 02|-3615,-17076
+Rua Luciane da Silva Barros||-2311,-16066
+Rua Luciano Alberto Constante||610,-22200
+Rua Lucimary Silva dos Santos||-6043,-22084
+Rua Luis Dalla Costa||-5267,-22484
+Rua Luiz Ademir Beretta||-4209,-20148
+Rua Luiz Antônio Zoca||-307,-19073
+Rua Luiz Antônio da Costa Neto||-5516,-21252
+Rua Luiz Antônio de Paula||-3421,-17927
+Rua Luiz Aparecido Magrini||124,-21661
+Rua Luiz Apolari||-4351,-19155
+Rua Luiz Brufatto||-728,-22210
+Rua Luiz Buzon||-3380,-20372
+Rua Luiz Carlos D'Alessandri||944,-21831
+Rua Luiz Carlos Julian|Rua 04|-3646,-16973
+Rua Luiz Carlos Mendes|Rua 03|-3631,-17024
+Rua Luiz Carlos Meneghetti||-2541,-16177
+Rua Luiz Carlos Pereira||380,-21936
+Rua Luiz Carmello||-4499,-19247
+Rua Luiz Casonato||162,-22480
+Rua Luiz Dalla Costa||-5096,-22399
+Rua Luiz Dias||-532,-19302
+Rua Luiz Golinelli||-3670,-20216
+Rua Luiz Irineu Bettin||-2901,-19761
+Rua Luiz Julian||-4978,-20038
+Rua Luiz Lagazzi||-3506,-21322
+Rua Luiz Leonardi||-2275,-22063
+Rua Luiz Marques Barcelos||-267,-18777
+Rua Luiz Mattiolli||-2147,-17347
+Rua Luiz Menegasso||-2540,-20029
+Rua Luiz Michielin||-3288,-23856
+Rua Luiz Ribeiro|Rua 17;Rua José Kauffmann;Rua Dezessete;Rua Luiza Metzner de Moares|-2433,-16564
+Rua Luiz Serra||-2140,-20592
+Rua Luiz Stefani|Rua Henrique Dias|-4724,-22833
+Rua Luiz Timachi||-5913,-22074
+Rua Luiz Trevisan||1114,-19536
+Rua Luiz Trova|Rua Alberto Manente;Rua Laercio Corte;Rua João Severino|-3252,-21002
+Rua Luiz de Moraes||-884,-20439
+Rua Luiz de Ponte||-1693,-15661
+Rua Luiza Metzner da Silva|Rua Francisco Borges de Oliveira|-2633,-16656
+Rua Luzia Febrari||-3014,-17333
+Rua Luís Gama||-3008,-22782
+Rua Lázaro Guedes|Rua Lázarro Guedes|-1403,-16993
+Rua Lázaro Lima||-1807,-17804
+Rua Lázaro Lopes||-1781,-17760
+Rua Lázaro Luiz de Goés||-3118,-16678
+Rua Lázaro Rafael||-3952,-24937
+Rua Lázaro da Cruz||-4238,-18871
+Rua Lúcia Santoro Sperandio||-4924,-19703
+Rua Macapá||-2097,-24399
+Rua Maceió||-2721,-24530
+Rua Machado de Assis|Rua Antônio Alfredo Mattihesen;Praça Inacio Zurita|-2618,-21626
+Rua Madame Cortê|Rua Madame Curie|-3897,-21193
+Rua Manaus|Rua Ernani Lacerda de Oliveira|-1853,-23720
+Rua Manoel Buzolin||-3670,-20216
+Rua Manoel Moreira Filho||-2350,-20307
+Rua Manoel Motta Filho|Rua Professor Manuel Moita Filho;Rua José Denardi Filho;Rua Arlindo Segatto|-4959,-19983
+Rua Manoel Reis Martins||-3161,-16883
+Rua Manoel dos Santos Calheiro||-663,-20484
+Rua Manuel Felix Filho|Rua 12;Rua Doze|-1684,-17294
+Rua Maranhão||-4400,-23014
+Rua Marcelo Eduardo Scanavini||-3436,-17325
+Rua Marcelo Nava||-1976,-20890
+Rua Marcelo Peixoto Acioli||-2849,-24284
+Rua Marciano de Souza Penteado||-2605,-19221
+Rua Marconi|Rua dos Italianos;Rua Castro Alves;Rua das Quaresmeiras|-3459,-23166
+Rua Marcos Freire||-17,-22589
+Rua Marechal Deodoro||-2532,-22189
+Rua Marechal Floriano Peixoto||-2384,-23035
+Rua Marechal Hermes da Fonseca||-4006,-23090
+Rua Maria Amélia Orzari||-1698,-17169
+Rua Maria Aparecida Lotto Milaré||-2013,-24749
+Rua Maria Aparecida Prudente Zanchetta||-4880,-21478
+Rua Maria Aparecida Zanbom Dalla Costa||-5769,-21621
+Rua Maria Arlete Daga||-2761,-19775
+Rua Maria Baio Brocanelli||-2843,-24021
+Rua Maria Bellini Fachini||-3492,-20835
+Rua Maria Bruno Celidório||-459,-18930
+Rua Maria Christina Cavalli Franco Barbosa||-3238,-23802
+Rua Maria Helena Sorato Ferreira||-2732,-16620
+Rua Maria Inês de Castro Martins|Rua Catanduva|-846,-21854
+Rua Maria José Pesse Cerri||-677,-18869
+Rua Maria Julia Neves||-1267,-22698
+Rua Maria Luisa Finardi Mazetto||-1782,-15777
+Rua Maria Luiza Borella Fabbri||-5290,-21418
+Rua Maria Luiza Felix Teireira||-578,-19159
+Rua Maria Maffei de Souza Campos||-1513,-22898
+Rua Maria Marta Nunes||-3347,-21814
+Rua Maria Nazaré da Silva Izidoro||335,-21978
+Rua Maria Odette Grizolio Zanarelli||-2969,-17666
+Rua Maria Pascoti Moraes||-4908,-20443
+Rua Maria Patrocínia Moisés Spatti||-2916,-19159
+Rua Maria Rosa Bonafe||-4866,-22592
+Rua Maria Rosa Gandara Lagazzi|Rua Professor Ângelo Carminatti;Rua Professora Judith Ferrao Legaspe|-4575,-21853
+Rua Maria Simone Simeonatto|Rua Carmen Marquezani Ferreira da Silva;Rua Armando Pastorello|-3172,-19021
+Rua Maria Tereza da Cruz Fisher||-5457,-21494
+Rua Maria Terezinha Baroni Garbuio||-3377,-26029
+Rua Maria Vinia Batistella Malaman||-2038,-17517
+Rua Maria de Jesus Valt Pinto||-5275,-21220
+Rua Maria de Lourdes Rocha Daltro||-631,-22537
+Rua Maria do Carmo Borges Fin||-3691,-18515
+Rua Mariana Bárbara de Jesus|Rua Reinaldo Cavenaghi|-2157,-16160
+Rua Mariane de Souza Pereira de Camargo||-2596,-16401
+Rua Mariano Rossetti||-1029,-21893
+Rua Mario Klein|Rua Osorio Moretti|-2681,-19292
+Rua Martinho Chiarinotti||-5359,-21824
+Rua Martins Fontes||-3638,-22725
+Rua Marília|Rua José Simionato;Rua Marília 2;Rua Marília Dois;Rua João Favetta;Rua Barretos|-1430,-22252
+Rua Massao Saito||-4224,-19232
+Rua Matilde Barbosa|Rua Aníbal Denardi|-3125,-23888
+Rua Mato Grosso||-4276,-22832
+Rua Matão||-1532,-22106
+Rua Max Schmidt||-2086,-23792
+Rua Maximiliano Salviato||-3478,-20618
+Rua Melvin Jones|Rua Paulo Pascotti;Rua Vitorio Cerri;Rua João Roveroni;Rua João Constantino Gasparotto;Rua Americo Victoio Padula|-4156,-19379
+Rua Melânia Baraldi Maróstica||-81,-22238
+Rua Mem de Sá||-4011,-20529
+Rua Mercedes Maria Gino da Costa||-3012,-16801
+Rua Michel Feres||-4418,-20158
+Rua Miguel Canônico||-1428,-23804
+Rua Miguel Costa||-2280,-16406
+Rua Minas Gerais||-4161,-22872
+Rua Minuano||-128,-19561
+Rua Mirian Nunes Schwinden||-3581,-17202
+Rua Moacyr Matthiesen||-3656,-20350
+Rua Mogi Mirim||-2153,-21882
+Rua Mogi-Guaçu|Avenida Maria Aparecida Munis Michieli|-1525,-22325
+Rua Montalverne Virginia Alves||-5591,-22041
+Rua Monteiro Lobato||-3146,-22731
+Rua Mário Arthur Michielin||-3445,-20008
+Rua Mário Daltro||-2074,-23086
+Rua Mário Davolos||263,-22545
+Rua Mário Femena|Avenida Silvio Begnami;Rua Paulo Corte|-4457,-19953
+Rua Mário Grachet|Rua José Bordini;Rua Antônio Appolari;Rua Francisco Botelho|-3207,-18118
+Rua Mário Mazetto||-6069,-21821
+Rua Mário Michelin||-3021,-22625
+Rua Mário Neudini|Rua Wagner Wanek Martins|-4941,-21453
+Rua Mário Nicoletto||-1768,-15595
+Rua Mário Pastorello|Rua do Eletricista|-2642,-19094
+Rua Mário Santa Rosa||681,-21905
+Rua Mário Silva||925,-22158
+Rua Nacere Cosme|Rua Cassio Gonzaga;Rua Durval Belattini|-2859,-17123
+Rua Nadir Rodini Vansetti||-3291,-17225
+Rua Natal Gambini|Rua 12|-4068,-25324
+Rua Natal Mazetto||1152,-21661
+Rua Natal Mussarelli|Rua Luiz Michielin|-3238,-23802
+Rua Natal||-2036,-23565
+Rua Nathalino Alves de Oliveira||-3394,-19091
+Rua Natália Parotti de Sousa||-356,-18850
+Rua Natália Ulison Canonico||-4144,-20283
+Rua Nações Unidas|Rua Joaquim Nunes Rollo;Rua Padre Casemiro|-2307,-21829
+Rua Nelson Assumpção|Rua Nelson Assunção|-5297,-21723
+Rua Nelson Benedito Alves|Rua Alberto Lotto|-4640,-22106
+Rua Nelson Ferreira||-2180,-17464
+Rua Nelson Guerreiro Lara Franco||-2015,-20414
+Rua Nelson Telles||-3251,-25884
+Rua Nercio Nardi||-3451,-18975
+Rua Ney Alves Galante|Rua José Ney Galante|-288,-22262
+Rua Nicola Ricci||-2203,-17311
+Rua Nicolau Canônico||-1336,-23943
+Rua Nicolau Devitte||-2291,-17573
+Rua Nilo Peçanha||-3747,-23024
+Rua Nilson Zanchetta||-2328,-25072
+Rua Niterói||-1832,-23909
+Rua Nivaldo Antônio Dias||-3608,-18105
+Rua Noely Apolari Fornaro||-971,-20506
+Rua Norival Guadaghin Neto||-5719,-22015
+Rua Nove de Julho|Rua 9 de Julho|-2254,-21788
+Rua Nunes Machado||-2851,-22684
+Rua Nílson Giacomini||-1572,-20744
+Rua Octaviano Zutin||-1874,-20839
+Rua Octavio Daltro||-1949,-17283
+Rua Octávio Lussari||-3608,-18105
+Rua Odarcy Pereira Camargo|Rua das Margaridas|-4463,-25331
+Rua Odemir Gambini||-4596,-22063
+Rua Oduvaldo Chiarotto||171,-22213
+Rua Odécio Ambrósio Ferro|Rua Três;Rua 3|-3268,-17658
+Rua Odécio Micheti||-3654,-20863
+Rua Ofêu Zanuto Rezende||-5098,-21651
+Rua Olavo Peçanha||-3895,-22835
+Rua Olga Belatini Bonini||-2470,-25221
+Rua Olivério Morgado|Rua José Fernandes;Rua Laerte Tognasca|-1763,-16965
+Rua Olímpio Campanha||-2851,-17781
+Rua Olívia Baptistella Rossetti||-3167,-19588
+Rua Olívia de Campos Lorto Antunes|Rua 07|-3696,-16819
+Rua Olívio Deiusti||-2942,-17614
+Rua Orestes Ripp||-4595,-22842
+Rua Orfeu Colombini||320,-22294
+Rua Orlando Gasparotto||-145,-22077
+Rua Orlando Marrete||-1695,-20042
+Rua Orlando Zaniboni||-4418,-20158
+Rua Orlando Zorzo||-1995,-25207
+Rua Orpheu Chiraroello||-1551,-23022
+Rua Orácio Pereira do Nascimento||212,-22515
+Rua Oscar Emílio Ruegger||-1261,-23817
+Rua Osmany Carminatti||-2133,-17140
+Rua Osmy Figueiredo||-1617,-20566
+Rua Osorio Moretti||-2721,-19209
+Rua Osvaldo Viganó|Rua Oswaldo Viganó;Rua Laerte Cressoni;Rua Florianópolis|-2035,-24927
+Rua Osvaldo de Lollo||-2772,-23944
+Rua Oswaldo Antônio Cabora||-6042,-21760
+Rua Oswaldo Buzolin||-1976,-15862
+Rua Oswaldo Coroschel||-2827,-25953
+Rua Oswaldo Cruz|Rua das Quaresmeiras;Rua Marconi;Rua Castro Alves;Rua das Esmeraldas|-3348,-23272
+Rua Oswaldo Mazetto||-5117,-21594
+Rua Oswaldo Nocci||-2784,-24374
+Rua Oswaldo Rodrigues|Rua Nelson Benedicto Alves|-4662,-21927
+Rua Oswaldo Ronner Viganó|Rua 14|-3901,-25194
+Rua Oswaldo Russo Filho||-768,-22272
+Rua Oswaldo Russo||-2254,-23957
+Rua Otávio Merlo|Rua Condessa Alvares|-2362,-23442
+Rua Otávio Nucci||-2085,-17146
+Rua Otávio Ruegger||-1068,-23961
+Rua Ozair Zorzenon||-2876,-19403
+Rua Pacanhela||-1087,-20984
+Rua Padre Anchieta||-3508,-22676
+Rua Padre Bartolomeu de Gusmão|Rua Julieta Camargo|-4152,-21351
+Rua Padre Casemiro|Avenida Capitão Arthur dos Santos|-2318,-21690
+Rua Padre José Butti|Viela evanildo ArchÂngelo;Avenida Senedor César Lacerda da Vergueiro;Rua Silvo Luiz Mantelli|-2656,-23921
+Rua Padre João Drago||-3291,-16807
+Rua Padre Manoel da Nóbrega||-3770,-22939
+Rua Padre Oswaldo Vieira de Andrade|Rua Raul Marquezani;Rua José Luiz de Oliveira Ferraz;Rua Professor Ângelo Carminatti|-4586,-21670
+Rua Padre Santo Marino||-2238,-23860
+Rua Padre Ângelo Longhi|Rua Princessa Isabel|-3932,-22699
+Rua Palmira Amaral Favero||-723,-18879
+Rua Palmira Pipa Zani||-1862,-15883
+Rua Palmiro Bovo|Rua Wadih Georgeos Hoche|-1912,-16602
+Rua Palmiro Carrero|Rua das Gardenias|-3565,-24473
+Rua Palmiro Pereira de Godoy||-1132,-21859
+Rua Panamá||-2173,-23326
+Rua Paraguai||-3340,-21976
+Rua Paraná|Rua Santa Catarina;Rua Maranhão|-4340,-23251
+Rua Paraíba||-4423,-22925
+Rua Pardal||-4832,-22965
+Rua Pará||-4260,-22546
+Rua Paschoal Batel|Rua Antônio Delmonde|-2834,-20441
+Rua Paschoal João Remédio||345,-22240
+Rua Pastor Luiz Carlotti||-3530,-17429
+Rua Patativa||-5072,-22717
+Rua Paturi||-5428,-23092
+Rua Pau - Brasil||-1729,-21261
+Rua Paul Harris||-2457,-23352
+Rua Paula Dias Bueno Menegatti||-3787,-18353
+Rua Paulina Storolli Scamparini||951,-21766
+Rua Paulino Tonetto||-2771,-23451
+Rua Paulo Américo Russo||-3423,-20131
+Rua Paulo Botafava||-3530,-20264
+Rua Paulo Corte||-4723,-20384
+Rua Paulo Côrte||-4586,-20308
+Rua Paulo Eduardo da Silva||-3411,-17529
+Rua Paulo Guariento||-2357,-15928
+Rua Paulo Marquês de Figueiredo|Rua Aldolpho Fachini;Rua Alberto Lotto|-4699,-21802
+Rua Paulo Nilson Alexandrino de Souza||873,-22424
+Rua Paulo Ometto||-5991,-22107
+Rua Paulo Pascotti||-3875,-19687
+Rua Paulo Roberto Vasconcellos Rosolen||-5273,-22317
+Rua Paulo Rossini||-768,-18889
+Rua Pedro Alvares Cabral||-2940,-22618
+Rua Pedro Beretta||-2179,-20857
+Rua Pedro Borrasca||109,-22114
+Rua Pedro Buzo||-5513,-21473
+Rua Pedro Della Coletta|Rua Treze|-4670,-19459
+Rua Pedro Domingos||-2631,-24589
+Rua Pedro Feres|Avenida Senedor César Lacerda da Vergueiro;Rua Anturios;Rua das Rosas;Viela Demetrio Rodrigues|-2586,-24173
+Rua Pedro Ferreira Carapeba||-3563,-20977
+Rua Pedro Ferreira dos Passos||221,-21589
+Rua Pedro Figueiredo||-3650,-17585
+Rua Pedro Furlan||-2674,-24623
+Rua Pedro Georgiano Sobrinho||-4196,-19286
+Rua Pedro Ghirau||-2998,-17720
+Rua Pedro Ivan Morelli||-1873,-15731
+Rua Pedro Kauffmann||-2365,-16128
+Rua Pedro Luizão||-3548,-17997
+Rua Pedro Manente||-2085,-25522
+Rua Pedro Meneghim|Rua Pedro Meneghin|-788,-21851
+Rua Pedro Moscarde||-2618,-17323
+Rua Pedro Palma||-2589,-16338
+Rua Pedro Pereira de Camargo||-5796,-22182
+Rua Pedro Pessotto|Rua 21 de Setembro;Rua Vinte e Um de Setembro|-2453,-21383
+Rua Pedro Petrucci Neto||-1747,-19916
+Rua Pedro Roberto Boza||-5832,-21733
+Rua Pedro Tófolo||-2191,-20932
+Rua Pedro Valentim Guirau||-775,-22602
+Rua Pedro Viola||-3007,-17095
+Rua Pedro de Mello|Rua Lourenco Batistella;Rua Antenor Elias|-2680,-19835
+Rua Pedro do Carmo||-3982,-22904
+Rua Perdiz||-5124,-23189
+Rua Periquito||-5175,-23334
+Rua Pernambuco|Rua Uiapuru|-4561,-23151
+Rua Persio Galembeck Campos||-5767,-21791
+Rua Peru||-3239,-21913
+Rua Petrópolis||-2125,-24282
+Rua Piauí||-4272,-23144
+Rua Pica-Pau||-5016,-22969
+Rua Pindamonhangaba||-1710,-21898
+Rua Pintassilgo||-5072,-22717
+Rua Piracicaba||-1505,-21403
+Rua Pirassununga||-1915,-22248
+Rua Plínio Bonfante||-2571,-16217
+Rua Porto Alegre||-1891,-24242
+Rua Porto Ferreira||-1542,-21607
+Rua Presidente Roosevelt||-3730,-22344
+Rua Primo Basqueira||-1187,-24236
+Rua Primo Santo Antônio|Avenida Marginal|-2383,-24019
+Rua Princesa Isabel|Rua da Consolacao|-3669,-22326
+Rua Professor Carlos Alberto Dalla Costa|Rua Antionio Beinotti|-2813,-23649
+Rua Professor Oscar Alves Janeiro||-3225,-20758
+Rua Professor Sidney de Araújo Portugal||-4320,-21627
+Rua Professor Vicente Casale Pandovani|Rua dos Tapuias;Rua Doutor Luiz Nougues;Rua Vicente Casale Pandovani|-3390,-21391
+Rua Professor Waldir Severino||-5217,-21519
+Rua Professor Ângelo Carminatti|Rua Oswaldo Rodrigues|-4457,-22037
+Rua Professora Judith Ferrão Legaspe|Rua Nelson Benedicto Alves;Rua Oswaldo Rodrigues|-4636,-21828
+Rua Professora Maria Amália Zocchio Ridolfo||-4403,-21462
+Rua Prudente de Moraes||-3235,-22793
+Rua Pérsio Galembeck Campos||-5615,-21765
+Rua Quaresmeiras||-3025,-17798
+Rua Quatro||-1259,-21890
+Rua Quinze de Agosto|Rua 15 de Agosto|-2098,-22234
+Rua Rafael Sanches||-3216,-20567
+Rua Raimunda Crispim da Silva|Rua 10|-3758,-16676
+Rua Ranulfo Paulino Ramos||-3075,-16702
+Rua Raphael Petrucci||-5340,-21742
+Rua Raul Marchezani|Rua José Olivio Ribeiro|-4530,-22141
+Rua Recife||-1752,-24331
+Rua Reinaldo Cavenaghi||-2288,-16399
+Rua Reinaldo Steffani||-2183,-21003
+Rua Renaldo Baccaro||446,-22434
+Rua Renato Bortolucci||-2939,-20590
+Rua Reverendo Alva Hardie||-4588,-19483
+Rua Reynaldo Cavenaghi||-2065,-16499
+Rua Reynaldo José Geromel||-1712,-15442
+Rua Reynaldo Salomão|Rua Reinaldo Salomão|-5196,-22253
+Rua Ribeirão Preto||-1469,-21615
+Rua Riberto Brandit||-1012,-20316
+Rua Ricardo Luizon||-4005,-19440
+Rua Ricardo Victorino||-1855,-17288
+Rua Rinaldo Cressoni||-5049,-20153
+Rua Rio Amazonas||12231,-6695
+Rua Rio Atibaia||12613,-7138
+Rua Rio Camanducaia||12076,-6883
+Rua Rio Camburu||12704,-6738
+Rua Rio Capivari||12457,-6909
+Rua Rio Claro||-1450,-21730
+Rua Rio Dourado||12844,-6762
+Rua Rio Grande do Norte||-4471,-23121
+Rua Rio Grande do Sul||-4561,-23151
+Rua Rio Grande||12723,-6910
+Rua Rio Jacu||12659,-6694
+Rua Rio Jaguari||12613,-7138
+Rua Rio Jundiaí||12602,-6960
+Rua Rio Lençóis||12679,-6869
+Rua Rio Mogi Guaçu||12228,-7106
+Rua Rio Paraná||12267,-6980
+Rua Rio Pinheiros||12752,-7270
+Rua Rio Piracicaba||12287,-6914
+Rua Rio Sorocaba||12728,-6998
+Rua Rio Tietê||12364,-7149
+Rua Rio Turvo||12909,-6774
+Rua Rita de Martini Begnami|Rua Tapajos;Rua Aristides de Natal|-2580,-20223
+Rua Rivaldo Córnia||-3449,-17736
+Rua Robert Fulton||-4102,-21359
+Rua Robert Koch||-4229,-20920
+Rua Roberto Carbonero||-2586,-20282
+Rua Roberto Malaman||-4451,-24279
+Rua Roberto Paulino Ramos||-3152,-17698
+Rua Robson Rai Soares||-3530,-17429
+Rua Rodolpho Tognasca||-984,-21794
+Rua Rodrigo Luiz Lanza||-5078,-21706
+Rua Rodrigues Alves||-3235,-22793
+Rua Romano Coehi|Rua Romano Coghi|-5375,-21780
+Rua Roma||-2723,-23310
+Rua Romeu Albertino Fabri||-3103,-17508
+Rua Romeu Bascheira||-530,-22378
+Rua Romeu Dal Pietro||-4820,-19551
+Rua Romildo Borela||-2134,-22723
+Rua Rondônia||-4183,-22801
+Rua Ronnie Emerson Maciel||-6252,-21749
+Rua Rony Correa Gomes||-1646,-20689
+Rua Rosa Peixoto Grachet|Avenida Ferdinando Pietro Pavan;Rua Valdomiro Crepisky Filho|-3345,-17959
+Rua Rouxinol||-5208,-22781
+Rua Rubens Bueno||-2631,-24589
+Rua Rubens Chaves Rezende||-2509,-16136
+Rua Rubens Grrido Laguna||-2509,-16025
+Rua Rudolf Streit||-3669,-22112
+Rua Rui Barbosa||-3697,-22252
+Rua Rui Branco de Miranda||-906,-22500
+Rua Ruth Israel Noya Pires||-5057,-21760
+Rua Ruy B. Miranda||-848,-22464
+Rua Sabiá||-5096,-23084
+Rua Saldanha Marinho|Rua Floriano Peixoto|-2817,-23076
+Rua Salvador Baggio Filho||-1665,-23844
+Rua Salvador Carrascosa Rincon||-5238,-22269
+Rua Salvador Metzker||-4431,-19002
+Rua Santa Catarina|Rua Paraiba|-4540,-23228
+Rua Santa Cruz||-2940,-22618
+Rua Santa Dezotti||-4263,-24730
+Rua Santo Antônio||-3803,-22365
+Rua Santo Bovo||-2950,-26011
+Rua Santo Dalgê||1637,-18876
+Rua Santo Pavan||-983,-21857
+Rua Santo Sivassi||-1684,-17294
+Rua Santo Sivieiro|Rua Dez;Rua 10|-1331,-20958
+Rua Santo Stefani|Rua Domingos Marcucci|-2136,-16933
+Rua Santos Dumont|Avenida Capitão Arthur dos Santos|-2715,-21631
+Rua Santos||-954,-21462
+Rua Sebastião Afonso||-2776,-24014
+Rua Sebastião Alves Cavalheiro||951,-21766
+Rua Sebastião Apparecido Machado||-3652,-18719
+Rua Sebastião Boava||-1326,-22808
+Rua Sebastião Camargo Schimidt||-4484,-21538
+Rua Sebastião Chiaradia||-1610,-23021
+Rua Sebastião Costa||-5154,-21275
+Rua Sebastião Crepischi||-4724,-22833
+Rua Sebastião Dirceu Bovo|Rua Cordeiropolis;Rua Diadema|-1265,-21766
+Rua Sebastião Duarte Júnior||-78,-21795
+Rua Sebastião Marques da Silva||-338,-19032
+Rua Sebastião Pinto||-2048,-20196
+Rua Sebastião dos Santos||-4651,-22565
+Rua Seis|Rua 6|-4654,-20099
+Rua Senador Lacerda Franco||-2320,-22633
+Rua Sergio Henrique de Oliveira|Rua Aparecida da Cruz Mazzeto;Rua Glacomo de Lolo|-3231,-18202
+Rua Sergipe||-4354,-22645
+Rua Sete de Setembro|Rua 7 de Setembro|-2340,-22366
+Rua Silva Jardim||-2936,-22693
+Rua Silvia Teles||-2793,-22301
+Rua Silvino Bagio|Rua José Costa|-3495,-21454
+Rua Silvino Cagliardi||-3388,-19996
+Rua Silvino Squissatto|Rua Fortunato Baghin;Rua Antônio Roveroni;Rua Alpheo Francisco Morandim|-4975,-21979
+Rua Silvio Luis Mantelli|Rua Oswaldo Vigano|-2263,-24613
+Rua Silvio Pontes||-2254,-21788
+Rua Silvério Cressoni|Rua João Crepischi;Rua Tapojos|-2601,-20042
+Rua Sirlei Aparecida Storolli Witting||695,-22407
+Rua Sorocaba||-1264,-21586
+Rua Stephan Ruegger|Rua C|-1312,-24069
+Rua Sylvino S Pontes||-2374,-21857
+Rua Sylvio Corghi|Rua Ricardo Luizon;Avenida Ângelo Bollis;Avenida Melvin Jones;Rua João Roveroni|-3926,-19392
+Rua São Carlos||-1707,-21725
+Rua São Francisco||-3320,-23110
+Rua São Joaquim||-3338,-22610
+Rua São José||-3528,-22603
+Rua São Paulo||-3351,-22550
+Rua Sérgio Eduardo Pollo||-881,-20784
+Rua Sílvio Bonini||-3530,-22452
+Rua Sílvio Luiz Mantelli|Avenida Senedor César Lacerda da Vergueiro;Rua Padre José Butti|-2378,-24346
+Rua Tapuias|Rua dos Tapuias|-3420,-20997
+Rua Taubaté||-1804,-21930
+Rua Tenente Oswaldo Valério do Sacramento||-2593,-20285
+Rua Tercília Alves Cavalheiro Franzini|Rua Tercilia Alves Franzine|-4855,-22447
+Rua Tereza de Oliveira da Silva||-3192,-16926
+Rua Terezinha|Rua Terezina|-1964,-24270
+Rua Therezinha Apparecida Geromel Bordin|Rua 06|-3679,-16872
+Rua Thomas Edson|Rua Hercules Florence;Avenida Carlos Chagas;Rua Johan Gutemberg|-4114,-20993
+Rua Thomas Geferson||-4199,-20516
+Rua Tico-Tico||-5248,-22668
+Rua Tietê|Rua Garca|-1336,-22085
+Rua Tiradentes|Rua Treze de Maio;Rua 13 de Maio;Rua Visconde do Rio Branco;Rua Júlio Mesquita|-2496,-22752
+Rua Treze de Maio|Rua 13 de Maio|-2325,-22563
+Rua Três||-4469,-20443
+Rua Tupã|Rua Victoria Denardi Filho;Rua Osvaldo Russo Junior|-1022,-22214
+Rua Uirapuru||-4797,-22917
+Rua Uruguai||-3376,-22051
+Rua Vadirley Emilia Consoni Meneghetti (Vadinha)|Rua 2|-338,-19032
+Rua Valdete Eliana Zanon Pagotti||1513,-18766
+Rua Valentim Guirau|Rua Gino Bolognesi|-924,-22616
+Rua Valentim Perinotto||-4121,-19096
+Rua Valéria Grossi Pereira||-2728,-16213
+Rua Veneraldo Davanço||-3389,-17290
+Rua Venezuela||-2138,-23103
+Rua Venâncio Padula|Rua Vicente Blanco;Viela Geraldino Curriel;Rua Max Schimidt;Rua Afonso Bueno|-2124,-23876
+Rua Venâncio Pádula||-2247,-23713
+Rua Vereador Antônio Francisco Santana||-5991,-22107
+Rua Vereador Eolo Camargo Preto||-2745,-21770
+Rua Vereador João Nunes Rollo||-1210,-24094
+Rua Vereador Laurindo Bonini||-3535,-18673
+Rua Vereador Lupércio Dias de Campos Bueno||-1852,-23163
+Rua Vereador Lupércio Ortiz de Camargo||-1451,-22424
+Rua Vereador Éolo Camargo Preto||-2881,-21781
+Rua Veroca||10437,-8427
+Rua Vicente Baptista||-429,-18971
+Rua Vicente Blanco|Rua Venancio Padula;Rua Max Schimidt|-1921,-23671
+Rua Vicente Ferreira dos Santos||-2226,-23852
+Rua Vicente de Carvalho||-3351,-22550
+Rua Victor Mazon||345,-22240
+Rua Victorino Antognolli|Rua Carlos Cerri;Rua Cecilia Bollis Spatti;Rua Cezar Zanca|-2179,-16681
+Rua Victorino Lombi|Rua Victorio Lombi|-3207,-17331
+Rua Victório Bellini|Rua Ricardo Luizon;Avenida Ângelo Bollis;Rua João Roveroni|-4047,-19466
+Rua Victório Berreta Filho||-3331,-19348
+Rua Victório Cerri||-4347,-19888
+Rua Victório Denardi Filho||-671,-22218
+Rua Victório Festa|Paulo Corte|-4392,-20342
+Rua Victório Magrini||-4810,-22507
+Rua Vilson Luiz Milarê||-737,-19297
+Rua Vinte e Quatro de Março|Rua 24 de Março|-2174,-22349
+Rua Virgílio Buzon||517,-21814
+Rua Virgílio Salviatto||-1723,-17384
+Rua Visconde do Rio Branco|Rua Júlio Mesquita;Rua Benjamin Constant|-2412,-22642
+Rua Vital Brasil||-3840,-23025
+Rua Vitória Fachini Bizon||-2169,-20932
+Rua Vitória Régia||-3740,-24554
+Rua Vitória||-1736,-23834
+Rua Vitório Batistella|Rua José Salome|-2691,-19883
+Rua Vitório Mazon||-2850,-19928
+Rua Vitório Zambom||-3149,-23264
+Rua Vivaldo Storolli||-309,-22206
+Rua Viviane Cristina Hepfner||-3136,-17074
+Rua Voluntários 32|Rua das Azaleias;Rua Floriza Maria da Conceição|-2755,-23745
+Rua Wadih Georgeos Hoche|Rua Euzebio Cosmo|-1657,-16743
+Rua Wagner Waneck Martins||-4974,-21308
+Rua Waldemar Alves dos Santos||-2274,-16995
+Rua Waldemar Beteguella||1461,-18846
+Rua Waldemar Boldrin||-1642,-23345
+Rua Waldemar Cressoni||-4805,-20434
+Rua Waldemar de Ponte||-2128,-17141
+Rua Waldi de Oliveira||-3423,-19033
+Rua Waldir Antônio Pohl|Rua Antônio Delmonde|-2855,-20321
+Rua Waldomiro Crepisky Filho||-3138,-18361
+Rua Waldomiro Kauffmann||-1273,-21065
+Rua Walmir Luiz Orpinelli||-1042,-20425
+Rua Walmor Kaufmann||-3003,-16745
+Rua Walter Bento de Moraes||-1553,-20638
+Rua Walter Victor Rugger||-2426,-17436
+Rua Walter de Sá Andrade||-1818,-23798
+Rua Willian Crooker|Avenida Carlos Chagas|-4008,-21059
+Rua Wilson Roberto Mariano||-4650,-22911
+Rua Xavantes||-108,-19098
+Rua Yolando Landgraff||-2007,-16470
+Rua Zulmiro Trova||-3820,-20678
+Rua da Consolação||-3530,-22452
+Rua da Doméstica||-2624,-18079
+Rua da Paz||-4125,-20543
+Rua da Tecelã||-2302,-17925
+Rua das Aroeiras||-1966,-21082
+Rua das Azaleias|Rua dos Girassois;Rua das Orquídeas|-3030,-23692
+Rua das Camélias||-3389,-23664
+Rua das Candiubas||-1554,-21118
+Rua das Castanheiras||-2016,-20956
+Rua das Cerejeiras||-1826,-21008
+Rua das Esmeraldas||-3118,-23182
+Rua das Espatódias||673,-19869
+Rua das Figueiras||-3974,-23335
+Rua das Flores||-3785,-24593
+Rua das Gardênias||-3889,-24445
+Rua das Glicínias|Rua das Primaveras|-3344,-23851
+Rua das Hortencias||-2686,-23703
+Rua das Hortências|Rua Anturios|-2982,-23740
+Rua das Laranjeiras||-5795,-22529
+Rua das Louveiras||-1814,-21194
+Rua das Mangueiras||-5513,-22361
+Rua das Margaridas||-3740,-24554
+Rua das Nogueiras||-3841,-23311
+Rua das Oliveiras||-1793,-21389
+Rua das Orquídeas|Rua das Violetas|-2777,-23537
+Rua das Paineiras||-5482,-22259
+Rua das Palmas||-3657,-24677
+Rua das Palmeiras||-3802,-23228
+Rua das Petúnias||-3402,-23847
+Rua das Pitangeiras||-1928,-21476
+Rua das Primaveras|Rua das Glicinias;Rua das Camellias;Rua Luiz Michielin|-3419,-23849
+Rua das Quaresmeiras|Rua dos Buritis;Rua Oswalso Cruz;Rua Marconi|-3505,-23245
+Rua das Rosas|Rua dos Miozotis;Rua Maria Cristina Franco Barbosa;Avenida Dona Renata;Rua das Hortencias;Rua dos Lirios|-3119,-23782
+Rua das Sapucaias||-1932,-21289
+Rua das Tarumãs||-1780,-21304
+Rua das Tulipas|Rua Maria Cristina Franco Barbosa;Rua dos Carvos|-3389,-23664
+Rua das Violetas|Rua Antionio Beinotti;Avenida Dona Renata;Rua Oswaldo Nucci|-2897,-23786
+Rua das Árvores||-3770,-23303
+Rua do Abatedeuro||-1257,-20831
+Rua do Autônomo||-2553,-18100
+Rua do Carpinteiro||-2349,-18013
+Rua do Comerciário||-2035,-17839
+Rua do Eletricista||-2544,-17959
+Rua do Estudante||-2532,-18084
+Rua do Lavrador||-2234,-17793
+Rua do Mecânico||-2416,-18092
+Rua do Metalúrgico||-2154,-18070
+Rua do Motorista||-2109,-17982
+Rua do Pedreiro||-2257,-17838
+Rua do Servidor Público||-2325,-17971
+Rua dos Aimorés||-2453,-21383
+Rua dos Antúrios|Rodovia Anhanguera;Avenida Dona Renata;Rua Oswaldo Nucci|-2884,-23776
+Rua dos Buritis|Avenida Govermador Garcez;Rua das Quaresmeiras|-3586,-23217
+Rua dos Cambarás||-1879,-21402
+Rua dos Carvalhos||-1969,-21032
+Rua dos Cedros||-3667,-23329
+Rua dos Coqueiros||-1794,-20921
+Rua dos Coroados||-3035,-21387
+Rua dos Cravos|Rua das Tulipas|-3008,-23574
+Rua dos Diamantes||-3180,-22980
+Rua dos Eucaliptos||-5705,-22265
+Rua dos Girassóis||-2923,-23860
+Rua dos Guaianases||-3610,-21073
+Rua dos Guaranis||-3765,-21333
+Rua dos Indaiás||843,-19396
+Rua dos Ipês||-1606,-21162
+Rua dos Italianos|Rua Oswaldo Cruz;Rua das Esmeraldas;Rua Castro Alves;Rua Marconi|-3276,-23244
+Rua dos Jacarandás||-1605,-21270
+Rua dos Jambeiros||-5569,-22600
+Rua dos Jatobás||-1609,-21287
+Rua dos Jequitibás||-3906,-23322
+Rua dos Juazeiros||-1716,-21266
+Rua dos Lírios|Rua das Azaleias|-3120,-23788
+Rua dos Pinheirais||-3906,-23322
+Rua dos Pinheiros||-1923,-21455
+Rua dos Rubis||-3069,-23345
+Rua dos Salgueiros||-1981,-21428
+Rua dos Topázios||-3139,-23116
+Rua dos Tupis||-3870,-21271
+Rua Álvares de Azevedo||-3894,-23005
+Rua Álvaro França||-3939,-18445
+Rua Ângela Cecília Brina Furlan||-5554,-21644
+Rua Ângelo Bertolini||-1610,-23021
+Rua Ângelo Cerri||69,-21591
+Rua Ângelo Chirardini||-1768,-15595
+Rua Ângelo Consoni|Rua 9;Rua Nove|-2788,-17655
+Rua Ângelo Corte|Rua 25;Rua Sebastião Dirceu Bovo;Rua Vinte e Cinco;Rua Matao|-1132,-21948
+Rua Ângelo Cressoni||-1852,-23125
+Rua Ângelo Ferro||-70,-21994
+Rua Ângelo Francato|Rua Ângelo Francatto;Rua Clementino Cascelli;Rua Laerte Tognasca|-1720,-16877
+Rua Ângelo Francatto||-2031,-16729
+Rua Ângelo Lussari||-1992,-24970
+Rua Ângelo Pastorello||-3468,-21094
+Rua Ângelo Pavan||-4381,-25266
+Rua Ângelo Rossi||-5039,-21816
+Rua Ângelo Trindade||-2262,-22249
+Rua Ângelo Zutin||-3590,-19850
+Rua Élio L. Delolo||221,-21589
+Rua Étore Cortella Neto||-1719,-15834
+Rua Ítalo Bovo||-4831,-22516
+Rua Ítalo Scanavini||-2145,-21706
+Travessão que Liga Fábio da Silva Prado a Estrada do Bairro Campo Novo||2199,-16548
+Trecho de possível Estrada Municipal||5259,-5963
+Viaduto Carlos G. Bolles||-2948,-23488
+Viaduto Michel L. Trova||-4878,-21191
+Viaduto Nelson Bovo||-2680,-23534
+Viaduto Tenente Laerte Januário de Moraes||-4776,-22128
+Viela José Nava||-2118,-24022
+Ângelo Spatti||-1048,-28137

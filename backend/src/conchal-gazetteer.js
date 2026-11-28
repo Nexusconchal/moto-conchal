@@ -1,4 +1,4 @@
-// Cadastro local de ruas das cidades atendidas (Conchal, Aguai e Engenheiro Coelho).
+// Cadastro local de ruas das cidades atendidas (Conchal, Aguai, Engenheiro Coelho e Araras).
 //
 // Fonte principal: IBGE CNEFE (Censo 2022) - todos os enderecos do municipio com
 // numero, bairro, CEP e coordenada. Fonte complementar: OpenStreetMap (nomes com
@@ -46,7 +46,7 @@ const TITLES = new Set(['doutor', 'doutora', 'professor', 'professora', 'preside
 const BAIRRO_GENERIC = new Set(['jardim', 'vila', 'parque', 'conjunto', 'residencial', 'habitacional', 'bairro', 'chacara', 'chacaras',
   'distrito', 'loteamento', 'condominio', 'recanto', 'nucleo', 'deputado', 'prefeito', 'vereador']);
 const NOT_BAIRRO = /\b(casa|apto|apartamento|ap|bloco|bl|fundos|frente|ref|referencia|perto|proximo|prox|ao lado|esquina|portao|cep|tel|telefone|whats|zap|obs|cliente|entregar|entrega|pagamento|troco|pix|cartao|dinheiro)\b/;
-const NEARBY_CITIES = ['martinho prado', 'mogi guacu', 'mogi mirim', 'artur nogueira', 'arthur nogueira', 'araras', 'americana', 'limeira', 'leme',
+const NEARBY_CITIES = ['martinho prado', 'mogi guacu', 'mogi mirim', 'artur nogueira', 'arthur nogueira', 'americana', 'limeira', 'leme',
   'pirassununga', 'rio claro', 'campinas', 'cosmopolis', 'estiva gerbi', 'santo antonio de posse', 'holambra'];
 
 // aliases: como a propria cidade aparece no texto digitado (e nos bairros do IBGE).
@@ -57,7 +57,9 @@ export const GAZETTEER_CITIES = {
     osmBox: { minLat: -22.386, maxLat: -22.29, minLon: -47.187, maxLon: -47.15 } },
   aguai: { name: 'Aguaí', file: 'aguai', cep: '13860000', aliases: ['aguai'], places: ['aguai'] },
   engenheiro_coelho: { name: 'Engenheiro Coelho', file: 'engenheiro_coelho', cep: '13445000',
-    aliases: ['engenheiro coelho', 'eng coelho', 'engenhero coelho'], places: ['engenheiro coelho', 'eng coelho'] }
+    aliases: ['engenheiro coelho', 'eng coelho', 'engenhero coelho'], places: ['engenheiro coelho', 'eng coelho'] },
+  // Araras tem CEP por rua (13600-001 a 13609-999); o geral da cidade vale so para rua que nao veio do IBGE.
+  araras: { name: 'Araras', file: 'araras', cep: '13600000', aliases: ['araras'], places: ['araras'] }
 };
 
 export const stripAccents = value => String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -116,19 +118,28 @@ function tokenize(value) {
   return { type, significant, titles };
 }
 
-function editDistance(a, b) {
-  // Distancia de edicao com troca de letras vizinhas ("pamlas" -> "palmas" = 1).
+function editDistance(a, b, max = 3) {
+  // Distancia de edicao com troca de letras vizinhas ("pamlas" -> "palmas" = 1). Passou de max: devolve 9.
   if (a === b) return 0;
-  if (Math.abs(a.length - b.length) > 3) return 9;
-  const rows = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  if (Math.abs(a.length - b.length) > Math.min(3, max)) return 9;
+  // So as 3 ultimas linhas da tabela (a troca de letras vizinhas olha 2 linhas para tras).
+  const n = b.length;
+  let before = new Array(n + 1).fill(0);
+  let previous = Array.from({ length: n + 1 }, (_, j) => j);
+  let current = new Array(n + 1).fill(0);
   for (let i = 1; i <= a.length; i++) {
-    for (let j = 1; j <= b.length; j++) {
+    current[0] = i;
+    for (let j = 1; j <= n; j++) {
       const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      rows[i][j] = Math.min(rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) rows[i][j] = Math.min(rows[i][j], rows[i - 2][j - 2] + 1);
+      let value = Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) value = Math.min(value, before[j - 2] + 1);
+      current[j] = value;
     }
+    // Esta linha e a anterior ja passaram do limite: as proximas tambem passam (a troca olha 2 linhas atras).
+    if (Math.min(...current) > max && Math.min(...previous) >= max) return 9;
+    [before, previous, current] = [previous, current, before];
   }
-  return rows[a.length][b.length];
+  return previous[n] > max ? 9 : previous[n];
 }
 
 function tokenSimilarity(q, c) {
@@ -137,7 +148,9 @@ function tokenSimilarity(q, c) {
   if (c.word.length === 1) return q.word.startsWith(c.word) ? 0.7 : 0;
   if (/^\d+$/.test(q.word) || /^\d+$/.test(c.word)) return 0;
   const min = Math.min(q.key.length, c.key.length);
-  const distance = editDistance(q.key, c.key);
+  // So conta distancia 1 (4+ letras), 2 (6+) ou 3 (9+): fora disso nem calcula.
+  const allowed = min >= 9 ? 3 : min >= 6 ? 2 : min >= 4 ? 1 : 0;
+  const distance = allowed ? editDistance(q.key, c.key, allowed) : 9;
   if (distance === 1 && min >= 4) return 0.85;
   if (distance === 2 && min >= 6) return 0.72;
   if (distance === 3 && min >= 9) return 0.62;
@@ -388,14 +401,35 @@ export function createGazetteer({ city: cityKey = 'conchal', cnefeText, osmText,
 
   const entries = cnefe.map(street => ({ ...street, source: 'ibge-cnefe-2022', names: [tokenize(street.name)], display: titleCase(street.name), bairroInfo: bairroInfo(street.bairro) }));
   // Nome com acento vindo do OSM quando for claramente a mesma rua; ruas que so existem no OSM entram como extra.
+  // Usa o nome do OSM so para recuperar acentos (mesmo nome letra por letra; vale o primeiro do OSM).
+  const osmByPlain = new Map();
+  for (const item of osm) {
+    const plain = rawWords(item.name).join(' ');
+    if (!osmByPlain.has(plain)) osmByPlain.set(plain, item);
+  }
   for (const entry of entries) {
-    // Usa o nome do OSM so para recuperar acentos (mesmo nome letra por letra).
-    const plain = rawWords(entry.name).join(' ');
-    const twin = osm.find(item => rawWords(item.name).join(' ') === plain);
+    const twin = osmByPlain.get(rawWords(entry.name).join(' '));
     if (twin) entry.display = twin.name;
   }
+  // Rua do OSM ja conhecida = mesmo nome numa rua do IBGE a menos de 1,5 km. Grade de 0,015 grau (~1,6 km):
+  // basta olhar a celula da rua e as 8 vizinhas (antes comparava com todas e Araras levava ~16 s para carregar).
+  const CELL = 0.015;
+  const cellKey = (lat, lon) => `${Math.floor(lat / CELL)}|${Math.floor(lon / CELL)}`;
+  const grid = new Map();
+  for (const entry of entries) {
+    if (!Number.isFinite(entry.center?.lat) || !Number.isFinite(entry.center?.lon)) continue;
+    const key = cellKey(entry.center.lat, entry.center.lon);
+    if (!grid.has(key)) grid.set(key, []);
+    grid.get(key).push(entry);
+  }
+  const nearbyIbge = center => {
+    if (!Number.isFinite(center?.lat) || !Number.isFinite(center?.lon)) return [];
+    const row = Math.floor(center.lat / CELL), col = Math.floor(center.lon / CELL), list = [];
+    for (let dr = -1; dr <= 1; dr += 1) for (let dc = -1; dc <= 1; dc += 1) list.push(...(grid.get(`${row + dr}|${col + dc}`) || []));
+    return list;
+  };
   for (const candidate of osmTokens) {
-    const known = entries.some(entry => entry.source !== 'osm' && distanceKm(entry.center, candidate.item.center) < 1.5 && candidate.names.some(tokens => streetNameScore(tokens, entry.names[0]) >= 0.85));
+    const known = nearbyIbge(candidate.item.center).some(entry => distanceKm(entry.center, candidate.item.center) < 1.5 && candidate.names.some(tokens => streetNameScore(tokens, entry.names[0]) >= 0.85));
     if (!known) entries.push({ name: candidate.item.name, display: candidate.item.name, bairro: '', cep: city.cep, center: candidate.item.center, points: [], source: 'osm', names: candidate.names, bairroInfo: bairroInfo('') });
   }
 

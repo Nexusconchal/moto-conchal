@@ -18,7 +18,8 @@ const OVERPASS_URLS = ['https://overpass-api.de/api/interpreter', 'https://overp
 const CITIES = {
   conchal: { zip: '3512209_CONCHAL.zip', overpass: '[out:json][timeout:90];way["highway"]["name"](-22.44,-47.30,-22.24,-47.08);out tags geom;' },
   aguai: { zip: '3500303_AGUAI.zip', overpass: '[out:json][timeout:90];area["IBGE:GEOCODIGO"="3500303"]->.a;way["highway"]["name"](area.a);out tags geom;' },
-  engenheiro_coelho: { zip: '3515152_ENGENHEIRO_COELHO.zip', overpass: '[out:json][timeout:90];area["IBGE:GEOCODIGO"="3515152"]->.a;way["highway"]["name"](area.a);out tags geom;' }
+  engenheiro_coelho: { zip: '3515152_ENGENHEIRO_COELHO.zip', overpass: '[out:json][timeout:90];area["IBGE:GEOCODIGO"="3515152"]->.a;way["highway"]["name"](area.a);out tags geom;' },
+  araras: { zip: '3503307_ARARAS.zip', overpass: '[out:json][timeout:180];area["IBGE:GEOCODIGO"="3503307"]->.a;way["highway"]["name"](area.a);out tags geom;' }
 };
 const BASE_LAT = -22.33;
 const BASE_LON = -47.16;

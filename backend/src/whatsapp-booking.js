@@ -24,7 +24,8 @@ export const MAX_LOOKUPS_PER_HOUR = 30;
 export const BOOKING_CITIES = [
   { key: 'conchal', name: 'Conchal' },
   { key: 'aguai', name: 'Aguaí' },
-  { key: 'engenheiro_coelho', name: 'Engenheiro Coelho' }
+  { key: 'engenheiro_coelho', name: 'Engenheiro Coelho' },
+  { key: 'araras', name: 'Araras' }
 ];
 const COLLECTING = ['nome', 'origem', 'cidade_origem', 'destino', 'cidade_destino', 'confirmar'];
 
@@ -53,6 +54,7 @@ export function cityChoice(text) {
   if (t === '1' || /\bconchal\b/.test(t)) return 'conchal';
   if (t === '2' || /\baguai\b/.test(t)) return 'aguai';
   if (t === '3' || /\b(engenheiro coelho|eng coelho|coelho)\b/.test(t)) return 'engenheiro_coelho';
+  if (t === '4' || /\bararas\b/.test(t)) return 'araras';
   return '';
 }
 
@@ -60,7 +62,7 @@ const money = value => Number(value || 0).toLocaleString('pt-BR', { style: 'curr
 const distance = value => `${Number(value || 0).toFixed(1).replace('.', ',')} km`;
 const firstName = name => String(name || '').split(' ')[0];
 const cityName = key => BOOKING_CITIES.find(item => item.key === key)?.name || '';
-const CITY_QUESTION = '🏙️ *Em qual cidade fica esse endereço?*\n\n1️⃣ Conchal\n2️⃣ Aguaí\n3️⃣ Engenheiro Coelho\n\nResponda com o número.';
+const CITY_QUESTION = '🏙️ *Em qual cidade fica esse endereço?*\n\n1️⃣ Conchal\n2️⃣ Aguaí\n3️⃣ Engenheiro Coelho\n4️⃣ Araras\n\nResponda com o número.';
 const ORIGIN_QUESTION = '📍 *Onde você está?*\n\n📲 Mande sua *localização*: toque no 📎 › *Localização* › *Localização atual*\n✍️ Ou escreva *rua, número e bairro*';
 const DESTINATION_QUESTION = '🏁 *Para onde você vai?*\n\n✍️ Escreva *rua, número e bairro* (e a cidade, se for fora)\n📌 Ou mande a localização do destino';
 const HELP = '\n\n❌ Para desistir: *CANCELAR*\n🙋 Falar com uma pessoa: *ATENDENTE*';
@@ -146,7 +148,7 @@ export function createWhatsappBooking({ db, encrypt, decrypt, now = () => Date.n
 
   function placeProblem(result, role) {
     if (result?.motivo === 'limite') return 'Muitas buscas de endereço nesta última hora. Tente de novo mais tarde, peça pelo app ou escreva ATENDENTE.';
-    if (result?.motivo === 'fora_da_area') return 'Por enquanto buscamos passageiros em Conchal, Aguaí e Engenheiro Coelho. Mande um endereço de saída numa dessas cidades ou a sua localização.';
+    if (result?.motivo === 'fora_da_area') return 'Por enquanto buscamos passageiros em Conchal, Aguaí, Engenheiro Coelho e Araras. Mande um endereço de saída numa dessas cidades ou a sua localização.';
     const suggestions = (result?.sugestoes || []).slice(0, 3);
     if (suggestions.length) return `😕 Não achei exatamente esse endereço. Será algum destes?\n\n${suggestions.map((item, index) => `${['1️⃣', '2️⃣', '3️⃣'][index]} ${item}`).join('\n')}\n\n👉 Responda com o número, ou escreva o endereço de novo com *rua, número e bairro*.`;
     return role === 'origem'

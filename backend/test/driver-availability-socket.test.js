@@ -32,7 +32,7 @@ test('namespace verifies proof, does not bypass private root rooms, and counts o
   assert.equal(initial.preferenceMissing, true);
   assert.equal(h.presence.publicCounts().counts.conchal, 0);
   assert.equal((await emit(s, 'availability:set', { available: true, driverCpf: '99999999999', cities: { aguai: true } })).ok, true);
-  assert.deepEqual(h.presence.publicCounts().counts, { conchal: 1, aguai: 0, engenheiro_coelho: 0 });
+  assert.deepEqual(h.presence.publicCounts().counts, { conchal: 1, aguai: 0, engenheiro_coelho: 0, araras: 0 });
   assert.equal((await emit(s, 'availability:set', { available: 'true' })).ok, false);
 });
 test('incorrect credentials never create a public online driver', async t => {

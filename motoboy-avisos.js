@@ -140,6 +140,7 @@
     ["conchal", "Conchal", "https://t.me/+M49aycYVf_kyZjUx"],
     ["aguai", "Aguaí", "https://t.me/+-4wK_5c2Rks3OTMx"],
     ["engenheiro_coelho", "Engenheiro Coelho", "https://t.me/+hxfRgsNR1VcxYzVh"],
+    ["araras", "Araras", ""], // grupo de Araras ainda nao criado: aparece como "em breve"
   ];
 
   // App da Play Store: mostra se o alerta continuo ("MotoJa, bora rodar" ate alguem aceitar,
@@ -173,7 +174,9 @@
         <span class="${devices ? "ok" : "no"}">${devices ? `✅ Notificação em ${devices} aparelho${devices > 1 ? "s" : ""}` : "⚠️ Notificação do aparelho desligada"}</span>
       </div>
       ${statusAlertaContinuo()}
-      ${GRUPOS_TELEGRAM.map(([id, nome, link]) => `<a class="secondary mjx-grupo${id === cidade ? " sua" : ""}" href="${link}" target="_blank" rel="noopener">✈️ Grupo de ${nome}${id === cidade ? " (sua cidade)" : ""}</a>`).join("")}
+      ${GRUPOS_TELEGRAM.map(([id, nome, link]) => link
+        ? `<a class="secondary mjx-grupo${id === cidade ? " sua" : ""}" href="${link}" target="_blank" rel="noopener">✈️ Grupo de ${nome}${id === cidade ? " (sua cidade)" : ""}</a>`
+        : `<span class="secondary mjx-grupo" aria-disabled="true" style="opacity:.55">✈️ Grupo de ${nome} (em breve)</span>`).join("")}
       ${opcaoTelaEsperando()}
       <button type="button" class="secondary" data-mjx-teste>Testar aviso agora</button>
       <p class="mjx-sub" data-mjx-msg></p>

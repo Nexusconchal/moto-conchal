@@ -116,3 +116,18 @@ test('numbered streets without the word Rua still reject a different street',()=
     assert.equal(ctx.resultadoEnderecoConfiavel(text,wrong,wrong.formatted),false);assert.equal(addressFeatureMatches(text,wrong),false);
   }
 });
+
+test('a store in Araras searches addresses typed without a city in Araras (Conchal stores keep Conchal)', () => {
+  ctx.document = { getElementById: () => ({ value: 'Rua Tiradentes, 800, Centro, Araras' }) };
+  try {
+    const attempts = ctx.tentativasGeocode('rua dona renata 1500');
+    assert.match(attempts[0].texto, /, Araras, SP, Brasil$/);
+    assert.equal(attempts[0].esperado, 'araras');
+    assert.equal(attempts[0].bias, 'proximity:-47.384,-22.357');
+    // "Rua Araras" e nome de rua em Conchal: a loja continua sendo de Conchal.
+    ctx.document = { getElementById: () => ({ value: 'Rua Araras, 130, Centro, Conchal' }) };
+    assert.match(ctx.tentativasGeocode('rua dona renata 1500')[0].texto, /, Conchal, SP, Brasil$/);
+  } finally {
+    delete ctx.document;
+  }
+});
