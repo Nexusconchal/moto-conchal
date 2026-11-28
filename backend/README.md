@@ -51,7 +51,7 @@ Obrigatorias:
 - `TELEGRAM_CHAT_ID_AGUAI` opcional, para avisar as corridas de Aguaí em um grupo separado
 - `TELEGRAM_CHAT_ID_ENGENHEIRO_COELHO` opcional, para avisar as corridas de Engenheiro Coelho em um grupo separado
 - `TELEGRAM_CHAT_ID_ARARAS` opcional, para avisar as corridas e entregas de Araras no grupo do Telegram de Araras
-- `WHATSAPP_INVITE_ARARAS` opcional, codigo do convite do grupo de WhatsApp dos motoboys de Araras (o que vem depois de chat.whatsapp.com/)
+- `WHATSAPP_INVITE_ARARAS` opcional, troca o convite do grupo de WhatsApp dos motoboys de Araras (o que vem depois de chat.whatsapp.com/); sem ela vale o grupo atual
 - `ALLOWED_ORIGINS` com os dominios autorizados, separados por virgula. Padrao: GitHub Pages do app e Render.
 
 ## Endpoints principais
