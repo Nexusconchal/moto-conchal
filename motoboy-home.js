@@ -98,7 +98,7 @@
       <div class="mjhome-prefs" data-home-prefs hidden>
         <div class="mjhome-prefs-sheet" role="dialog" aria-label="Preferências">
           <div class="mjhome-prefs-h"><h2>Preferências</h2><button type="button" class="mjhome-round" data-home-prefs-fechar aria-label="Fechar">✕</button></div>
-          <p class="mjhome-prefs-txt">A cidade vem do GPS: você recebe corridas e entregas da cidade onde está (Conchal, Aguaí ou Eng. Coelho). Fora delas, as chamadas param e voltam sozinhas quando você volta.</p>
+          <p class="mjhome-prefs-txt">A cidade vem do GPS: você recebe corridas e entregas da cidade onde está (Conchal, Aguaí, Eng. Coelho ou Araras). Fora delas, as chamadas param e voltam sozinhas quando você volta.</p>
           <div data-home-cidades></div>
         </div>
       </div>`;
@@ -205,7 +205,7 @@
     const go = $('[data-home-go]');
     const procurando = $('[data-home-procurando]');
     let estado = 'indisponivel';
-    // GPS fora de Conchal, Aguai e Eng. Coelho: nao chega chamada. Nao pode parecer "procurando".
+    // GPS fora de Conchal, Aguai, Eng. Coelho e Araras: nao chega chamada. Nao pode parecer "procurando".
     const fora = d.ligado && opcoes?.foraDaArea?.() === true;
     if (d.ligado && d.ocupado) estado = 'ocupado';
     else if (fora) estado = 'fora';
@@ -223,7 +223,7 @@
       : estado === 'fora' ? 'Fora da área'
         : estado === 'conectando' ? 'Reconectando…' : 'Procurando chamadas';
     $('[data-home-procurando-sub]').textContent = estado === 'fora'
-      ? 'Sem chamadas aqui · volte para Conchal, Aguaí ou Eng. Coelho'
+      ? 'Sem chamadas aqui · volte para Conchal, Aguaí, Eng. Coelho ou Araras'
       : [opcoes?.resumoCidades?.(), resumoServicos()].filter(Boolean).join(' · ');
     $('[data-home-pausar]').disabled = !d.pronto;
     const conferir = $('[data-home-conferir]');
@@ -242,7 +242,7 @@
     $('[data-home-estado-sub]').textContent = estado === 'indisponivel'
       ? (d.pronto ? 'Toque no botão para receber chamadas' : d.texto || 'Conectando ao servidor…')
       : estado === 'fora'
-        ? 'Você não recebe chamadas aqui. Quando o GPS mostrar Conchal, Aguaí ou Eng. Coelho, elas voltam sozinhas.'
+        ? 'Você não recebe chamadas aqui. Quando o GPS mostrar Conchal, Aguaí, Eng. Coelho ou Araras, elas voltam sozinhas.'
         : d.texto;
     desenharEu();
     renderAtivo();

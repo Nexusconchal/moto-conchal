@@ -24,7 +24,7 @@ test('closing the app keeps Disponivel counted; only the panel session expires a
 });
 test('only server supplied service cities are counted, and city changes update counts', () => {
   const { p } = harness(); ready(p); ready(p, other, 'other', { conchal: true, aguai: true });
-  assert.deepEqual(p.publicCounts().counts, { conchal: 2, aguai: 1, engenheiro_coelho: 0 });
+  assert.deepEqual(p.publicCounts().counts, { conchal: 2, aguai: 1, engenheiro_coelho: 0, araras: 0 });
   p.cities(other, cities); assert.equal(p.publicCounts().counts.aguai, 0);
 });
 test('initial ongoing rides and deliveries exclude a driver until all of them finish', () => {

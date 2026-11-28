@@ -26,7 +26,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const moeda = (centavos) => (Number(centavos || 0) / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  const CIDADES = { conchal: "Conchal", aguai: "Aguaí", "engenheiro-coelho": "Engenheiro Coelho" };
+  const CIDADES = { conchal: "Conchal", aguai: "Aguaí", "engenheiro-coelho": "Engenheiro Coelho", araras: "Araras" };
   const PAGAMENTO = { dinheiro: "em dinheiro", cartao: "no cartão (maquininha da loja)", vale: "no vale-refeição (maquininha da loja)", app: "" };
   const idTela = (id) => `food-${id}`;
   // Chat do pedido (cliente, loja e motoboy). O telefone do cliente não vem para o app.

@@ -6,14 +6,14 @@
       name="viewport"
       content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
     />
-    <title>Nexus MotoJá - Corridas em Conchal, Aguaí e Engenheiro Coelho</title>
+    <title>Nexus MotoJá - Corridas em Conchal, Aguaí, Engenheiro Coelho e Araras</title>
     <meta
       name="description"
-      content="Nexus MotoJá: peça sua corrida de moto ou mototáxi em Conchal, Aguaí e Engenheiro Coelho. Agora estamos na Google Play! Baixe em nexusmotoja.com.br"
+      content="Nexus MotoJá: peça sua corrida de moto ou mototáxi em Conchal, Aguaí, Engenheiro Coelho e Araras. Agora estamos na Google Play! Baixe em nexusmotoja.com.br"
     />
     <link rel="canonical" href="https://nexusmotoja.com.br/" />
-    <meta property="og:title" content="Nexus MotoJá - Corridas em Conchal, Aguaí e Engenheiro Coelho" />
-    <meta property="og:description" content="Peça sua corrida em Conchal, Aguaí ou Engenheiro Coelho. Agora estamos na Google Play!" />
+    <meta property="og:title" content="Nexus MotoJá - Corridas em Conchal, Aguaí, Engenheiro Coelho e Araras" />
+    <meta property="og:description" content="Peça sua corrida em Conchal, Aguaí, Engenheiro Coelho ou Araras. Agora estamos na Google Play!" />
     <meta property="og:url" content="https://nexusmotoja.com.br/" />
     <meta property="og:type" content="website" />
     <script type="application/ld+json">
@@ -24,11 +24,12 @@
         "url": "https://nexusmotoja.com.br/",
         "operatingSystem": "ANDROID",
         "applicationCategory": "TravelApplication",
-        "description": "Corridas de moto e mototáxi em Conchal, Aguaí e Engenheiro Coelho (SP).",
+        "description": "Corridas de moto e mototáxi em Conchal, Aguaí, Engenheiro Coelho e Araras (SP).",
         "areaServed": [
           { "@type": "City", "name": "Conchal" },
           { "@type": "City", "name": "Aguaí" },
-          { "@type": "City", "name": "Engenheiro Coelho" }
+          { "@type": "City", "name": "Engenheiro Coelho" },
+          { "@type": "City", "name": "Araras" }
         ],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
         "downloadUrl": "https://play.google.com/store/apps/details?id=br.com.nexusconchal.motoja.cliente"
@@ -38,7 +39,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nexus MotoJá" />
     <meta property="og:title" content="Nexus MotoJá — peça sua corrida" />
-    <meta property="og:description" content="Corridas em Conchal, Aguaí e Engenheiro Coelho. Peça pelo app e acompanhe o atendimento." />
+    <meta property="og:description" content="Corridas em Conchal, Aguaí, Engenheiro Coelho e Araras. Peça pelo app e acompanhe o atendimento." />
     <meta property="og:url" content="https://nexusmotoja.com.br/" />
     <meta property="og:image" content="https://nexusmotoja.com.br/nexus-motoja-site-logo.png?v=202" />
     <meta property="og:image:secure_url" content="https://nexusmotoja.com.br/nexus-motoja-site-logo.png?v=202" />
@@ -2049,7 +2050,7 @@
         </p>
       </section>
       <footer>
-        <p>2026 Nexus MotoJá - Conchal, Aguaí e Engenheiro Coelho, SP</p>
+        <p>2026 Nexus MotoJá - Conchal, Aguaí, Engenheiro Coelho e Araras, SP</p>
         <p><a href="https://nexusmotoja.com.br/">nexusmotoja.com.br</a></p>
       </footer>
     </main>
@@ -2445,9 +2446,25 @@
           local: "rect:-47.40,-22.68,-47.02,-22.30",
           bias: "proximity:-47.216,-22.488",
         },
+        araras: {
+          nome: "Araras",
+          lat: -22.3569,
+          lon: -47.3842,
+          local: "rect:-47.60,-22.55,-47.15,-22.15",
+          bias: "proximity:-47.384,-22.357",
+        },
       };
+      // Mapa sem origem ainda: abre na cidade do cliente (a ultima em que ele pediu), ou em Conchal.
+      function centroCidadeCliente() {
+        let lembrada = "";
+        try { lembrada = localStorage.getItem("motojaCidadeCliente") || ""; } catch (_) {}
+        const cidade = CIDADES_OPERACAO[lembrada] || CIDADES_OPERACAO.conchal;
+        return [cidade.lat, cidade.lon];
+      }
       function cidadeOperacaoPorTexto(txt) {
         const texto = textoBusca(txt || "");
+        // "Rua Araras" fica em Conchal e "Rua Conchal" fica em Araras: o nome da rua nao diz a cidade.
+        if (/\bararas\b/.test(texto.replace(/\b(?:rua|r\.|avenida|av\.?|travessa|tv\.?|estrada|rodovia|rod\.?|alameda|praca|largo|viela|vicinal|sitio|chacara|fazenda)\s+[^,\-\d]+/g, " "))) return "araras";
         if (
           texto.includes("engenheiro coelho") ||
           /\beng\.?\s*coelho\b/.test(texto)
@@ -2461,7 +2478,7 @@
       // conta (a rua pode se chamar "Rua Aguai" e ficar em Conchal).
       function municipioDoEndereco(txt) {
         const t = textoBusca(txt || "").replace(/[\u0300-\u036f]/g, "");
-        const m = t.match(/(conchal|aguai|engenheiro coelho)\s*-\s*(sp|sao paulo|sudeste)\b/);
+        const m = t.match(/(conchal|aguai|engenheiro coelho|araras)\s*-\s*(sp|sao paulo|sudeste)\b/);
         return m ? (m[1] === "engenheiro coelho" ? "engenheiro_coelho" : m[1]) : "";
       }
       function cidadeOperacaoPorOrigem(origem, endereco = "") {
@@ -2558,7 +2575,7 @@
           attributionControl: false,
           scrollWheelZoom: false,
           tap: true,
-        }).setView([-22.3308, -47.1724], 14);
+        }).setView(centroCidadeCliente(), 14);
         Leaf.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 19,
         }).addTo(mapaCorrida);
@@ -2619,7 +2636,7 @@
           mapaCorrida.setView(pontos[0], 15);
           if (chip) chip.textContent = "Sua origem";
         } else {
-          mapaCorrida.setView([-22.3308, -47.1724], 14);
+          mapaCorrida.setView(centroCidadeCliente(), 14);
           if (chip) chip.textContent = "Mapa da corrida";
         }
         setTimeout(() => mapaCorrida && mapaCorrida.invalidateSize(), 80);
@@ -2980,7 +2997,7 @@
         );
       }
       function mensagemIndicacao() {
-        return `Use o Nexus MotoJá em Conchal, Aguaí ou Engenheiro Coelho para pedir corrida rápido pelo celular. Meu link de indicação: ${linkIndicacao()}`;
+        return `Use o Nexus MotoJá em Conchal, Aguaí, Engenheiro Coelho ou Araras para pedir corrida rápido pelo celular. Meu link de indicação: ${linkIndicacao()}`;
       }
       // Indique e ganhe com conta: codigo, link e amigos que ja andaram (cliente-menu.js).
       function indicarApp() {
@@ -3434,9 +3451,9 @@
         }
         return null;
       }
-      // Endereco sem cidade escrita (cliente de Conchal ou de Aguai): o servidor diz em qual cidade a
-      // rua existe no cadastro do IBGE e o app busca primeiro la. Rua igual em duas cidades: o cliente
-      // escolhe. Sem resposta do servidor: tenta a cidade lembrada, Conchal, Aguai e Eng. Coelho.
+      // Endereco sem cidade escrita: o servidor diz em qual cidade atendida a rua existe no cadastro
+      // do IBGE e o app busca primeiro la. Rua igual em duas cidades: vale a cidade lembrada do cliente,
+      // senao ele escolhe. Sem resposta do servidor: tenta a lembrada, Conchal, Aguai, Eng. Coelho e Araras.
       async function cidadesComARua(txt) {
         try {
           const r = await fetch(`${CONFIG.backend}/api/maps/geocode-cities?${new URLSearchParams({ text: txt })}`, { cache: "no-store" });
@@ -3456,7 +3473,7 @@
         let lembrada = "";
         try { lembrada = localStorage.getItem("motojaCidadeCliente") || ""; } catch (_) {}
         if (!CIDADES_OPERACAO[lembrada]) lembrada = "";
-        const todas = ["conchal", "aguai", "engenheiro_coelho"];
+        const todas = ["conchal", "aguai", "engenheiro_coelho", "araras"];
         const noCadastro = await cidadesComARua(txt);
         let primeiras = [];
         if (noCadastro && noCadastro.length) {
@@ -3487,7 +3504,7 @@
         if (identicas.length > 1) throw erroEscolherCidade(identicas.map((i) => i.cidade));
         if (identicas.length) return identicas[0].achado;
         if (melhor) return melhor;
-        throw new Error(`${(primeiroErro && primeiroErro.message) || "Endereço não encontrado."} Se você é de Aguaí ou Engenheiro Coelho, escreva a cidade no fim (ex.: "Rua ..., 123, Aguaí").`);
+        throw new Error(`${(primeiroErro && primeiroErro.message) || "Endereço não encontrado."} Se você é de Aguaí, Engenheiro Coelho ou Araras, escreva a cidade no fim (ex.: "Rua ..., 123, Araras").`);
       }
       async function geocodificar(endereco, cidadePreferida = "conchal") {
         // "Martinho Prado Jr." -> "Martinho Prado Júnior" (o "Jr." virava lixo na busca).
@@ -5315,7 +5332,7 @@
     <script src="./ride-call-ui.js?v=2" defer></script>
     <script src="./ride-chat.js?v=236" defer></script>
     <script src="./ride-rating.js?v=234" defer></script>
-    <script src="./cliente-menu.js?v=2"></script>
+    <script src="./cliente-menu.js?v=3"></script>
     <script src="./cartao-scan.js?v=1"></script>
     <script src="./cliente-cartoes.js?v=1"></script>
     <script src="./app-versao.js?v=1" defer></script>

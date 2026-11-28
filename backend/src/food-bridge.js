@@ -4,7 +4,7 @@
 import { timingSafeEqual } from 'node:crypto';
 
 // O app de corridas grava "engenheiro_coelho"; o Food usa "engenheiro-coelho".
-export const CIDADE_FOOD = { conchal: 'conchal', aguai: 'aguai', engenheiro_coelho: 'engenheiro-coelho' };
+export const CIDADE_FOOD = { conchal: 'conchal', aguai: 'aguai', engenheiro_coelho: 'engenheiro-coelho', araras: 'araras' };
 const CIDADE_APP = Object.fromEntries(Object.entries(CIDADE_FOOD).map(([app, food]) => [food, app]));
 export const ACOES_FOOD = ['accept', 'pickup', 'arrived', 'deliver'];
 

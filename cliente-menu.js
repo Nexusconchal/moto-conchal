@@ -160,7 +160,7 @@
     const body = sheet("Indique e ganhe");
     try {
       const d = await api("/api/customers/me/referral", true);
-      const texto = `Peça mototáxi e entregas pelo app Nexus MotoJá em Conchal, Aguaí e Engenheiro Coelho. Cadastre-se pelo meu link: ${d.link}`;
+      const texto = `Peça mototáxi e entregas pelo app Nexus MotoJá em Conchal, Aguaí, Engenheiro Coelho e Araras. Cadastre-se pelo meu link: ${d.link}`;
       const mesNome = new Date().toLocaleDateString("pt-BR", { month: "long" });
       body.innerHTML = `<div class="mjm-codigo"><span>SEU CÓDIGO</span><strong>${esc(d.codigo)}</strong><button type="button" class="mjm-btn verde" data-mjm-share style="width:100%">Compartilhar no WhatsApp</button><button type="button" class="mjm-btn cinza" data-mjm-copiar style="width:100%;margin-top:8px">Copiar link</button></div>
         <div class="mjm-resumo"><div><span>Participações em ${esc(mesNome)}</span><strong>${d.participacoesMes}</strong></div><div><span>Amigos que já andaram</span><strong>${d.totalAndaram}</strong></div></div>
@@ -196,7 +196,7 @@
       ["Como sei quem é o motoboy?", `<p>Assim que ele aceita, aparecem o <b>nome e a foto</b> dele, e você acompanha no <b>mapa ao vivo</b> ele chegando. Vocês conversam pelo <b>chat do app</b>, sem precisar passar seu número.</p>`],
       ["É seguro?", `<ul><li>Todos os motoboys enviam CNH e documento da moto e são aprovados pela nossa equipe.</li><li>Cada corrida pode ser avaliada, e motoboys com reclamação são acompanhados.</li><li>No chat, números de telefone e links ficam escondidos.</li></ul>`],
       ["Como funciona a entrega?", `<p>Toque em <b>Enviar Entrega</b> para mandar chave, documento, celular e outros objetos pequenos pelo mesmo preço da corrida. Você recebe um <b>código</b> e passa para quem vai receber: o motoboy só finaliza com esse código.</p>`],
-      ["Quais cidades vocês atendem?", `<p>Conchal, Aguaí e Engenheiro Coelho (SP).</p>`],
+      ["Quais cidades vocês atendem?", `<p>Conchal, Aguaí, Engenheiro Coelho e Araras (SP).</p>`],
       ["Esqueci minha senha", `<p>Na tela de entrar, toque em <b>Esqueci minha senha</b>. Você recebe um código no WhatsApp para criar uma senha nova.</p>`],
     ];
     body.innerHTML = `<div class="mjm-faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary>${a}</details>`).join("")}</div>

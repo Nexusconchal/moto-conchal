@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { streetNumber } from '../src/address-search.js';
+import * as served from '../src/served-cities.js';
 
 const html = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 const backend = fs.readFileSync(new URL('../src/server.js', import.meta.url), 'utf8');
@@ -28,10 +29,15 @@ test('client app sends rides that start in Estiva Gerbi to the Conchal motoboys'
   assert.equal(ctx.cidadeOperacaoPorOrigem({ ...estiva, texto: 'Minha localizacao' }), 'conchal');
   assert.equal(ctx.cidadeOperacaoPorOrigem({}, 'Rua Sete de Setembro, 100, Estiva Gerbi'), 'conchal');
   assert.equal(ctx.cidadeOperacaoPorOrigem({ lat: -22.0572, lon: -46.9781 }), 'aguai');
+  // Araras: pelo GPS (Uniararas), pelo municipio do mapa e pelo texto, sem confundir com nome de rua.
+  assert.equal(ctx.cidadeOperacaoPorOrigem({ lat: -22.3744441, lon: -47.3692512, texto: 'Minha localizacao' }), 'araras');
+  assert.equal(ctx.cidadeOperacaoPorOrigem({ texto: 'Avenida Dona Renata, 1500 - Centro, Araras - SP, 13600-001' }), 'araras');
+  assert.equal(ctx.cidadeOperacaoPorTexto('Rua Conchal, 50, Jardim Rollo, Araras'), 'araras');
+  assert.equal(ctx.cidadeOperacaoPorTexto('Rua Araras, 130, Centro, Conchal'), 'conchal');
 });
 
 test('server keeps Estiva Gerbi results and puts those rides in Conchal', () => {
-  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object });
+  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object, ...served });
   vm.runInContext(backend.slice(backend.indexOf('function requestedPlaceHint('), backend.indexOf('function ensureResolvedPlaceMatches(')), ctx);
   vm.runInContext(backend.slice(backend.indexOf('const RIDE_CITY_CENTERS = {'), backend.indexOf('function normalizedPersonName(')), ctx);
   assert.equal(ctx.requestedPlaceHint('Rua Sete de Setembro, 100, Centro, Estiva Gerbi'), 'estiva gerbi');
@@ -41,26 +47,46 @@ test('server keeps Estiva Gerbi results and puts those rides in Conchal', () => 
 });
 
 test('a ride from outside the served cities goes to the motoboys of the destination city', () => {
-  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object });
+  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object, ...served });
   vm.runInContext(backend.slice(backend.indexOf('const RIDE_CITY_CENTERS = {'), backend.indexOf('function normalizedPersonName(')), ctx);
-  // Uniararas (Araras) fica a uns 20 km de Eng. Coelho e de Conchal; o destino e Conchal.
-  const araras = { origemLat: -22.3744441, origemLon: -47.3692512, origem: 'Minha localização atual pelo GPS' };
-  assert.equal(ctx.inferNewRideOperatingCity({ ...araras, destino: 'Rua Benedito novo, 838, novo horizonte Conchal' }, 'engenheiro_coelho'), 'conchal');
-  assert.equal(ctx.inferNewRideOperatingCity({ ...araras, destinoLat: -22.3308, destinoLon: -47.1724, destino: 'Rua X' }), 'conchal');
-  assert.equal(ctx.inferNewRideOperatingCity({ ...araras, destinoLat: -22.48805, destinoLon: -47.21572, destino: 'Centro' }), 'engenheiro_coelho');
-  // Corrida que sai de dentro de Conchal continua em Conchal, mesmo indo para fora.
+  // Limeira fica a uns 23 km de Araras e mais longe de Conchal e de Eng. Coelho; o destino decide.
+  const limeira = { origemLat: -22.5647, origemLon: -47.4017, origem: 'Minha localização atual pelo GPS' };
+  assert.equal(ctx.inferNewRideOperatingCity({ ...limeira, destino: 'Rua Benedito novo, 838, novo horizonte Conchal' }, 'engenheiro_coelho'), 'conchal');
+  assert.equal(ctx.inferNewRideOperatingCity({ ...limeira, destinoLat: -22.3308, destinoLon: -47.1724, destino: 'Rua X' }), 'conchal');
+  assert.equal(ctx.inferNewRideOperatingCity({ ...limeira, destinoLat: -22.48805, destinoLon: -47.21572, destino: 'Centro' }), 'engenheiro_coelho');
+  assert.equal(ctx.inferNewRideOperatingCity({ ...limeira, destinoLat: -22.3569, destinoLon: -47.3842, destino: 'Centro' }), 'araras');
+  // Corrida que sai de dentro de Conchal continua em Conchal, mesmo indo para Araras.
   assert.equal(ctx.inferNewRideOperatingCity({ origemLat: -22.335, origemLon: -47.17, destino: 'Uniararas, Araras' }), 'conchal');
 });
 
-test('a motoboy in Araras is outside the service area and gets no calls (not Eng. Coelho)', () => {
-  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object });
+test('a ride that starts in Araras goes to the Araras motoboys, even towards Conchal', () => {
+  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object, ...served });
+  vm.runInContext(backend.slice(backend.indexOf('const RIDE_CITY_CENTERS = {'), backend.indexOf('function normalizedPersonName(')), ctx);
+  // Uniararas fica dentro de Araras.
+  const uniararas = { origemLat: -22.3744441, origemLon: -47.3692512, origem: 'Minha localização atual pelo GPS' };
+  assert.equal(ctx.inferNewRideOperatingCity({ ...uniararas, destinoLat: -22.3308, destinoLon: -47.1724, destino: 'Rua X, Conchal' }), 'araras');
+  assert.equal(ctx.inferNewRideOperatingCity({ origemEncontrada: 'Avenida Dona Renata, 1500 - Centro, Araras - SP, 13600-001' }, 'conchal'), 'araras');
+  assert.equal(ctx.inferNewRideOperatingCity({ origem: 'Rua Tiradentes, 800, Centro, Araras' }, 'conchal'), 'araras');
+  // "Rua Araras" e nome de rua em Conchal; "Rua Conchal" e nome de rua em Araras.
+  assert.equal(ctx.inferNewRideOperatingCity({ origem: 'Rua Araras, 130, Centro, Conchal' }, 'aguai'), 'conchal');
+  assert.equal(ctx.inferNewRideOperatingCity({ origem: 'Rua Conchal, 50, Jardim Rollo, Araras' }, 'conchal'), 'araras');
+  assert.equal(ctx.textRideCity('Rua Araras, 130 - Centro, Conchal - SP'), 'conchal');
+  assert.equal(ctx.textRideCity('Rua Conchal, 50 - Jardim Rollo, Araras - SP'), 'araras');
+  assert.equal(ctx.canonicalRideCity('araras'), 'araras');
+  assert.equal(ctx.rideCityLabel('araras'), 'Araras');
+});
+
+test('a motoboy in Araras gets the Araras calls; in Limeira he is outside the service area', () => {
+  const ctx = vm.createContext({ streetNumber, normalizeText, Math, Number, Object, ...served });
   vm.runInContext(backend.slice(backend.indexOf('const RIDE_CITY_CENTERS = {'), backend.indexOf('function normalizedPersonName(')), ctx);
   vm.runInContext('this.DRIVER_CITY_KM = DRIVER_CITY_KM;', ctx);
-  const araras = { lat: -22.3570, lon: -47.3840 };
-  assert.equal(ctx.servedCityWithin(araras, ctx.DRIVER_CITY_KM), '', 'Araras nao e cidade atendida');
+  assert.equal(ctx.servedCityWithin({ lat: -22.3570, lon: -47.3840 }, ctx.DRIVER_CITY_KM), 'araras');
+  assert.equal(ctx.servedCityWithin({ lat: -22.3744441, lon: -47.3692512 }, ctx.DRIVER_CITY_KM), 'araras', 'Uniararas');
+  assert.equal(ctx.servedCityWithin({ lat: -22.5647, lon: -47.4017 }, ctx.DRIVER_CITY_KM), '', 'Limeira nao e cidade atendida');
   assert.equal(ctx.servedCityWithin({ lat: -22.48805, lon: -47.21572 }, ctx.DRIVER_CITY_KM), 'engenheiro_coelho');
   assert.equal(ctx.servedCityWithin({ lat: -22.3308, lon: -47.1724 }, ctx.DRIVER_CITY_KM), 'conchal');
-  assert.deepEqual({ ...ctx.driverRideCities({ cidadeGps: 'fora' }) }, { conchal: false, aguai: false, engenheiro_coelho: false });
+  assert.deepEqual({ ...ctx.driverRideCities({ cidadeGps: 'fora' }) }, { conchal: false, aguai: false, engenheiro_coelho: false, araras: false });
+  assert.deepEqual({ ...ctx.driverRideCities({ cidadeGps: 'araras' }) }, { conchal: false, aguai: false, engenheiro_coelho: false, araras: true });
   assert.equal(ctx.driverRideCities({}).conchal, true, 'quem ainda nao mandou o GPS continua em Conchal');
   // Fora da area: o servidor grava 'fora' e apaga a cidade antiga.
   const rota = backend.slice(backend.indexOf("app.post('/api/drivers/:cpf/location-city'"), backend.indexOf("app.post('/api/drivers/:cpf/earnings/summary'"));

@@ -93,3 +93,17 @@ test('varredura: rua de Aguai nao vira rua so parecida de Conchal, e estrada com
   // Erro de digitacao comum continua achando.
   assert.match(found(aguai, 'Rua Ana Euclidia Silveira Cruz, 120').formatted, /Ana Euclidea Silveira Cruz/);
 });
+
+test('Araras has its own street file with the CEP of each street', () => {
+  const araras = gazetteerFor('araras');
+  assert.ok(araras.size >= 2000, `Araras: ${araras.size} ruas`);
+  assert.equal(gazetteerCityKey('Araras'), 'araras');
+  const renata = found(araras, 'Avenida Dona Renata, 1500, Araras');
+  assert.equal(renata.city, 'Araras');
+  assert.equal(renata.match_confirmed, true);
+  assert.match(renata.postcode, /^1360/);
+  assert.ok(Math.abs(renata.lat + 22.35) < 0.02 && Math.abs(renata.lon + 47.38) < 0.02);
+  // "Rua Conchal" existe em Araras; com Conchal escrito no fim, nao e de Araras.
+  assert.equal(found(araras, 'Rua Conchal 50').city, 'Araras');
+  assert.equal(found(araras, 'Rua Tiradentes 800, Conchal'), undefined);
+});

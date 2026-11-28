@@ -64,6 +64,8 @@ test('replies, names and cities are understood the way customers write them', ()
   assert.equal(validName('Cancelar'), '');
   assert.equal(cityChoice('2'), 'aguai');
   assert.equal(cityChoice('Eng. Coelho'), 'engenheiro_coelho');
+  assert.equal(cityChoice('4'), 'araras');
+  assert.equal(cityChoice('Araras'), 'araras');
   assert.equal(cityChoice('Limeira'), '');
   assert.equal(suggestionText('Rua das Acacias - Jardim Sao Paulo', 'rua acacia 120'), 'Rua das Acacias, 120, Jardim Sao Paulo');
 });

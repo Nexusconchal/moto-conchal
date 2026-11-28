@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { createLiveJobs } from '../src/live-jobs.js';
+import * as served from '../src/served-cities.js';
 import { createDbUsage, instrumentFirestore, usageLabel, quotaDayKey } from '../src/db-usage.js';
 
 const source = fs.readFileSync(new URL('../src/server.js', import.meta.url), 'utf8');
@@ -181,9 +182,9 @@ test('servidor: login guardado de empresa e motoboy cai quando o servidor grava 
 
 test('cidade pelo GPS (a cada 5 min): so grava e so apaga o login DESTE motoboy quando a cidade muda', async () => {
   const writes = [], cleared = [];
-  let driver = { cidadeGps: 'conchal', cidadesAtivas: { conchal: true, aguai: false, engenheiro_coelho: false } };
+  let driver = { cidadeGps: 'conchal', cidadesAtivas: { conchal: true, aguai: false, engenheiro_coelho: false, araras: false } };
   const ctx = vm.createContext({
-    onlyDigits: (v) => String(v || '').replace(/\D/g, ''), Number, Math,
+    onlyDigits: (v) => String(v || '').replace(/\D/g, ''), Number, Math, Object, ...served,
     getDriverWithProof: async () => driver,
     coordinateDistanceKm: () => 99, ESTIVA_GERBI_CENTER: {}, DRIVER_CITY_KM: 8,
     servedCityWithin: (p) => (p.lat > -22.25 ? 'aguai' : 'conchal'),

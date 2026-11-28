@@ -52,12 +52,17 @@ function setup({ km = 2.07, geocode, cityForPoint = () => 'conchal' } = {}) {
 }
 
 test('a typed pickup without city uses the only city where the street exists; otherwise the bot asks', async () => {
-  const h = setup({ geocode: (query) => ({ lat: -22.3322, lon: -47.1774, text: 'Rua das Azaleias, 65 - Centro, Conchal - SP' }) });
-  const azaleias = await h.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', role: 'origem' });
-  assert.equal(azaleias.ok, true);
-  assert.equal(azaleias.lugar.cidade, 'conchal');
-  assert.equal(h.queries.at(-1), 'Rua das Azaleias 65, Conchal');
-  // Rua que nao existe em nenhuma das tres cidades: pergunta a cidade em vez de chutar Conchal.
+  const h = setup({ geocode: (query) => ({ lat: -22.3322, lon: -47.1774, text: 'Avenida Prefeito Anselmo Zani, 65 - Centro, Conchal - SP' }) });
+  const zani = await h.ctx.resolveBookingPlace({ text: 'Avenida Prefeito Anselmo Zani 65', role: 'origem' });
+  assert.equal(zani.ok, true);
+  assert.equal(zani.lugar.cidade, 'conchal');
+  assert.equal(h.queries.at(-1), 'Avenida Prefeito Anselmo Zani 65, Conchal');
+  // Rua que existe em Conchal e em Araras (Rua das Azaleias): pergunta a cidade.
+  assert.equal((await h.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', role: 'origem' })).pedirCidade, true);
+  // A cidade respondida (4 = Araras) vale para a busca.
+  await h.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', city: 'araras', role: 'origem' });
+  assert.equal(h.queries.at(-1), 'Rua das Azaleias 65, Araras');
+  // Rua que nao existe em nenhuma das cidades: pergunta a cidade em vez de chutar Conchal.
   const unknown = await h.ctx.resolveBookingPlace({ text: 'Rua Inexistente da Silva 10', role: 'origem' });
   assert.equal(unknown.pedirCidade, true);
 });
@@ -75,10 +80,10 @@ test('the destination uses the pickup city unless another city is written', asyn
 
 test('a pickup outside the served cities is refused; an unknown street returns the suggestions', async () => {
   const far = setup({ geocode: () => ({ lat: -23.55, lon: -46.63, text: 'Rua X, 10 - Sao Paulo - SP' }), cityForPoint: () => '' });
-  assert.equal((await far.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', role: 'origem' })).motivo, 'fora_da_area');
+  assert.equal((await far.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', city: 'conchal', role: 'origem' })).motivo, 'fora_da_area');
   assert.equal((await far.ctx.resolveBookingPlace({ location: { lat: -23.55, lon: -46.63 }, role: 'origem' })).motivo, 'fora_da_area');
   const h = setup();
-  const missing = await h.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', role: 'origem' });
+  const missing = await h.ctx.resolveBookingPlace({ text: 'Rua das Azaleias 65', city: 'conchal', role: 'origem' });
   assert.equal(missing.ok, false);
   assert.deepEqual(missing.sugestoes, ['Rua das Azaleias', 'Rua das Acacias - Jardim Sao Paulo']);
 });

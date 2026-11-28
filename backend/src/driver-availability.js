@@ -1,3 +1,5 @@
+import { SERVED_CITIES } from './served-cities.js';
+
 // Disponibilidade escolhida pelo motoboy. A contagem publica depende so da escolha
 // (Disponivel/Indisponivel), de nao estar em servico e de nao estar bloqueado:
 // fechar o app, reiniciar ou perder o celular nao tira o motoboy da contagem.
@@ -5,7 +7,7 @@
 // Sem coordenadas ou dados pessoais nas contagens publicas.
 export function createDriverAvailability({ now = Date.now, ttlMs = 90000, maxDrivers = 2000, maxSessions = 4, onPreference = () => {} } = {}) {
   const drivers = new Map();
-  const cities = ['conchal', 'aguai', 'engenheiro_coelho'];
+  const cities = SERVED_CITIES;
   const cityMap = enabledCities => Object.fromEntries(cities.map(city => [city, enabledCities?.[city] === true]));
   function entry(cpf) {
     let d = drivers.get(cpf);

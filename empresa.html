@@ -3154,15 +3154,37 @@
           partes.push(trechoEndereco[1]);
         return partes.filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
       }
+      // Cidade da loja (pelo endereco de retirada): endereco digitado sem cidade e procurado nela.
+      // Endereco da loja sem cidade escrita vale Conchal, como sempre foi.
+      function cidadeDaLojaParaBusca() {
+        const cidades = {
+          conchal: { chave: "conchal", nome: "Conchal", local: "rect:-47.45,-22.75,-46.75,-22.15", bias: "proximity:-47.172,-22.330" },
+          aguai: { chave: "aguai", nome: "Aguaí", local: "rect:-47.25,-22.30,-46.70,-21.82", bias: "proximity:-46.978,-22.057" },
+          engenheiro_coelho: { chave: "engenheiro_coelho", nome: "Engenheiro Coelho", local: "rect:-47.40,-22.68,-47.02,-22.30", bias: "proximity:-47.216,-22.488" },
+          araras: { chave: "araras", nome: "Araras", local: "rect:-47.60,-22.55,-47.15,-22.15", bias: "proximity:-47.384,-22.357" },
+        };
+        let texto = "";
+        try {
+          const salvo = JSON.parse((typeof localStorage !== "undefined" && localStorage.getItem("nexusEmpresaDados")) || "{}");
+          texto = (typeof document !== "undefined" && document.getElementById("retirada")?.value) || salvo.retirada || "";
+        } catch (_) {}
+        // "Rua Araras, 100, Conchal" e de Conchal: o nome da rua nao diz a cidade.
+        const t = textoBusca(texto).replace(/\b(?:rua|r\.|avenida|av\.?|travessa|tv\.?|estrada|rodovia|rod\.?|alameda|praca|largo|viela|vicinal|sitio|chacara|fazenda)\s+[^,\-\d]+/g, " ");
+        if (/\bararas\b/.test(t)) return cidades.araras;
+        if (/engenheiro\s+coelho|\beng\.?\s*coelho\b/.test(t)) return cidades.engenheiro_coelho;
+        if (/\baguai\b/.test(t)) return cidades.aguai;
+        return cidades.conchal;
+      }
       function tentativasGeocode(base) {
         const cidade = dicaLocal(base),
+          loja = cidadeDaLojaParaBusca(),
           basesMapa = variantesEnderecoMapa(base),
           cidadeExplicita = buscaCidadeExplicitada(base),
           broad = "rect:-48.25,-23.15,-46.55,-21.70",
-          local = "rect:-47.45,-22.75,-46.75,-22.15",
+          local = loja.local,
           tentativas = [];
         const add = (texto, area, esperado) =>
-          tentativas.push({ texto, area, esperado });
+          tentativas.push({ texto, area, esperado, bias: loja.bias });
         for (const baseMapa of basesMapa) {
           if (cidadeExplicita) {
             const cidadeNome =
@@ -3174,8 +3196,8 @@
             add(dicaLocal(baseMapa) ? `${baseMapa}, SP, Brasil` : `${baseMapa}, ${cidadeNome}, SP, Brasil`, broad, cidade);
             continue;
           }
-          add(`${baseMapa}, Conchal, SP, Brasil`, local, "conchal");
-          add(`${baseMapa}, Conchal, SP, Brasil`, broad, "conchal");
+          add(`${baseMapa}, ${loja.nome}, SP, Brasil`, local, loja.chave);
+          add(`${baseMapa}, ${loja.nome}, SP, Brasil`, broad, loja.chave);
         }
         return tentativas.filter(
           (t, i, a) =>
@@ -3456,7 +3478,7 @@
               original: base,
               limit: "5",
               filter: tentativa.area,
-              bias: "proximity:-47.172,-22.330",
+              bias: tentativa.bias || "proximity:-47.172,-22.330",
             }),
             r = await fetchMapaComRetry(
               `${CONFIG.backend}/api/maps/geocode?${params}`,
@@ -5843,12 +5865,13 @@
         // Motoboys online: contagem publica (Disponivel e sem corrida em andamento) da cidade da loja.
         const onlineBox = document.getElementById("motoboysOnlineEmpresa");
         const onlineNumero = document.getElementById("motoboysOnlineNumero");
-        const nomesCidade = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Engenheiro Coelho" };
+        const nomesCidade = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Engenheiro Coelho", araras: "Araras" };
         const cidadeDaLoja = () => {
           let saved = {};
           try { saved = JSON.parse(localStorage.getItem("nexusEmpresaDados") || "{}"); } catch (_) {}
           const texto = String(document.getElementById("retirada")?.value || saved.retirada || "")
             .normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+          if (/\bararas\b/.test(texto.replace(/\b(?:rua|r\.|avenida|av\.?|travessa|tv\.?|estrada|rodovia|rod\.?|alameda|praca|largo|viela|vicinal|sitio|chacara|fazenda)\s+[^,\-\d]+/g, " "))) return "araras";
           if (/engenheiro\s+coelho/.test(texto)) return "engenheiro_coelho";
           if (/\baguai\b/.test(texto)) return "aguai";
           return "conchal";

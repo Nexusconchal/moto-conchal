@@ -11,7 +11,7 @@ function defaultGazetteer(cityKey) {
 }
 
 // Busca primeiro no cadastro oficial de ruas da cidade (IBGE + OSM) e so depois no Geoapify.
-// Conchal, Aguai e Engenheiro Coelho tem cadastro; as outras cidades vao direto ao Geoapify.
+// Conchal, Aguai, Engenheiro Coelho e Araras tem cadastro; as outras cidades vao direto ao Geoapify.
 export function lookupLocalAddress(gazetteer, text, city = 'Conchal') {
   const cityKey = gazetteerCityKey(city);
   if (!gazetteer || !cityKey || gazetteer.city && gazetteer.city !== cityKey || otherCityRequested(text, cityKey)) return null;

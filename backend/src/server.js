@@ -37,6 +37,7 @@ import { protectedDelivery, deliveryHeld, completionReason, assertCompanyDeliver
 import { safeDepositCheckout, assertDepositPayment, assertDepositCompany, depositPaymentAmounts, companyDepositView } from './company-deposit.js';
 import { createLearnedAddresses, newlyDelivered, sanitizeStops, stopsSummary } from './delivery-stops.js';
 import { GAZETTEER_CITIES, gazetteerCityKey, gazetteerFor } from './conchal-gazetteer.js';
+import { SERVED_CITIES, SERVED_CITIES_TEXT, noServedCities, onlyServedCity } from './served-cities.js';
 import { createWhatsappBooking, BOOKING_CITIES } from './whatsapp-booking.js';
 import { createCustomerCards, repasseUpdate } from './customer-cards.js';
 import { createDriverSessions, driverSessionValid, legacyProofAllowed } from './driver-sessions.js';
@@ -1345,8 +1346,16 @@ function normalizeText(value) {
 const RIDE_CITY_CENTERS = {
   conchal: { lat: -22.3308, lon: -47.1724, label: 'Conchal' },
   aguai: { lat: -22.0572, lon: -46.9781, label: 'Aguai' },
-  engenheiro_coelho: { lat: -22.48805, lon: -47.21572, label: 'Engenheiro Coelho' }
+  engenheiro_coelho: { lat: -22.48805, lon: -47.21572, label: 'Engenheiro Coelho' },
+  // Praca Barao de Araras (centro). Fica a ~22 km de Conchal: cada GPS cai na cidade mais perto.
+  araras: { lat: -22.3569, lon: -47.3842, label: 'Araras' }
 };
+
+// "Rua Araras" e "Avenida Conchal" sao nomes de rua: tira o nome da rua antes de procurar a cidade no texto.
+function withoutStreetNames(normalized) {
+  return String(normalized || '').replace(/\b(?:rua|r\.|avenida|av\.?|travessa|tv\.?|estrada|rodovia|rod\.?|alameda|praca|largo|viela|vicinal|sitio|chacara|fazenda)\s+[^,\-\d]+/g, ' ');
+}
+const mentionsAraras = (normalized) => /\bararas\b/.test(withoutStreetNames(normalized));
 // Estiva Gerbi fica quase a mesma distancia de Conchal e de Aguai; quem chama de
 // la e atendido pelos motoboys de Conchal.
 const ESTIVA_GERBI_CENTER = { lat: -22.2708, lon: -46.9478 };
@@ -1357,6 +1366,7 @@ function canonicalRideCity(value, fallback = 'conchal') {
   if (city.includes('engenheiro coelho') || /\beng\.?\s*coelho\b/.test(city)) return 'engenheiro_coelho';
   if (city.includes('aguai')) return 'aguai';
   if (city.includes('conchal')) return 'conchal';
+  if (/\bararas\b/.test(city)) return 'araras';
   return fallback;
 }
 
@@ -1367,14 +1377,9 @@ function rideCityLabel(value) {
 // O motoboy recebe corridas e entregas so da cidade onde o GPS dele esta, marcada ao
 // ficar Disponivel. Quem ainda nao mandou a localizacao fica em Conchal, o mercado original.
 function driverRideCities(driver = {}) {
-  // GPS fora das cidades atendidas (ex.: Araras): nao recebe chamada de nenhuma.
-  if (driver.cidadeGps === 'fora') return { conchal: false, aguai: false, engenheiro_coelho: false };
-  const city = canonicalRideCity(driver.cidadeGps, 'conchal');
-  return {
-    conchal: city === 'conchal',
-    aguai: city === 'aguai',
-    engenheiro_coelho: city === 'engenheiro_coelho'
-  };
+  // GPS fora das cidades atendidas (ex.: Limeira): nao recebe chamada de nenhuma.
+  if (driver.cidadeGps === 'fora') return noServedCities();
+  return onlyServedCity(canonicalRideCity(driver.cidadeGps, 'conchal'));
 }
 
 // O que o motoboy quer receber (botoes "Moto táxi" e "Entregas" no inicio do app).
@@ -1432,6 +1437,7 @@ function servedCityWithin(point = {}, maxKm) {
 
 function textRideCity(value) {
   const text = normalizeText(value);
+  if (mentionsAraras(text)) return 'araras';
   if (text.includes('engenheiro coelho') || /\beng\.?\s*coelho\b/.test(text)) return 'engenheiro_coelho';
   if (text.includes('aguai')) return 'aguai';
   if (text.includes('conchal')) return 'conchal';
@@ -1448,12 +1454,12 @@ function inferNewRideOperatingCity(ride = {}, requested = '') {
   if (originText.includes('estiva gerbi') || coordinateDistanceKm(origin, ESTIVA_GERBI_CENTER) <= 8) return 'conchal';
   // Municipio do endereco achado no mapa ("..., Conchal - SP"): zona rural de Conchal perto de
   // Eng. Coelho continua com os motoboys de Conchal (antes ia para quem estava mais perto).
-  const municipio = normalizeText(ride.origemEncontrada || '').match(/(conchal|aguai|engenheiro coelho)\s*-\s*(sp|sao paulo|sudeste)\b/);
+  const municipio = normalizeText(ride.origemEncontrada || '').match(/(conchal|aguai|engenheiro coelho|araras)\s*-\s*(sp|sao paulo|sudeste)\b/);
   if (municipio) return municipio[1] === 'engenheiro coelho' ? 'engenheiro_coelho' : municipio[1];
   // Saiu de dentro de uma cidade atendida: fica com os motoboys dela.
   const originLocal = servedCityWithin(origin, RIDE_CITY_LOCAL_KM);
   if (originLocal) return originLocal;
-  // Saiu de fora (ex.: Araras) para uma cidade atendida: vai para os motoboys do destino,
+  // Saiu de fora (ex.: Limeira) para uma cidade atendida: vai para os motoboys do destino,
   // e nao para a cidade que so por acaso fica mais perto da origem.
   const destinationLocal = servedCityWithin({ lat: Number(ride.destinoLat), lon: Number(ride.destinoLon) }, RIDE_CITY_LOCAL_KM)
     || textRideCity([ride.destino, ride.destinoEncontrado].filter(Boolean).join(' '));
@@ -1465,6 +1471,7 @@ function inferNewRideOperatingCity(ride = {}, requested = '') {
     if (nearestCity?.km <= 30) return nearestCity.city;
   }
 
+  if (mentionsAraras(originText)) return 'araras';
   if (originText.includes('engenheiro coelho') || /\beng\.?\s*coelho\b/.test(originText)) return 'engenheiro_coelho';
   if (originText.includes('aguai')) return 'aguai';
   if (originText.includes('conchal')) return 'conchal';
@@ -3153,6 +3160,7 @@ function deliveryPublicData(delivery) {
 function telegramGroupChat(city) {
   if (city === 'aguai') return String(process.env.TELEGRAM_CHAT_ID_AGUAI || '').trim();
   if (city === 'engenheiro_coelho') return String(process.env.TELEGRAM_CHAT_ID_ENGENHEIRO_COELHO || '').trim();
+  if (city === 'araras') return String(process.env.TELEGRAM_CHAT_ID_ARARAS || '').trim();
   return String(process.env.TELEGRAM_CHAT_ID || '').trim();
 }
 
@@ -7124,15 +7132,15 @@ app.post('/api/drivers/:cpf/location-city', async (req, res, next) => {
       return res.status(400).json({ error: 'localizacao_invalida', message: 'Nao recebi a sua localizacao. Libere o GPS e tente de novo.' });
     }
     // O motoboy precisa estar DENTRO de uma cidade atendida (nao so perto dela): de
-    // Araras, por exemplo, Eng. Coelho e a mais proxima, mas ele nao atende de la.
+    // Limeira, por exemplo, Araras e a mais proxima, mas ele nao atende de la.
     const city = coordinateDistanceKm(point, ESTIVA_GERBI_CENTER) <= 8 ? 'conchal' : servedCityWithin(point, DRIVER_CITY_KM);
     // Economia do banco: o app confere a cidade a cada 5 min. So grava quando a cidade MUDA, e
     // so apaga o guardado DESTE motoboy (antes apagava o de todos, e cada motoboy relia o cadastro
     // no banco: ~80 leituras por minuto com 20 motoboys Disponiveis).
     const mesmaCidade = (gps, ativas) => driverAtual.cidadeGps === gps
-      && ['conchal', 'aguai', 'engenheiro_coelho'].every((k) => !!driverAtual.cidadesAtivas?.[k] === ativas[k]);
+      && SERVED_CITIES.every((k) => !!driverAtual.cidadesAtivas?.[k] === ativas[k]);
     if (!city) {
-      const nenhuma = { conchal: false, aguai: false, engenheiro_coelho: false };
+      const nenhuma = noServedCities();
       if (!mesmaCidade('fora', nenhuma)) {
         await db.collection('motoboys').doc(driverCpf).set({
           cidadeGps: 'fora', cidadeGpsEm: admin.firestore.FieldValue.serverTimestamp(), cidadesAtivas: nenhuma,
@@ -7141,9 +7149,9 @@ app.post('/api/drivers/:cpf/location-city', async (req, res, next) => {
         clearDriverProofCache(driverCpf);
       }
       driverAvailability.cities(driverCpf, nenhuma);
-      return res.status(422).json({ error: 'fora_da_area', message: 'Você está fora da área atendida (Conchal, Aguaí e Engenheiro Coelho). As chamadas voltam quando você estiver em uma dessas cidades.' });
+      return res.status(422).json({ error: 'fora_da_area', message: `Você está fora da área atendida (${SERVED_CITIES_TEXT}). As chamadas voltam quando você estiver em uma dessas cidades.` });
     }
-    const cidadesAtivas = { conchal: city === 'conchal', aguai: city === 'aguai', engenheiro_coelho: city === 'engenheiro_coelho' };
+    const cidadesAtivas = onlyServedCity(city);
     if (!mesmaCidade(city, cidadesAtivas)) {
       await db.collection('motoboys').doc(driverCpf).set({
         cidadeGps: city,
@@ -7161,7 +7169,7 @@ app.post('/api/drivers/:cpf/location-city', async (req, res, next) => {
 });
 
 // ---------- SOS do motoboy (botao de emergencia do Perfil) ----------
-// Manda no grupo de WhatsApp dos motoboys da cidade dele (Conchal, Aguai ou Eng. Coelho): nome,
+// Manda no grupo de WhatsApp dos motoboys da cidade dele (Conchal, Aguai, Eng. Coelho ou Araras): nome,
 // WhatsApp dele, moto, localizacao no mapa e o servico em andamento (nunca o telefone do cliente).
 // Sem grupo da cidade (ou se o envio falhar), avisa o WhatsApp do dono.
 const driverSosSent = new Map();
@@ -15862,10 +15870,12 @@ async function supportEvolution(path, method = 'GET', body) {
 const supportInstance = String(process.env.EVOLUTION_INSTANCE || '').trim();
 const supportInstancePath = encodeURIComponent(supportInstance);
 // Grupos de motoboys no WhatsApp por cidade. Conchal e o grupo configurado no painel;
-// Aguai e Engenheiro Coelho sao achados pelo convite (o numero do bot precisa estar neles).
+// Aguai, Engenheiro Coelho e Araras sao achados pelo convite (o numero do bot precisa estar neles).
+// Araras: sem WHATSAPP_INVITE_ARARAS configurado, os avisos de Araras so nao vao para o WhatsApp.
 const WHATSAPP_CITY_GROUP_INVITES = {
   aguai: String(process.env.WHATSAPP_INVITE_AGUAI || 'J158HwE8CqTBxl2sED0p9h').trim(),
-  engenheiro_coelho: String(process.env.WHATSAPP_INVITE_ENGENHEIRO_COELHO || 'CSWASGndxeDGNzulpsks2Y').trim()
+  engenheiro_coelho: String(process.env.WHATSAPP_INVITE_ENGENHEIRO_COELHO || 'CSWASGndxeDGNzulpsks2Y').trim(),
+  araras: String(process.env.WHATSAPP_INVITE_ARARAS || '').trim()
 };
 const whatsappCityGroups = new Map();
 async function whatsappGroupFor(city, settings = {}) {
@@ -15890,7 +15900,7 @@ async function whatsappGroupFor(city, settings = {}) {
 // O numero da empresa precisa estar nos grupos. Compara DDD + 8 ultimos numeros, porque o
 // WhatsApp guarda muitos celulares do Brasil sem o 9 da frente. Participante que aparece
 // so com id interno (LID, sem numero) nao da para conferir: o painel mostra quantos sao.
-const DRIVER_GROUP_CITIES = ['conchal', 'aguai', 'engenheiro_coelho'];
+const DRIVER_GROUP_CITIES = SERVED_CITIES;
 const groupParticipantsCache = new Map();
 
 function groupPhoneKey(value) {
@@ -16449,6 +16459,11 @@ app.use((error, _req, res, _next) => {
 
 httpServer.listen(PORT, () => {
   console.log(`MotoJa Conchal backend listening on ${PORT}`);
+  // Ruas das cidades atendidas carregadas logo depois de subir, uma cidade por vez (Araras leva ~2 s), e nao na
+  // primeira busca de endereco de um cliente.
+  Object.keys(GAZETTEER_CITIES).forEach((city, index) => setTimeout(() => {
+    try { gazetteerFor(city); } catch (error) { console.error("street list preload failed", city, error?.message); }
+  }, 3000 + index * 1500));
   // Espelho ao vivo das corridas/entregas em andamento (LIVE_JOBS=off desliga e volta a consultar o banco).
   if (process.env.LIVE_JOBS !== 'off') dbUsage.run('espelho ao vivo (corridas e entregas em andamento)', () => liveJobs.start());
   restoreDbUsage().catch((error) => console.error('db usage restore failed', error?.message));

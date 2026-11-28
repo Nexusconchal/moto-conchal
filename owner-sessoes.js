@@ -27,7 +27,7 @@
   });
 
   // Grupo do WhatsApp: em cada motoboy, mostra se ele esta no grupo da cidade (o bot confere).
-  const NOMES = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Eng. Coelho" };
+  const NOMES = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Eng. Coelho", araras: "Araras" };
   let grupos = null;
   let buscadoEm = 0;
 

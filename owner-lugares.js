@@ -5,7 +5,7 @@
   const backend = () => (window.CONFIG && window.CONFIG.backend) || "https://motoboy-conchal.onrender.com";
   const senha = () => window.senhaDono || document.getElementById("senha")?.value?.trim() || "";
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const cidades = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Engenheiro Coelho" };
+  const cidades = { conchal: "Conchal", aguai: "Aguaí", engenheiro_coelho: "Engenheiro Coelho", araras: "Araras" };
 
   function montar() {
     if (document.getElementById("lugares-section")) return;
