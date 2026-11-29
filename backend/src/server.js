@@ -45,7 +45,7 @@ import { DRIVER_TERMS_VERSION, driverTermsError, driverTermsMissing, driverTerms
 import { createGeminiReceiptReader, createGeminiSupport, reserveGeminiQuota, reserveSupportAiQuota, GEMINI_DEFAULT_MODEL, GEMINI_MODELS } from './gemini-support.js';
 import { createOpenRouterSupport, createSupportAiChain, OPENROUTER_FREE_MODEL } from './openrouter-support.js';
 import { buscarResumoFood } from './food-summary.js';
-import { ACOES_FOOD, FOOD_OFFER_MS, idOfertaFood, pedidoDaOferta, avaliacaoFood, avisoFood, chamarFood, chaveFoodConfere, foodConfigurado, motoboyParaFood, pushEntregaFood, textoGrupoFood, eventoGanhoFood, pushChatFood } from './food-bridge.js';
+import { ehPedidoFood, posicaoParaFood, ACOES_FOOD, FOOD_OFFER_MS, idOfertaFood, pedidoDaOferta, avaliacaoFood, avisoFood, chamarFood, chaveFoodConfere, foodConfigurado, motoboyParaFood, pushEntregaFood, textoGrupoFood, eventoGanhoFood, pushChatFood } from './food-bridge.js';
 
 const PORT = Number(process.env.PORT || 10000);
 const DRIVER_PERCENT = Number(process.env.DRIVER_PERCENT || 0.7);
@@ -14412,7 +14412,24 @@ app.post('/api/deliveries/:deliveryId/location', async (req, res, next) => {
     await getDriverWithProof(driverCpf, req.body);
 
     const deliveryRef = db.collection('entregas').doc(req.params.deliveryId);
-    const result = await saveTrackedLocation(deliveryRef, driverCpf, req.body, true);
+    let result;
+    try {
+      result = await saveTrackedLocation(deliveryRef, driverCpf, req.body, true);
+    } catch (error) {
+      // Entrega do MotoJá Food: o app Android (tela apagada, Waze aberto) manda a posição por aqui;
+      // ela vai para o mapa do cliente no Food. Pedido entregue/cancelado ou de outro motoboy = 409
+      // (o app para de mandar); posição ruim = 422 (o app continua).
+      if (error.status !== 409 || !ehPedidoFood(req.params.deliveryId) || !foodConfigurado()) throw error;
+      const motoboy = await motoboyDoFood(req.body);
+      try {
+        await chamarFood(`deliveries/${req.params.deliveryId}/location`, { ...motoboy, ...posicaoParaFood(req.body) });
+      } catch (foodError) {
+        if (foodError.status === 403 || foodError.status === 404) return res.status(409).json({ error: 'rastreamento_nao_ativo' });
+        if (foodError.status >= 400 && foodError.status < 500) return res.status(422).json({ error: 'posicao_recusada', message: foodError.message });
+        throw foodError;
+      }
+      return res.json({ ok: true, food: true });
+    }
     if (result.ignored) return res.json({ ok: true, ignored: result.ignored });
     emitDeliveryTracking(result.companyId, {
       deliveryId: deliveryRef.id,

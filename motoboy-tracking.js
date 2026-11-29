@@ -12,6 +12,8 @@
   let mineRidesLoaded = false;
   let decorationScheduled = false;
   const gpsSubscribers = new Set();
+  // Entregas do MotoJá Food em andamento (motoboy-food.js): id do pedido -> inscrição no GPS.
+  const foodJobs = new Map();
   let gpsWatchId = null;
   let lastGpsAt = 0;
   let gpsDenied = false;
@@ -172,6 +174,7 @@
     if (!bridge || typeof bridge.startGps !== 'function') return;
     const lista = [
       ...[...watches.keys()].map((id) => ({ tipo: 'entrega', id })),
+      ...[...foodJobs.keys()].map((id) => ({ tipo: 'entrega', id })),
       ...[...rideWatches.keys()].map((id) => ({ tipo: 'corrida', id }))
     ];
     const key = JSON.stringify(lista);
@@ -187,6 +190,30 @@
       nativeGpsAt = Date.now();
     } catch (_) {}
   }
+
+  // Entrega do MotoJá Food: mesmo GPS do mototáxi (no iPhone continua com a tela apagada; a tela fica
+  // acesa) e, no app Android, o envio em segundo plano com o Waze aberto ou a tela apagada.
+  window.MotojaGpsFood = {
+    seguir(id, enviar, falhou) {
+      const pedido = String(id || '');
+      if (!/^[A-Za-z0-9_-]{1,80}$/.test(pedido)) return false;
+      const atual = foodJobs.get(pedido);
+      if (atual) { atual.enviar = enviar; atual.falhou = falhou; return true; }
+      const job = { enviar, falhou, sub: null };
+      job.sub = subscribeGps((posicao) => job.enviar?.(posicao), (erro) => job.falhou?.(erro));
+      foodJobs.set(pedido, job);
+      syncNativeGps();
+      return true;
+    },
+    parar(id) {
+      const job = foodJobs.get(String(id || ''));
+      if (!job) return;
+      unsubscribeGps(job.sub);
+      foodJobs.delete(String(id || ''));
+      syncNativeGps();
+    },
+    ativos: () => [...foodJobs.keys()]
+  };
 
   function stopTracking(deliveryId) {
     const current = watches.get(deliveryId);

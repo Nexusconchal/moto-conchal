@@ -27,6 +27,19 @@ export function motoboyParaFood(cpf, driver = {}, { cidade, recebeEntregas = tru
   return { cpf, name: String(driver.nome || 'Motoboy MotoJÁ').slice(0, 70), cities: recebeEntregas && CIDADE_FOOD[cidade] ? [CIDADE_FOOD[cidade]] : [] };
 }
 
+// Pedido do MotoJá Food: o id é um UUID (as entregas das empresas do app de corridas usam outro formato).
+export const ehPedidoFood = (id) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(id || ''));
+
+// Posição que o app Android manda em segundo plano (latitude/longitude/timestamp) no formato do Food.
+export function posicaoParaFood(corpo = {}) {
+  return {
+    lat: Number(corpo.latitude),
+    lon: Number(corpo.longitude),
+    accuracy: Math.min(999, Math.max(1, Number(corpo.accuracy) || 50)),
+    observedAt: Number(corpo.timestamp) || Date.now()
+  };
+}
+
 export async function chamarFood(caminho, corpo, { env = process.env, fetcher = fetch } = {}) {
   const base = String(env.FOOD_URL || '').replace(/\/+$/, '');
   // O Food pode estar acordando no Render: espera até 25 s antes de desistir.
