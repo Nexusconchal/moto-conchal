@@ -432,19 +432,23 @@
     render();
   }
 
-  // Enquanto o motoboy leva um pedido do Food, a posição vai para o mapa do cliente a cada 15 s.
+  // Do aceite (indo buscar na loja) até a entrega, a posição vai para o mapa do cliente a cada 15 s.
+  // Usa o GPS do mototáxi (motoboy-tracking.js): no app Android continua com o Waze aberto ou a tela
+  // apagada, e no iPhone com a tela apagada. Sem ele, o GPS do navegador com o app aberto.
+  function gpsParar() {
+    if (!gps) return;
+    if (gps.rastreio) window.MotojaGpsFood?.parar(gps.id);
+    else if (gps.watch != null) navigator.geolocation?.clearWatch(gps.watch);
+    gps = null;
+  }
   function gpsSeguir() {
-    const ativa = entregas.find((e) => e.mine && e.status === "entrega");
-    if (!ativa) {
-      if (gps) { navigator.geolocation?.clearWatch(gps.watch); gps = null; }
-      return;
-    }
+    const ativa = entregas.find((e) => e.mine && (e.status === "entrega" || e.status === "pronto"));
+    if (!ativa) { gpsParar(); return; }
     if (gps?.id === ativa.id) return;
-    if (gps) navigator.geolocation?.clearWatch(gps.watch);
-    if (!navigator.geolocation) { gps = { id: ativa.id, erro: "Este celular não libera a localização." }; return; }
-    const atual = { id: ativa.id, ultimo: 0, enviando: false, erro: "", enviadoEm: 0, watch: null };
+    gpsParar();
+    const atual = { id: ativa.id, ultimo: 0, enviando: false, erro: "", enviadoEm: 0, watch: null, rastreio: false };
     gps = atual;
-    atual.watch = navigator.geolocation.watchPosition(async (pos) => {
+    const enviar = async (pos) => {
       if (gps !== atual || atual.enviando || Date.now() - atual.ultimo < 15000) return;
       atual.enviando = true;
       try {
@@ -458,11 +462,15 @@
         atual.enviando = false;
         render();
       }
-    }, () => {
-      if (gps !== atual) return;
+    };
+    const falhou = (erro) => {
+      if (gps !== atual || (erro && erro.code !== 1)) return;
       atual.erro = "Localização desligada. Ligue o GPS e permita a localização para o cliente ver você no mapa.";
       render();
-    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+    };
+    if (window.MotojaGpsFood?.seguir(atual.id, enviar, falhou)) { atual.rastreio = true; return; }
+    if (!navigator.geolocation) { atual.erro = "Este celular não libera a localização."; return; }
+    atual.watch = navigator.geolocation.watchPosition(enviar, falhou, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
   }
 
   function render() {
