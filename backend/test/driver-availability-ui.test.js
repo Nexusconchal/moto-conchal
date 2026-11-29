@@ -82,12 +82,18 @@ test('resume after expired presence restores the choice without keeping a discon
   assert.equal(s.emissions.at(-1).body.available, true); s.reply(s.emissions.length - 1, { ok: true, ...state(true) });
   assert.equal(h.api.canReceive(), true);
 });
-test('closing the app for several days does not expire the choice, including the old timestamp format', async () => {
+test('Disponivel vale ate domingo: na mesma semana o app religa sozinho; na semana seguinte o motoboy toca de novo', async () => {
+  // now 100000 = quarta 31/12/1969 21h em Brasilia; a semana vai ate domingo 04/01.
   const storage = new Map(), first = harness(storage); await available(first); first.events.pagehide();
-  const h = harness(storage, { now: 30 * 24 * 60 * 60 * 1000 }); await settle(); const s = h.sockets[0]; s.receive(state(false, { preferenceMissing: true }));
-  assert.equal(s.emissions.at(-1).body.available, true); assert.equal(h.buttons[0].attributes['aria-pressed'], 'true');
+  const sabado = harness(storage, { now: 100000 + 3 * 24 * 60 * 60 * 1000 }); await settle(); const s = sabado.sockets[0]; s.receive(state(false, { preferenceMissing: true }));
+  assert.equal(s.emissions.at(-1).body.available, true); assert.equal(sabado.buttons[0].attributes['aria-pressed'], 'true');
+  const terca = harness(storage, { now: 100000 + 6 * 24 * 60 * 60 * 1000 }); await settle(); const t = terca.sockets[0]; t.receive(state(false, { preferenceMissing: true }));
+  assert.equal(t.emissions.filter((e) => e.name === 'availability:set').length, 0);
+  assert.equal(terca.buttons[0].attributes['aria-pressed'], 'false');
+  assert.match(terca.label.textContent, /Semana nova: toque em Disponível/);
+  // Escolha antiga, sem a semana salva: tambem nao religa sozinha.
   const legacy = harness(new Map([[key, JSON.stringify({ desired: true, at: -90000000 })]])); await settle(); legacy.sockets[0].receive(state(false, { preferenceMissing: true }));
-  assert.equal(legacy.sockets[0].emissions.at(-1).body.available, true);
+  assert.equal(legacy.sockets[0].emissions.filter((e) => e.name === 'availability:set').length, 0);
 });
 test('invalid and other driver preferences cannot silently enable a new driver', async () => {
   for (const stored of [{ desired: 'true' }, { desired: 1 }, { available: true }]) {

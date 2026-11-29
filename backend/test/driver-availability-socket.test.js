@@ -66,9 +66,10 @@ test('a deliberate Indisponivel stays out of the count after the app is closed a
   assert.equal((await emit(c, 'availability:set', { available: true })).ok, true);
   assert.equal(h.presence.publicCounts().counts.conchal, 1);
 });
-test('closing the app, restarting or losing the phone keeps Disponivel in the public count', async t => {
+test('closing the app, restarting or losing the phone keeps Disponivel in the public count (within the week)', async t => {
   const saved = [];
-  const h = await setup(t, { onPreference: (id, desired) => saved.push([id, desired]) }); const a = h.open(); await connected(a);
+  // Semana fixa: aqui so importa o app fechado (a virada da semana tem teste proprio).
+  const h = await setup(t, { onPreference: (id, desired) => saved.push([id, desired]), weekKey: () => 'mesma-semana' }); const a = h.open(); await connected(a);
   await emit(a, 'availability:set', { available: true });
   assert.deepEqual(saved, [[cpf, true]]);
   const disconnected = once([...h.io.of('/driver-availability').sockets.values()][0], 'disconnect');

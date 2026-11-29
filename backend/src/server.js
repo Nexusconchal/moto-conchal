@@ -3369,8 +3369,15 @@ const driverAvailability = createDriverAvailability({
   onPreference(cpf, desired) {
     db.collection('motoboys').doc(cpf).set({
       disponivelApp: desired,
-      disponivelAppAtualizadoEm: admin.firestore.FieldValue.serverTimestamp()
+      disponivelAppAtualizadoEm: admin.firestore.FieldValue.serverTimestamp(),
+      disponivelAppAtualizadoEmMs: Date.now()
     }, { merge: true }).catch((error) => console.error('driver availability save failed', error));
+  },
+  // Disponivel da semana passada venceu: o app de quem esta conectado ja mostra Indisponivel.
+  onExpire(cpfs) {
+    setImmediate(() => {
+      try { cpfs.forEach((cpf) => driverAvailabilitySocket.publish(cpf)); } catch (_) {}
+    });
   }
 });
 function driverCallExpiry(kind, job) {
@@ -3518,7 +3525,7 @@ async function restoreDriverAvailability() {
   for (const doc of snapshot.docs) {
     const driver = doc.data() || {};
     if (driver.status === 'bloqueado' || !/^\d{11}$/.test(doc.id)) continue;
-    driverAvailability.restore(doc.id, true, driverRideCities(driver));
+    driverAvailability.restore(doc.id, true, driverRideCities(driver), Number(driver.disponivelAppAtualizadoEmMs) || timestampMs(driver.disponivelAppAtualizadoEm));
     try {
       driverAvailability.initializeJobs(doc.id, await loadDriverActiveJobs(doc.id));
       restored += 1;
@@ -4981,7 +4988,7 @@ async function releaseDeliveryReservation(deliveryRef, status, extra = {}) {
 
 // Versao do servidor no ar (o painel do dono mostra e avisa quando o Render nao atualizou).
 const SERVER_STARTED_AT = Date.now();
-const SERVER_RELEASE = '2026-11-27-so-ganho';
+const SERVER_RELEASE = '2026-11-29-disponivel-semana';
 app.get('/api/version', (_req, res) => {
   res.set('cache-control', 'no-store');
   res.json({ ok: true, release: SERVER_RELEASE, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || 'local', iniciadoEmMs: SERVER_STARTED_AT });

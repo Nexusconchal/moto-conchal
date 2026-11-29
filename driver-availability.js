@@ -3,15 +3,34 @@
   let socket, options, timer, stopped = true, state = { connected: false, desired: false, busy: false }, changing = false;
   let generation = 0, preferenceKey = '', restorePending = false;
   const remembered = new Map();
-  function preference() {
+  // O Disponivel vale ate domingo (semana de segunda a domingo, horario de Brasilia): na segunda o
+  // motoboy toca de novo. O app nao religa sozinho com a escolha de outra semana.
+  const DIA_SP = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' });
+  const partesDia = (ms) => Object.fromEntries(DIA_SP.formatToParts(ms).map((parte) => [parte.type, parte.value]));
+  function semanaAtual() {
+    const agora = Date.now();
+    const volta = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[partesDia(agora).weekday] || 0;
+    const segunda = partesDia(agora - volta * 86400000);
+    return `${segunda.year}-${segunda.month}-${segunda.day}`;
+  }
+  function savedPreference() {
     let value;
     try { value = JSON.parse(localStorage.getItem(preferenceKey) || 'null') || remembered.get(preferenceKey); }
     catch { value = remembered.get(preferenceKey); }
     if (typeof value?.desired === 'boolean') return value;
   }
-  function remember(desired) {
+  function preference() {
+    const value = savedPreference();
+    if (value?.desired === true && value.semana !== semanaAtual()) return { desired: false, vencida: true };
+    // Vencida e ja salva como Indisponivel pelo servidor: o aviso fica ate o motoboy tocar.
+    if (value?.renovar && value.semana === semanaAtual()) return { ...value, vencida: true };
+    return value;
+  }
+  function remember(desired, { servidor = false } = {}) {
     if (!preferenceKey) return;
-    const value = { desired }; remembered.set(preferenceKey, value);
+    const antes = savedPreference();
+    const renovar = servidor && !desired && (antes?.renovar === true || (antes?.desired === true && antes.semana !== semanaAtual()));
+    const value = { desired, semana: semanaAtual(), ...(renovar ? { renovar: true } : {}) }; remembered.set(preferenceKey, value);
     try { localStorage.setItem(preferenceKey, JSON.stringify(value)); } catch {}
   }
   function forget() {
@@ -29,13 +48,13 @@
       button.disabled = !state.connected || changing;
     });
     const status = root.querySelector('[data-availability-status]');
-    status.textContent = !state.connected ? state.desired ? 'Disponível selecionado · reconectando…' : 'Reconectando disponibilidade…' : state.busy ? 'Em atendimento · fora da contagem de disponíveis' : state.desired ? 'Disponível para novos serviços' : 'Indisponível para novos serviços';
+    status.textContent = !state.connected ? state.desired ? 'Disponível selecionado · reconectando…' : 'Reconectando disponibilidade…' : state.busy ? 'Em atendimento · fora da contagem de disponíveis' : state.desired ? 'Disponível para novos serviços · vale até domingo' : preference()?.vencida ? 'Semana nova: toque em Disponível para voltar a receber chamadas' : 'Indisponível para novos serviços';
   }
   // The saved choice only changes by a confirmed click or by the server's own
   // retained preference. A heartbeat or broadcast after a failed restore never erases it.
-  function apply(next, { save = false } = {}) {
+  function apply(next, { save = false, servidor = false } = {}) {
     const previous = `${state.connected}:${state.desired}`; state = next;
-    if (save && next.connected && !changing) remember(next.desired);
+    if (save && next.connected && !changing) remember(next.desired, { servidor });
     render(); if (previous !== `${state.connected}:${state.desired}`) options?.onChange?.();
   }
   function setAvailability(desired, restored = false) {
@@ -78,7 +97,7 @@
           state = { ...next, connected: false, desired: true, available: false }; setAvailability(true, true);
         } else {
           if (next.preferenceMissing === false) restorePending = false;
-          apply(next, { save: next.preferenceMissing === false });
+          apply(next, { save: next.preferenceMissing === false, servidor: true });
         }
       });
       socket.on('call-alert:changed', detail => window.dispatchEvent(new CustomEvent('motoja:call-alert-changed', { detail })));

@@ -1,11 +1,22 @@
 import { SERVED_CITIES } from './served-cities.js';
 
+// Semana de segunda a domingo no horario de Brasilia: "2026-11-23" e a segunda da semana.
+const DIA_SP = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
+export function semanaSaoPaulo(ms) {
+  const [ano, mes, dia] = DIA_SP.format(new Date(Number(ms) || 0)).split('-').map(Number);
+  const data = new Date(Date.UTC(ano, mes - 1, dia));
+  data.setUTCDate(data.getUTCDate() - ((data.getUTCDay() + 6) % 7));
+  return data.toISOString().slice(0, 10);
+}
+
 // Disponibilidade escolhida pelo motoboy. A contagem publica depende so da escolha
 // (Disponivel/Indisponivel), de nao estar em servico e de nao estar bloqueado:
 // fechar o app, reiniciar ou perder o celular nao tira o motoboy da contagem.
+// O Disponivel vale ate o fim da semana (segunda a domingo): na segunda-feira volta
+// a Indisponivel e o motoboy toca de novo. Assim a contagem nao fica cheia de quem parou.
 // Sessoes/heartbeat servem apenas para o painel conversar com o servidor.
 // Sem coordenadas ou dados pessoais nas contagens publicas.
-export function createDriverAvailability({ now = Date.now, ttlMs = 90000, maxDrivers = 2000, maxSessions = 4, onPreference = () => {} } = {}) {
+export function createDriverAvailability({ now = Date.now, ttlMs = 90000, maxDrivers = 2000, maxSessions = 4, onPreference = () => {}, onExpire = () => {}, weekKey = semanaSaoPaulo } = {}) {
   const drivers = new Map();
   const cities = SERVED_CITIES;
   const cityMap = enabledCities => Object.fromEntries(cities.map(city => [city, enabledCities?.[city] === true]));
@@ -13,18 +24,27 @@ export function createDriverAvailability({ now = Date.now, ttlMs = 90000, maxDri
     let d = drivers.get(cpf);
     if (!d) {
       if (drivers.size >= maxDrivers) throw new Error('presenca_lotada');
-      d = { sessions: new Map(), lastSeen: now(), desired: false, known: false, ready: false, jobs: new Set(), initialRemoved: new Set(), cities: {} };
+      d = { sessions: new Map(), lastSeen: now(), desired: false, desiredWeek: '', known: false, ready: false, jobs: new Set(), initialRemoved: new Set(), cities: {} };
       drivers.set(cpf, d);
     }
     return d;
   }
   function prune() {
     const at = now();
+    const semana = weekKey(at);
+    const vencidos = [];
     for (const [cpf, d] of drivers) {
+      // Semana nova: o Disponivel da semana passada vence (e fica salvo como Indisponivel).
+      if (d.desired && d.desiredWeek !== semana) {
+        d.desired = false;
+        vencidos.push(cpf);
+        onPreference(cpf, false);
+      }
       for (const [id, seen] of d.sessions) if (at - seen >= ttlMs) d.sessions.delete(id);
       // Quem escolheu Disponivel ou esta em servico continua guardado mesmo sem sessao.
       if (!d.sessions.size && !d.desired && !d.jobs.size && at - d.lastSeen >= ttlMs) drivers.delete(cpf);
     }
+    if (vencidos.length) onExpire(vencidos);
   }
   function state(cpf) {
     prune();
@@ -53,10 +73,12 @@ export function createDriverAvailability({ now = Date.now, ttlMs = 90000, maxDri
       d.sessions.set(id, now()); d.lastSeen = now(); d.cities = cityMap(enabledCities);
       return { fresh, preferenceMissing, ...state(cpf) };
     },
-    // Escolha salva no banco, carregada quando o servidor reinicia.
-    restore(cpf, desired, enabledCities) {
+    // Escolha salva no banco, carregada quando o servidor reinicia. desiredAtMs: quando o motoboy
+    // escolheu Disponivel (de outra semana, vence na hora).
+    restore(cpf, desired, enabledCities, desiredAtMs = now()) {
       if (!/^\d{11}$/.test(cpf) || typeof desired !== 'boolean') return;
       const d = entry(cpf); d.desired = desired; d.known = true; d.cities = cityMap(enabledCities); d.lastSeen = now();
+      d.desiredWeek = desired ? weekKey(desiredAtMs) : '';
     },
     heartbeat(cpf, id) {
       prune(); const d = drivers.get(cpf);
@@ -67,6 +89,7 @@ export function createDriverAvailability({ now = Date.now, ttlMs = 90000, maxDri
       if (typeof desired !== 'boolean') throw new Error('disponibilidade_invalida');
       this.heartbeat(cpf, id);
       const d = drivers.get(cpf); const changed = d.desired !== desired || !d.known;
+      if (desired && !d.desired) d.desiredWeek = weekKey(now());
       d.desired = desired; d.known = true;
       if (changed) onPreference(cpf, desired);
       return state(cpf);

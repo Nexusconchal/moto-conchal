@@ -85,9 +85,10 @@ test('company approval, owner rejection and support completion release exactly t
   }
 });
 
-test('only Indisponivel, an active job or a block remove the driver; the choice is saved and restored after a restart', () => {
+test('only Indisponivel, an active job, a block or the end of the week remove the driver; the choice is saved and restored after a restart', () => {
   const saved = [];
-  const { p, tick } = harness({ onPreference: (id, desired) => saved.push([id, desired]) }); ready(p); p.disconnect(cpf, 'tab1'); tick(7 * 86400000);
+  // Dias com o app fechado na mesma semana (segunda a domingo) nao tiram o Disponivel.
+  const { p, tick } = harness({ onPreference: (id, desired) => saved.push([id, desired]) }); ready(p); p.disconnect(cpf, 'tab1'); tick(3 * 86400000);
   assert.equal(p.publicCounts().counts.conchal, 1);
   p.job('deliveries', 'd1', 'aceita', cpf); assert.equal(p.publicCounts().counts.conchal, 0);
   p.job('deliveries', 'd1', 'finalizada'); assert.equal(p.publicCounts().counts.conchal, 1);
@@ -101,4 +102,36 @@ test('only Indisponivel, an active job or a block remove the driver; the choice 
   assert.equal(restarted.publicCounts().counts.conchal, 1);
   assert.equal(restarted.connect(cpf, 'x', cities).preferenceMissing, false);
   assert.equal(createDriverAvailability().connect(cpf, 'x', cities).preferenceMissing, true);
+});
+
+test('Disponivel vale ate domingo: na segunda volta a Indisponivel, salva e avisa o app', () => {
+  let clock = Date.parse('2026-11-29T23:58:00-03:00'); // domingo
+  const saved = [], expired = [];
+  const p = createDriverAvailability({ now: () => clock, onPreference: (who, desired) => saved.push([who, desired]), onExpire: (cpfs) => expired.push(...cpfs) });
+  ready(p); ready(p, other, 'other');
+  assert.equal(p.publicCounts().counts.conchal, 2);
+  saved.length = 0;
+  clock = Date.parse('2026-11-30T00:01:00-03:00'); // segunda
+  assert.equal(p.publicCounts().counts.conchal, 0);
+  assert.equal(p.state(cpf).desired, false);
+  assert.deepEqual(saved, [[cpf, false], [other, false]]);
+  assert.deepEqual(expired, [cpf, other]);
+  // Tocou de novo: volta a contar ate o proximo domingo.
+  ready(p);
+  assert.equal(p.publicCounts().counts.conchal, 1);
+  clock = Date.parse('2026-12-06T23:59:00-03:00');
+  assert.equal(p.publicCounts().counts.conchal, 1);
+  clock = Date.parse('2026-12-07T00:00:00-03:00');
+  assert.equal(p.publicCounts().counts.conchal, 0);
+});
+
+test('ao reiniciar o servidor, o Disponivel escolhido em outra semana nao volta a contar', () => {
+  const clock = Date.parse('2026-11-26T10:00:00-03:00'); // quinta
+  const saved = [];
+  const p = createDriverAvailability({ now: () => clock, onPreference: (who, desired) => saved.push([who, desired]) });
+  p.restore(cpf, true, cities, Date.parse('2026-11-24T08:00:00-03:00')); p.initializeJobs(cpf, []);
+  p.restore(other, true, cities, Date.parse('2026-11-20T08:00:00-03:00')); p.initializeJobs(other, []);
+  assert.equal(p.publicCounts().counts.conchal, 1);
+  assert.deepEqual(saved, [[other, false]]);
+  assert.equal(p.state(other).desired, false);
 });
