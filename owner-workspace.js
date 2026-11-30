@@ -53,7 +53,7 @@
     representantes: {
       title: "Repasse dos representantes",
       eyebrow: "Financeiro",
-      description: "Quanto pagar por semana a cada representante: R$ 0,50 por entrega avulsa finalizada na cidade dele.",
+      description: "Quanto pagar por semana a cada representante: R$ 0,50 por entrega finalizada na cidade dele (empresas + avulsas, sem plano com motoboy fixo).",
       targets: ["representantes-section"],
     },
     companies: {
@@ -312,18 +312,49 @@
       : `<div class="owner-support-empty">${ratings.length ? "Nenhuma avaliação com esse filtro." : "Ainda não chegou nenhuma avaliação. Elas aparecem aqui assim que os clientes avaliarem as corridas."}</div>`;
   }
 
-  // Repasse dos representantes: R$ 0,50 por entrega avulsa finalizada, por semana (segunda a domingo) e cidade.
+  // Repasse dos representantes: R$ 0,50 por entrega finalizada (empresas + avulsas do app, sem plano com motoboy
+  // fixo), por semana (segunda a domingo) e cidade. Uma tabela por cidade, com a soma no fim.
   let representantes = null, representantesCarregando = false;
   const reaisBR = (v) => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const diaMes = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
   function ensureRepresentantesSection(panel) {
     if (document.getElementById("representantes-section")) return;
     const section = document.createElement("section");
     section.id = "representantes-section";
     section.className = "box owner-ratings";
     section.innerHTML = `
-      <div class="owner-plans-head"><div><h2>Entregas avulsas por cidade</h2><p class="muted">Cada entrega avulsa finalizada vale R$ 0,50 para o representante da cidade onde foi feita. A semana vai de segunda a domingo. Marque como pago quando fizer o Pix.</p></div></div>
-      <style>.owner-link{background:none!important;border:0!important;color:#ffb02e!important;text-decoration:underline;padding:2px 6px!important;min-height:0!important;font-size:.75rem!important;box-shadow:none!important;cursor:pointer;width:auto!important}#representantes-section [data-rep-pagar]{min-height:32px!important;padding:6px 13px!important;border-radius:999px!important;background:#18894b!important;color:#fff!important;font-size:.75rem!important;width:auto!important;box-shadow:none!important;border:0!important}#representantes-section .owner-ratings-ranking article>div:last-child{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}</style><div id="ownerRepresentantes"><div class="owner-support-empty">Carregando...</div></div>`;
+      <div class="owner-plans-head"><div><h2>Entregas por cidade</h2><p class="muted">Cada entrega finalizada vale R$ 0,50 para o representante da cidade: entregas das empresas (cada parada conta) e entregas avulsas do app. Não entram as entregas de plano com motoboy fixo nem o MotoJá Exclusivo. A semana vai de segunda a domingo; marque como pago quando fizer o Pix.</p></div></div>
+      <style>
+        .rep-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:6px 0 16px}
+        .rep-card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px}
+        .rep-card span{display:block;color:#9aa3b5;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+        .rep-card strong{display:block;font-size:1.65rem;margin:6px 0 2px;color:#ffb02e}
+        .rep-card small{color:#9aa3b5;font-size:.8rem}
+        .rep-card.main{border-color:#ff9a00;background:linear-gradient(180deg,rgba(255,154,0,.16),rgba(255,255,255,.03))}
+        .rep-card.ok strong{color:#4ade80}
+        .rep-city{margin-top:8px;border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.02)}
+        .rep-city h3{margin:0 0 10px;font-size:1.1rem}
+        .rep-city h3 small{color:#9aa3b5;font-weight:500;font-size:.85rem;margin-left:6px}
+        .rep-scroll{overflow-x:auto}
+        .rep-table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+        .rep-table th{color:#9aa3b5;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;text-align:right;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+        .rep-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right;vertical-align:middle;font-variant-numeric:tabular-nums}
+        .rep-table th:first-child,.rep-table td:first-child{text-align:left}
+        .rep-table td.rep-val{font-weight:800;color:#fff}
+        .rep-table tr.rep-now td{background:rgba(255,154,0,.06)}
+        .rep-table tr.rep-now td:first-child{box-shadow:inset 3px 0 0 #ff9a00}
+        .rep-table td small{display:block;color:#8a93a6;font-size:.75rem}
+        .rep-table tfoot td{border-top:2px solid #ff9a00;border-bottom:0;font-weight:800;color:#fff;padding-top:12px}
+        .rep-table tfoot td.rep-big{color:#ffcf73;font-size:1.05rem}
+        .rep-actions{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+        .rep-actions .approve{min-height:0!important;padding:7px 11px!important;width:auto!important}
+        .rep-tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;background:rgba(255,255,255,.07);color:#b8c3d9}
+        .rep-tag.ok{background:rgba(74,222,128,.14);color:#4ade80}
+        .owner-link{background:none!important;border:0!important;color:#ffb02e!important;text-decoration:underline;padding:2px 4px!important;min-height:0!important;font-size:.78rem!important;box-shadow:none!important;cursor:pointer;width:auto!important}
+        @media(max-width:860px){.rep-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      </style>
+      <div id="ownerRepresentantes"><div class="owner-support-empty">Carregando…</div></div>`;
     panel.appendChild(section);
     section.addEventListener("click", (event) => {
       const pagar = event.target.closest("[data-rep-pagar]");
@@ -362,7 +393,7 @@
         body: JSON.stringify({ semana: botao.dataset.semana, cidade: botao.dataset.cidade, entregas: Number(botao.dataset.entregas || 0), valor: Number(botao.dataset.valor || 0), pago })
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.message || d.error || "Não consegui salvar.");
+      if (!r.ok) throw new Error(d.message || (d.error === "semana_invalida" ? "Semana inválida." : d.error) || "Não consegui salvar.");
       representantes = null;
       await carregarRepresentantes();
     } catch (error) {
@@ -377,27 +408,42 @@
     const valor = Number(representantes.valorPorEntrega || 0.5);
     const semanas = representantes.semanas || [];
     const atual = semanas.find((s) => s.atual);
-    const aPagar = semanas.filter((s) => !s.atual).flatMap((s) => s.cidades.filter((c) => c.valor > 0 && !c.pagoEm));
-    const totalAPagar = aPagar.reduce((t, c) => t + c.valor, 0);
-    const resumo = `<div class="owner-ratings-summary">
-      <div><span>A pagar (semanas fechadas)</span><strong>${reaisBR(totalAPagar)}</strong><small>${aPagar.length ? `${aPagar.length} repasse(s) ainda não marcados como pagos` : "tudo pago até a semana passada"}</small></div>
-      <div><span>Esta semana até agora</span><strong>${reaisBR(atual?.valor || 0)}</strong><small>${atual?.entregas || 0} entrega(s) avulsa(s) • fecha no domingo</small></div>
-      <div><span>Valor por entrega avulsa</span><strong>${reaisBR(valor)}</strong><small>para o representante da cidade</small></div></div>`;
-    const blocos = semanas.map((s) => {
-      const cidades = s.cidades.filter((c) => c.entregas > 0 || c.pagoEm);
-      const titulo = `Semana ${diaMes(s.inicio)} a ${diaMes(s.fim)}${s.atual ? " (em andamento)" : ""} • ${reaisBR(s.valor)} (${s.entregas} entrega${s.entregas === 1 ? "" : "s"})`;
-      const linhas = cidades.length ? cidades.map((c) => {
-        const texto = `Repasse MotoJá – ${c.nome} – semana ${diaMes(s.inicio)} a ${diaMes(s.fim)}: ${c.entregas} entrega(s) avulsa(s) × ${reaisBR(valor)} = ${reaisBR(c.valor)}`;
+    const linhasTodas = semanas.flatMap((s) => s.cidades.map((c) => ({ s, c })));
+    const aPagar = linhasTodas.filter(({ s, c }) => !s.atual && c.valor > 0 && !c.pagoEm);
+    const pagos = linhasTodas.filter(({ c }) => c.pagoEm);
+    const totalAPagar = aPagar.reduce((t, { c }) => t + c.valor, 0);
+    const entregasAPagar = aPagar.reduce((t, { c }) => t + c.entregas, 0);
+    const totalPago = pagos.reduce((t, { c }) => t + Number(c.pagoValor ?? c.valor), 0);
+    const cards = `<div class="rep-cards">
+      <div class="rep-card main"><span>A pagar agora</span><strong>${reaisBR(totalAPagar)}</strong><small>${aPagar.length ? `${plural(aPagar.length, "semana fechada", "semanas fechadas")} • ${plural(entregasAPagar, "entrega", "entregas")}` : "tudo pago até a semana passada"}</small></div>
+      <div class="rep-card"><span>Esta semana${atual ? ` (${diaMes(atual.inicio)} a ${diaMes(atual.fim)})` : ""}</span><strong>${reaisBR(atual?.valor || 0)}</strong><small>${plural(atual?.entregas || 0, "entrega", "entregas")} até agora • fecha domingo</small></div>
+      <div class="rep-card ok"><span>Já pago (8 semanas)</span><strong>${reaisBR(totalPago)}</strong><small>${pagos.length ? plural(pagos.length, "repasse marcado", "repasses marcados") : "nenhum repasse marcado ainda"}</small></div>
+      <div class="rep-card"><span>Valor por entrega</span><strong>${reaisBR(valor)}</strong><small>empresas e avulsas</small></div></div>`;
+    const cidades = [...new Set(semanas.flatMap((s) => s.cidades.filter((c) => c.entregas > 0 || c.pagoEm).map((c) => c.cidade)))];
+    if (!cidades.length) { root.innerHTML = cards + `<div class="owner-support-empty">Nenhuma entrega finalizada nas últimas 8 semanas.</div>`; return; }
+    const tabelas = cidades.map((cidade) => {
+      const linhas = semanas.map((s) => ({ s, c: s.cidades.find((x) => x.cidade === cidade) }));
+      const nome = linhas[0].c.nome;
+      const corpo = linhas.map(({ s, c }) => {
+        const periodo = `${diaMes(s.inicio)} a ${diaMes(s.fim)}`;
+        const texto = `Repasse MotoJá – ${nome} – semana ${periodo}: ${c.empresas} entrega(s) de empresas + ${c.avulsas} avulsa(s) = ${c.entregas} entrega(s) × ${reaisBR(valor)} = ${reaisBR(c.valor)}`;
         const dados = `data-semana="${s.semana}" data-cidade="${escapeHtml(c.cidade)}" data-entregas="${c.entregas}" data-valor="${c.valor}"`;
+        const copiar = c.entregas ? `<button type="button" class="owner-link" data-rep-copiar="${escapeHtml(texto)}">Copiar texto</button>` : "";
         const situacao = c.pagoEm
-          ? `<small>✅ Pago em ${new Date(c.pagoEm).toLocaleDateString("pt-BR")} <button type="button" class="owner-link" ${dados} data-rep-desfazer>desfazer</button></small>`
-          : s.atual ? "<small>semana em andamento</small>"
-          : `<button type="button" class="approve" ${dados} data-rep-pagar>Marcar como pago</button>`;
-        return `<article><b>${c.pagoEm ? "✅" : "🏙️"}</b><div><strong>${escapeHtml(c.nome)}</strong><small>${c.entregas} entrega(s) avulsa(s) × ${reaisBR(valor)}</small></div><div><strong>${reaisBR(c.valor)}</strong>${situacao}<button type="button" class="owner-link" data-rep-copiar="${escapeHtml(texto)}">Copiar texto</button></div></article>`;
-      }).join("") : `<div class="owner-support-empty">Nenhuma entrega avulsa finalizada nesta semana.</div>`;
-      return `<h3 class="owner-ratings-title">${titulo}</h3><div class="owner-ratings-ranking">${linhas}</div>`;
+          ? `<span class="rep-tag ok">Pago em ${new Date(c.pagoEm).toLocaleDateString("pt-BR")}</span><button type="button" class="owner-link" ${dados} data-rep-desfazer>desfazer</button>`
+          : s.atual ? `<span class="rep-tag">fecha domingo</span>`
+          : c.valor > 0 ? `<button type="button" class="approve" ${dados} data-rep-pagar>Marcar como pago</button>` : `<span class="rep-tag">sem entregas</span>`;
+        return `<tr class="${s.atual ? "rep-now" : ""}"><td><b>${periodo}</b>${s.atual ? "<small>em andamento</small>" : ""}</td><td>${c.empresas}</td><td>${c.avulsas}</td><td>${c.entregas}</td><td class="rep-val">${reaisBR(c.valor)}</td><td><div class="rep-actions">${situacao}${copiar}</div></td></tr>`;
+      }).join("");
+      const soma = (campo) => linhas.reduce((t, { c }) => t + Number(c[campo] || 0), 0);
+      const falta = linhas.filter(({ s, c }) => !s.atual && !c.pagoEm).reduce((t, { c }) => t + c.valor, 0);
+      return `<div class="rep-city"><h3>${escapeHtml(nome)}<small>últimas ${semanas.length} semanas</small></h3><div class="rep-scroll"><table class="rep-table">
+        <thead><tr><th>Semana</th><th>Entregas de empresas</th><th>Entregas avulsas</th><th>Total de entregas</th><th>Repasse</th><th>Situação</th></tr></thead>
+        <tbody>${corpo}</tbody>
+        <tfoot><tr><td>Total das ${semanas.length} semanas</td><td>${soma("empresas")}</td><td>${soma("avulsas")}</td><td>${soma("entregas")}</td><td class="rep-big">${reaisBR(soma("valor"))}</td><td><small>${falta > 0 ? `${reaisBR(falta)} a pagar` : "tudo pago"}</small></td></tr></tfoot>
+      </table></div></div>`;
     }).join("");
-    root.innerHTML = resumo + blocos;
+    root.innerHTML = cards + tabelas;
   }
 
   // Indique e ganhe: participacoes do mes por cliente e sorteio da corrida gratis.
