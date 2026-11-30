@@ -38,7 +38,7 @@ import { safeDepositCheckout, assertDepositPayment, assertDepositCompany, deposi
 import { createLearnedAddresses, newlyDelivered, sanitizeStops, stopsSummary } from './delivery-stops.js';
 import { GAZETTEER_CITIES, gazetteerCityKey, gazetteerFor } from './conchal-gazetteer.js';
 import { SERVED_CITIES, SERVED_CITIES_TEXT, noServedCities, onlyServedCity } from './served-cities.js';
-import { REPASSE_POR_ENTREGA, repasseSemanal, semanaDe } from './representantes.js';
+import { REPASSE_POR_ENTREGA, entregaEmpresaNoRepasse, entregasDaChamada, repasseSemanal, semanaDe, semanaValida } from './representantes.js';
 import { createWhatsappBooking, BOOKING_CITIES } from './whatsapp-booking.js';
 import { createCustomerCards, repasseUpdate } from './customer-cards.js';
 import { createDriverSessions, driverSessionValid, legacyProofAllowed } from './driver-sessions.js';
@@ -8828,15 +8828,24 @@ app.post('/api/food/whatsapp', async (req, res, next) => {
 
 // Economia do banco: o painel confere os repasses a cada 10 min. A resposta fica guardada ate
 // mudar um repasse ou o cadastro (divida) de um motoboy da lista (ver noteDocWrite).
-// Repasse dos representantes: R$ 0,50 por entrega avulsa finalizada, por semana (segunda a domingo) e por
-// cidade. Le as entregas avulsas finalizadas (guardado 5 min) e as semanas que o dono ja marcou como pagas.
+// Repasse dos representantes: R$ 0,50 por entrega finalizada (empresas + avulsas do app, sem plano com motoboy
+// fixo), por semana (segunda a domingo) e por cidade. Guardado 5 min; le tambem as semanas ja marcadas como pagas.
 app.get('/api/admin/representantes', assertOwner, async (req, res, next) => {
   try {
     const semanas = Math.min(26, Math.max(1, Math.floor(Number(req.query.semanas) || 8)));
-    const entregas = await adminCached('representantesAvulsas', 5 * 60 * 1000, async () => {
-      const snap = await db.collection('corridas').where('modalidade', '==', 'entrega_avulsa').get();
-      return snap.docs.map((doc) => doc.data() || {}).filter((ride) => ride.status === 'finalizada')
-        .map((ride) => ({ quandoMs: timestampMs(ride.finalizadaEm) || timestampMs(ride.criadaEm), cidade: rideOperatingCity(ride) }));
+    const entregas = await adminCached('representantesEntregas', 5 * 60 * 1000, async () => {
+      // Empresas: as finalizadas nas ultimas 26 semanas (o maximo da tela); cada parada da chamada e uma entrega.
+      const desde = admin.firestore.Timestamp.fromMillis(Date.now() - 26 * 7 * 86400000);
+      const [avulsas, empresas] = await Promise.all([
+        db.collection('corridas').where('modalidade', '==', 'entrega_avulsa').get(),
+        db.collection('entregas').where('finalizadaEm', '>=', desde).get()
+      ]);
+      return [
+        ...avulsas.docs.map((doc) => doc.data() || {}).filter((ride) => ride.status === 'finalizada')
+          .map((ride) => ({ tipo: 'avulsa', quantidade: 1, quandoMs: timestampMs(ride.finalizadaEm) || timestampMs(ride.criadaEm), cidade: rideOperatingCity(ride) })),
+        ...empresas.docs.map((doc) => doc.data() || {}).filter(entregaEmpresaNoRepasse)
+          .map((delivery) => ({ tipo: 'empresa', quantidade: entregasDaChamada(delivery), quandoMs: timestampMs(delivery.finalizadaEm), cidade: deliveryOperatingCity(delivery) }))
+      ];
     });
     const desde = semanaDe(Date.now() - (semanas - 1) * 7 * 86400000);
     const pagos = (await db.collection('repassesRepresentantes').where('semana', '>=', desde).get()).docs.map((doc) => doc.data() || {});
@@ -8851,7 +8860,7 @@ app.get('/api/admin/representantes', assertOwner, async (req, res, next) => {
 app.post('/api/admin/representantes/pago', assertOwner, async (req, res, next) => {
   try {
     const semana = String(req.body?.semana || ''), cidade = String(req.body?.cidade || '');
-    if (!/^d{4}-d{2}-d{2}$/.test(semana) || semanaDe(Date.parse(`${semana}T15:00:00Z`)) !== semana) return res.status(400).json({ error: 'semana_invalida' });
+    if (!semanaValida(semana)) return res.status(400).json({ error: 'semana_invalida' });
     if (!SERVED_CITIES.includes(cidade)) return res.status(400).json({ error: 'cidade_invalida' });
     const ref = db.collection('repassesRepresentantes').doc(`${semana}_${cidade}`);
     if (req.body?.pago === false) await ref.delete();
