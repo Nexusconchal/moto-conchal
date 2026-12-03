@@ -2481,6 +2481,28 @@
         const m = t.match(/(conchal|aguai|engenheiro coelho|araras)\s*-\s*(sp|sao paulo|sudeste)\b/);
         return m ? (m[1] === "engenheiro coelho" ? "engenheiro_coelho" : m[1]) : "";
       }
+      // Coleta numa cidade de fora (ex.: Artur Nogueira) para uma cidade atendida (ex.: Conchal): o motoboy
+      // sai da cidade da entrega, vai buscar e volta. O preco conta esse caminho todo pelo GPS e a chamada
+      // toca para os motoboys da cidade da entrega. Mesma regra do servidor (backend/src/pickup-outside.js).
+      const CIDADES_DE_FORA = ["artur nogueira", "arthur nogueira", "holambra", "santo antonio de posse", "limeira", "americana",
+        "campinas", "cosmopolis", "leme", "pirassununga", "rio claro", "mogi mirim"];
+      function cidadeDeForaDoEndereco(...textos) {
+        for (const texto of textos) {
+          const t = textoBusca(texto);
+          const achada = CIDADES_DE_FORA.find((cidade) =>
+            new RegExp(`\\b${cidade}\\s*-\\s*(?:sp|sao paulo)\\b`).test(t) || new RegExp(`[,\\-]\\s*${cidade}\\b`).test(t));
+          if (achada) return achada.replace("arthur", "artur");
+        }
+        return "";
+      }
+      function coletaForaDaCidade(origem, origemTxt, destino, enderecoGps = "") {
+        if (!cidadeDeForaDoEndereco(origem?.texto, enderecoGps, origemTxt) || !coordenadaValida(destino)) return "";
+        const ponto = { lat: Number(destino.lat), lon: Number(destino.lon) };
+        const perto = Object.entries(CIDADES_OPERACAO)
+          .map(([cidade, centro]) => ({ cidade, km: distanciaKmMapa(ponto, centro) }))
+          .sort((a, b) => a.km - b.km)[0];
+        return perto && perto.km <= 12 ? perto.cidade : "";
+      }
       function cidadeOperacaoPorOrigem(origem, endereco = "") {
         // Estiva Gerbi fica quase a mesma distancia de Conchal e de Aguai;
         // quem chama de la e atendido pelos motoboys de Conchal.
@@ -3656,13 +3678,13 @@
           }
         }
       }
-      async function calcularRota(o, d) {
+      async function calcularRota(o, d, volta = null) {
         const r = await fetchMapaComRetry(
           `${CONFIG.backend}/api/maps/route`,
           {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ points: [o, d] }),
+            body: JSON.stringify({ points: volta ? [o, d, volta] : [o, d] }),
           },
           16000,
         );
@@ -5005,11 +5027,14 @@
               enderecoGps || origem.texto || origemTxt,
             ),
             destino = await geocodificar(destinoTxt, cidadeOperacao);
-          try { localStorage.setItem("motojaCidadeCliente", cidadeOperacao); } catch (_) {}
+          // Coleta em cidade de fora: vai para os motoboys da cidade da entrega e o preco conta a ida deles ate la.
+          const coletaFora = coletaForaDaCidade(origem, origemTxt, destino, enderecoGps),
+            cidadeChamada = coletaFora || cidadeOperacao;
+          try { localStorage.setItem("motojaCidadeCliente", cidadeChamada); } catch (_) {}
           mostrarStatus("Calculando a distância da rota...");
-          const rota = await calcularRota(origem, destino),
+          const rota = coletaFora ? await calcularRota(destino, origem, destino) : await calcularRota(origem, destino),
             km = rota.km;
-          rotaDistantePlausivel(km, { origem: `${origem.texto || origemTxt} ${enderecoGps} ${CIDADES_OPERACAO[cidadeOperacao].nome}` }, destinoTxt, destino.texto);
+          rotaDistantePlausivel(km, { origem: `${origem.texto || origemTxt} ${enderecoGps} ${CIDADES_OPERACAO[cidadeChamada].nome}` }, destinoTxt, destino.texto);
           const preco = escolherPreco(km),
             linkOrigemGps = `https://www.google.com/maps?q=${origem.lat},${origem.lon}`,
             origemTexto = origemPonto
@@ -5020,7 +5045,7 @@
             assinatura,
             nome,
             telefoneCliente,
-            cidadeOperacao,
+            cidadeOperacao: cidadeChamada,
             origemTxt,
             destinoTxt,
             origem,
@@ -5035,7 +5060,7 @@
             entrega,
           };
           atualizarMapaCorrida(origem, destino, rota.geometry);
-          resultadoBox.innerHTML = `<div class="result-title">Destino encontrado</div><div class="route-summary"><div><span>Distância aprox.</span><strong>${km.toFixed(1).replace(".", ",")} km</strong></div><div><span>Valor estimado</span><strong>${formatarValor(preco.valor)}</strong></div></div><span class="route-detail">Cidade da chamada: <strong>${CIDADES_OPERACAO[cidadeOperacao].nome}</strong></span>${origemPonto ? `Endereço aproximado do cliente: <strong>${enderecoGps || "Não identificado pelo mapa"}</strong><br>Mapa do cliente: <strong>${linkOrigemGps}</strong><br>` : ""}<span class="route-detail">Destino: <strong>${destinoEncontrado}</strong></span>${preco.porKm ? `Cálculo: <strong>${km.toFixed(2).replace(".", ",")} km x R$ ${formatarValorKm(preco)} por km</strong><br>` : ""}${preco.noturno ? `<strong>${preco.periodo === "noite" ? "Modo noite ativado." : "Modo madrugada ativado."}</strong><br>` : ""}<br><strong>Podemos dar andamento e chamar um motoboy agora?</strong><br>A chamada expira em 10 minutos se nenhum motoboy aceitar.`;
+          resultadoBox.innerHTML = `<div class="result-title">Destino encontrado</div><div class="route-summary"><div><span>Distância aprox.</span><strong>${km.toFixed(1).replace(".", ",")} km</strong></div><div><span>Valor estimado</span><strong>${formatarValor(preco.valor)}</strong></div></div><span class="route-detail">Cidade da chamada: <strong>${CIDADES_OPERACAO[cidadeChamada].nome}</strong></span>${coletaFora ? `<span class="route-detail">🔁 Coleta em <strong>${cidadeDeForaDoEndereco(origem.texto, enderecoGps, origemTxt).replace(/\b\w/g, (l) => l.toUpperCase())}</strong>: o valor inclui a ida do motoboy de ${CIDADES_OPERACAO[cidadeChamada].nome} até lá e a volta.</span>` : ""}${origemPonto ? `Endereço aproximado do cliente: <strong>${enderecoGps || "Não identificado pelo mapa"}</strong><br>Mapa do cliente: <strong>${linkOrigemGps}</strong><br>` : ""}<span class="route-detail">Destino: <strong>${destinoEncontrado}</strong></span>${preco.porKm ? `Cálculo: <strong>${km.toFixed(2).replace(".", ",")} km x R$ ${formatarValorKm(preco)} por km</strong><br>` : ""}${preco.noturno ? `<strong>${preco.periodo === "noite" ? "Modo noite ativado." : "Modo madrugada ativado."}</strong><br>` : ""}<br><strong>Podemos dar andamento e chamar um motoboy agora?</strong><br>A chamada expira em 10 minutos se nenhum motoboy aceitar.`;
           resultadoBox.className = "result show";
           $("btn-confirmar-corrida").style.display = "flex";
           $("btn-confirmar-corrida").textContent = "Chamar motoboy";

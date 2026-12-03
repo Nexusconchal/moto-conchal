@@ -5,10 +5,11 @@ import vm from 'node:vm';
 import * as served from '../src/served-cities.js';
 
 const backend = fs.readFileSync(new URL('../src/server.js', import.meta.url), 'utf8');
+import { cidadeDeForaDoEndereco } from '../src/pickup-outside.js';
 const normalizeText = value => String(value || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 function load() {
-  const ctx = vm.createContext({ normalizeText, Math, Number, Object, ...served });
+  const ctx = vm.createContext({ normalizeText, Math, Number, Object, ...served, cidadeDeForaDoEndereco });
   const slice = (from, to) => vm.runInContext(backend.slice(backend.indexOf(from), backend.indexOf(to)), ctx);
   slice('const RIDE_CITY_CENTERS', 'function rideCityLabel(');
   slice('function driverRideCities(', 'function rideOperatingCity(');

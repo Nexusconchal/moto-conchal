@@ -35,7 +35,8 @@ export function embarqueGpsMs(ride = {}) {
 
 // Tempo minimo do embarque ate o destino, como se a moto fosse a 70 km/h o caminho todo.
 export function tempoMinimoSegundos(ride = {}) {
-  let km = Number(ride.km);
+  // Coleta fora da cidade: km conta tambem a ida ate a coleta; o tempo e so da coleta ate a entrega.
+  let km = Number(ride.kmViagem) || Number(ride.km);
   if (!(km > 0)) {
     const origem = coordenada(ride.origemLat, ride.origemLon);
     const destino = coordenada(ride.destinoLat, ride.destinoLon);

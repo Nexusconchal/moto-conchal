@@ -1611,9 +1611,13 @@
               ? { valor: String(paradas), rotulo: paradas > 1 ? "paradas" : "parada" }
               : { valor: minutosViagem(c.km), rotulo: "de viagem" },
           ...pontos,
-          observacao: avulsa
-            ? [`📦 Levar: ${c.itemEntrega || "encomenda"}`, c.nomeRecebedor ? `Para: ${c.nomeRecebedor}` : "", c.observacaoEntrega || c.observacao || ""].filter(Boolean).join(" · ")
-            : c.observacao || c.descricao || "",
+          observacao: [
+            // Coleta numa cidade de fora: o valor ja conta a ida do motoboy ate la.
+            c.coletaFora?.cidade ? `🔁 Coleta em ${String(c.coletaFora.cidade).replace(/\b\w/g, (l) => l.toUpperCase())}: o valor já inclui sua ida até lá` : "",
+            avulsa
+              ? [`📦 Levar: ${c.itemEntrega || "encomenda"}`, c.nomeRecebedor ? `Para: ${c.nomeRecebedor}` : "", c.observacaoEntrega || c.observacao || ""].filter(Boolean).join(" · ")
+              : c.observacao || c.descricao || "",
+          ].filter(Boolean).join(" · "),
           expiraEmMs: criadaMs ? criadaMs + tempoLimiteMs(c) : 0,
           duracaoMs: tempoLimiteMs(c),
           textoAceitar: entrega ? "Aceitar entrega" : avulsa ? "Aceitar entrega avulsa" : "Aceitar corrida",

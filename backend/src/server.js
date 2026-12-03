@@ -28,6 +28,7 @@ import { addressSearchVariants, addressFeatureMatches, streetNumber } from './ad
 import { createGeocodeSearch } from './geocode-search.js';
 import { osrmRouteSteps } from './route-steps.js';
 import { provaPorGps, mensagemSemProva, codigoChegada, CODIGO_CHEGADA_TENTATIVAS } from './ride-finish.js';
+import { cidadeDeForaDoEndereco } from './pickup-outside.js';
 
 const searchMapAddress = createGeocodeSearch();
 import { prepareQuickDelivery, quickDeliveryFare, planFare } from './quick-delivery.js';
@@ -1445,6 +1446,13 @@ function textRideCity(value) {
   return '';
 }
 
+// Coleta numa cidade de fora (ex.: Artur Nogueira) para uma cidade atendida (ex.: Conchal): a cidade da
+// entrega, que manda o motoboy buscar e voltar ('' quando nao e o caso). Mesma regra do app do cliente.
+function pickupOutsideDestinationCity(ride = {}) {
+  if (!cidadeDeForaDoEndereco(ride.origemEncontrada, ride.origemDigitada || ride.origem)) return '';
+  return servedCityWithin({ lat: Number(ride.destinoLat), lon: Number(ride.destinoLon) }, RIDE_CITY_LOCAL_KM);
+}
+
 function inferNewRideOperatingCity(ride = {}, requested = '') {
   const originText = normalizeText([
     ride.origem,
@@ -1453,6 +1461,9 @@ function inferNewRideOperatingCity(ride = {}, requested = '') {
   ].filter(Boolean).join(' '));
   const origin = { lat: Number(ride.origemLat), lon: Number(ride.origemLon) };
   if (originText.includes('estiva gerbi') || coordinateDistanceKm(origin, ESTIVA_GERBI_CENTER) <= 8) return 'conchal';
+  // Coleta fora da cidade: os motoboys da cidade da entrega vao buscar (nao os da cidade mais perto da coleta).
+  const pickupOutside = pickupOutsideDestinationCity(ride);
+  if (pickupOutside) return pickupOutside;
   // Municipio do endereco achado no mapa ("..., Conchal - SP"): zona rural de Conchal perto de
   // Eng. Coelho continua com os motoboys de Conchal (antes ia para quem estava mais perto).
   const municipio = normalizeText(ride.origemEncontrada || '').match(/(conchal|aguai|engenheiro coelho|araras)\s*-\s*(sp|sao paulo|sudeste)\b/);
@@ -4989,7 +5000,7 @@ async function releaseDeliveryReservation(deliveryRef, status, extra = {}) {
 
 // Versao do servidor no ar (o painel do dono mostra e avisa quando o Render nao atualizou).
 const SERVER_STARTED_AT = Date.now();
-const SERVER_RELEASE = '2026-12-03-tempo-servidor';
+const SERVER_RELEASE = '2026-12-03-coleta-fora';
 app.get('/api/version', (_req, res) => {
   res.set('cache-control', 'no-store');
   res.json({ ok: true, release: SERVER_RELEASE, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || 'local', iniciadoEmMs: SERVER_STARTED_AT });
@@ -12278,11 +12289,17 @@ app.post('/api/drivers/:cpf/mercadopago/status', authLimiter, async (req, res, n
 // Cria a corrida com as regras do servidor (rota e preco calculados aqui, enderecos conferidos,
 // pedido repetido barrado) e chama os motoboys. Usada pelo app e pelo pedido no WhatsApp.
 async function createRideRecord(ride) {
-  const serverKm = await calculateRouteDistanceKm([
-    { lat: ride.origemLat, lon: ride.origemLon },
-    { lat: ride.destinoLat, lon: ride.destinoLon }
-  ]);
+  const origemPonto = { lat: ride.origemLat, lon: ride.origemLon };
+  const destinoPonto = { lat: ride.destinoLat, lon: ride.destinoLon };
+  // Coleta fora da cidade: o preco conta pelo GPS a ida do motoboy ate a coleta e a volta (entrega -> coleta -> entrega).
+  const pickupOutside = pickupOutsideDestinationCity(ride);
+  const serverKm = await calculateRouteDistanceKm(pickupOutside ? [destinoPonto, origemPonto, destinoPonto] : [origemPonto, destinoPonto]);
   ride.km = serverKm;
+  if (pickupOutside) {
+    ride.coletaFora = { cidade: cidadeDeForaDoEndereco(ride.origemEncontrada, ride.origemDigitada || ride.origem), cidadeEntrega: pickupOutside };
+    // Trecho da coleta ate a entrega (a trava de finalizar mede o tempo so desse trecho).
+    ride.kmViagem = money(coordinateDistanceKm({ lat: Number(ride.origemLat), lon: Number(ride.origemLon) }, { lat: Number(ride.destinoLat), lon: Number(ride.destinoLon) }) * 1.2);
+  }
   if (!isGpsOrigin(ride.origemDigitada || ride.origem)) {
     ensureResolvedPlaceMatches(ride.origemDigitada || ride.origem, ride.origemEncontrada || ride.origem, 'Origem da corrida');
     ensureResolvedAddressIsSpecific(ride.origemDigitada || ride.origem, ride.origemEncontrada || ride.origem, 'Origem da corrida');

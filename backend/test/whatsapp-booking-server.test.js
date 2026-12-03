@@ -27,6 +27,7 @@ function setup({ km = 2.07, geocode, cityForPoint = () => 'conchal' } = {}) {
     validDeviceId: () => '', canonicalRideCity: (v, d) => v || d, validDriverPhoto: () => '',
     timestampMs: (v) => Number(v || 0), customerProfileComplete: (c) => !!c.nome,
     cityForPoint, inferNewRideOperatingCity: (ride, fallback) => fallback || 'conchal',
+    pickupOutsideDestinationCity: () => '', cidadeDeForaDoEndereco: () => '', coordinateDistanceKm: () => 0,
     learnedAddresses: { lookup: async () => null },
     geocodeCapturedAddress: async (query) => { queries.push(query); if (geocode) return geocode(query); throw new Error('nao achei'); },
     searchMapAddress: async () => ({ suggestions: ['Rua das Azaleias', 'Rua das Acacias - Jardim Sao Paulo'] }),
