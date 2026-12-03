@@ -3480,13 +3480,16 @@
       // do IBGE e o app busca primeiro la. Rua igual em duas cidades: vale a cidade lembrada do cliente,
       // senao ele escolhe. Sem resposta do servidor: tenta a lembrada, Conchal, Aguai, Eng. Coelho e Araras.
       async function cidadesComARua(txt) {
+        const controle = new AbortController(), limite = setTimeout(() => controle.abort(), 12000);
         try {
-          const r = await fetch(`${CONFIG.backend}/api/maps/geocode-cities?${new URLSearchParams({ text: txt })}`, { cache: "no-store" });
+          const r = await fetch(`${CONFIG.backend}/api/maps/geocode-cities?${new URLSearchParams({ text: txt })}`, { cache: "no-store", signal: controle.signal });
           if (!r.ok) return null;
           const d = await r.json();
           return Array.isArray(d.cidades) ? d.cidades.filter((c) => CIDADES_OPERACAO[c.cidade]) : null;
         } catch (_) {
           return null;
+        } finally {
+          clearTimeout(limite);
         }
       }
       function erroEscolherCidade(cidades) {
@@ -3495,6 +3498,9 @@
       async function geocodificarOrigem(txt) {
         const explicita = cidadeOperacaoPorTexto(semNomeDeRua(txt));
         if (explicita) return geocodificar(txt, explicita);
+        // Cidade de fora escrita no endereco (ex.: "..., Artur Nogueira - SP"): busca uma vez so, nela.
+        // Antes repetia a mesma busca para cada cidade atendida (calculo lento, podia bater no limite do mapa).
+        if (buscaCidadeExplicitada(txt)) return geocodificar(txt, "conchal");
         let lembrada = "";
         try { lembrada = localStorage.getItem("motojaCidadeCliente") || ""; } catch (_) {}
         if (!CIDADES_OPERACAO[lembrada]) lembrada = "";
