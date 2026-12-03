@@ -2127,6 +2127,7 @@
             ><button id="btn-localizacao" class="btn-secondary" type="button">
               Usar minha localização atual
             </button>
+            <button class="btn-secondary" type="button" data-marcar-mapa="origem">📍 Não achou? Marcar no mapa</button>
           </div>
           <label
             ><span id="lbl-destino">Para onde você vai</span><input
@@ -2135,6 +2136,7 @@
               placeholder="Rua, número, bairro ou ponto conhecido"
               required
           /></label>
+          <button class="btn-secondary" type="button" data-marcar-mapa="destino" style="margin-top:.55rem">📍 Não achou? Marcar no mapa</button>
           <div id="entrega-extra" class="entrega-extra">
             <label
               >O que vai ser enviado<input
@@ -5381,6 +5383,7 @@
       })();
     </script>
     <script src="./customer-availability.js?v=224" defer></script>
+    <script src="./marcar-mapa.js?v=1" defer></script>
     <script src="./ride-call-ui.js?v=2" defer></script>
     <script src="./ride-chat.js?v=236" defer></script>
     <script src="./ride-rating.js?v=234" defer></script>
