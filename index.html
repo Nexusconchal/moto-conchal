@@ -5032,7 +5032,13 @@
               origem,
               enderecoGps || origem.texto || origemTxt,
             ),
-            destino = await geocodificar(destinoTxt, cidadeOperacao);
+            // Coleta em cidade de fora (ex.: Artur Nogueira) e entrega sem cidade escrita: a rua da entrega
+            // e procurada no cadastro das cidades atendidas, e nao na cidade atendida mais perto da coleta
+            // (antes buscava "Rua Liberato Petermann" em Eng. Coelho em vez de Conchal).
+            entregaSemCidade = !cidadeOperacaoPorTexto(semNomeDeRua(destinoTxt)) && !buscaCidadeExplicitada(destinoTxt),
+            destino = cidadeDeForaDoEndereco(origem.texto, enderecoGps, origemTxt) && entregaSemCidade
+              ? await geocodificarOrigem(destinoTxt)
+              : await geocodificar(destinoTxt, cidadeOperacao);
           // Coleta em cidade de fora: vai para os motoboys da cidade da entrega e o preco conta a ida deles ate la.
           const coletaFora = coletaForaDaCidade(origem, origemTxt, destino, enderecoGps),
             cidadeChamada = coletaFora || cidadeOperacao;
