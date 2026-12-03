@@ -3175,6 +3175,9 @@
           "campinas",
           "cosmopolis",
           "estiva gerbi",
+          // Corrida de/para cidades vizinhas (ex.: Conchal -> Holambra).
+          "holambra",
+          "santo antonio de posse",
         ];
       }
       function dicaLocal(v) {
@@ -3300,7 +3303,7 @@
         // Martinho Prado fica a ~9 km de Conchal (o mapa poe a vila em "Mogi Guacu"): nao conta como cidade distante.
         // Palavra inteira ("Clemente" nao e "Leme") e fora do nome da rua (Rua Mogi Mirim fica em Conchal).
         const distante = textos.some((t) => !/martinho\s*prado/.test(textoBusca(t)) &&
-          [...semNomeDeRua(t).matchAll(/\b(?:engenheiro\s+coelho|artur\s+nogueira|arthur\s+nogueira|mogi\s+mirim|mogi\s+guacu|araras|americana|limeira|leme|pirassununga|rio\s+claro|campinas|cosmopolis)\b/g)]
+          [...semNomeDeRua(t).matchAll(/\b(?:engenheiro\s+coelho|artur\s+nogueira|arthur\s+nogueira|mogi\s+mirim|mogi\s+guacu|araras|americana|limeira|leme|pirassununga|rio\s+claro|campinas|cosmopolis|holambra|santo\s+antonio\s+de\s+posse)\b/g)]
             .some(([cidade]) => !origem.includes(cidade)),
         );
         if (distante && Number(km) > 0 && Number(km) < 10)
