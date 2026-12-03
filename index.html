@@ -4298,10 +4298,19 @@
           : "Sem internet. O acompanhamento será atualizado ao reconectar.";
       }
       setInterval(atualizarSinalGpsCliente, 5000);
+      // Contagem segundo a segundo entre as consultas ao servidor.
+      let fimPedidoEm = 0, relogioPedido = null;
+      function contarTempoPedido() {
+        const el = $("tempo-pedido-restante");
+        if (!el) { clearInterval(relogioPedido); relogioPedido = null; return; }
+        el.textContent = tempoPedido(fimPedidoEm - Date.now());
+      }
       function mostrarPedidoAguardando(pedido, restante) {
+        fimPedidoEm = Date.now() + restante;
+        if (!relogioPedido) relogioPedido = setInterval(contarTempoPedido, 1000);
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
-        resultadoBox.innerHTML = `<div style="text-align:left"><strong style="font-size:1.15rem">Chamando motoboys próximos</strong><br><span class="small">Sua corrida já foi enviada. Estamos aguardando alguém aceitar.</span><div style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,154,0,.12);border:1px solid rgba(255,154,0,.35);text-align:center"><div class="small">Tempo restante</div><strong style="font-size:1.8rem">${tempoPedido(restante)}</strong></div><div class="small"><strong>O que acontece agora:</strong><br>1. Os motoboys disponíveis recebem sua corrida.<br>2. Quando alguém aceitar, o nome aparece aqui.<br>3. O pagamento só acontece depois do aceite.</div><div class="actions" style="margin-top:12px"><button id="btn-suporte-espera" class="btn-secondary" type="button">Abrir WhatsApp do suporte</button><button id="btn-cancelar-pedido" class="btn-secondary" type="button">Cancelar pedido</button></div></div>`;
+        resultadoBox.innerHTML = `<div style="text-align:left"><strong style="font-size:1.15rem">Chamando motoboys próximos</strong><br><span class="small">Sua corrida já foi enviada. Estamos aguardando alguém aceitar.</span><div style="margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,154,0,.12);border:1px solid rgba(255,154,0,.35);text-align:center"><div class="small">Tempo restante</div><strong id="tempo-pedido-restante" style="font-size:1.8rem">${tempoPedido(restante)}</strong></div><div class="small"><strong>O que acontece agora:</strong><br>1. Os motoboys disponíveis recebem sua corrida.<br>2. Quando alguém aceitar, o nome aparece aqui.<br>3. O pagamento só acontece depois do aceite.</div><div class="actions" style="margin-top:12px"><button id="btn-suporte-espera" class="btn-secondary" type="button">Abrir WhatsApp do suporte</button><button id="btn-cancelar-pedido" class="btn-secondary" type="button">Cancelar pedido</button></div></div>`;
         resultadoBox.className = "result show";
         $("btn-suporte-espera").onclick = () =>
           abrirWhatsApp(
@@ -4447,8 +4456,11 @@
             mostrarPedidoExpirado(pedido);
             return;
           }
-          const base = Number(d.buscaDesdeMs || d.criadaEmMs || pedido.criadaEmMs || Date.now()),
-            restante = 10 * 60 * 1000 - (Date.now() - base);
+          // Relogio do servidor: celular ou computador com a hora errada mostrava pouco tempo
+          // (ou "expirou") com a chamada ainda tocando para os motoboys.
+          const agora = Number(d.agoraMs) > 0 ? Number(d.agoraMs) : Date.now(),
+            base = Number(d.buscaDesdeMs || d.criadaEmMs || pedido.criadaEmMs || agora),
+            restante = Number(d.expiraEmMs) > 0 ? Number(d.expiraEmMs) - agora : 10 * 60 * 1000 - (agora - base);
           if (restante <= 0) {
             mostrarPedidoExpirado(pedido);
             return;

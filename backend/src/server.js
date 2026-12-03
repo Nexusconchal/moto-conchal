@@ -4989,7 +4989,7 @@ async function releaseDeliveryReservation(deliveryRef, status, extra = {}) {
 
 // Versao do servidor no ar (o painel do dono mostra e avisa quando o Render nao atualizou).
 const SERVER_STARTED_AT = Date.now();
-const SERVER_RELEASE = '2026-11-29-disponivel-semana';
+const SERVER_RELEASE = '2026-12-03-tempo-servidor';
 app.get('/api/version', (_req, res) => {
   res.set('cache-control', 'no-store');
   res.json({ ok: true, release: SERVER_RELEASE, commit: String(process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || 'local', iniciadoEmMs: SERVER_STARTED_AT });
@@ -12449,7 +12449,7 @@ app.get('/api/rides/:rideId/status', async (req, res, next) => {
     const cacheMs = cached && ['pendente', 'aceita', 'retirada'].includes(cached.payload?.status) ? RIDE_STATUS_CACHE_MS : 30000;
     if (!live && cached && (Date.now() - cached.at) < cacheMs) {
       if (!await canReadRideTracking(req, cached.access)) return res.status(403).json({ error: 'acompanhamento_nao_autorizado' });
-      return res.json(withLiveLocation(cached.payload, `corridas/${rideId}`));
+      return res.json({ ...withLiveLocation(cached.payload, `corridas/${rideId}`), agoraMs: Date.now() });
     }
     const doc = live || await db.collection('corridas').doc(rideId).get();
     if (!doc.exists) return res.status(404).json({ error: 'corrida_nao_encontrada' });
@@ -12472,6 +12472,8 @@ app.get('/api/rides/:rideId/status', async (req, res, next) => {
       finalizadaEmMs: timestampMs(ride.finalizadaEm),
       // Procurando motoboy desde: a criacao ou a ultima vez que voltou a procurar.
       buscaDesdeMs: Math.max(timestampMs(ride.criadaEm), timestampMs(ride.reabertaEm)),
+      // Fim da chamada pelo relogio do servidor (o app nao depende do relogio do celular).
+      expiraEmMs: Math.max(timestampMs(ride.criadaEm), timestampMs(ride.reabertaEm)) + RIDE_EXPIRE_MS,
       motoboyChegou: !!ride.motoboyChegouEm,
       motoboyChegouEmMs: rideArrivalMs(ride),
       esperaAteMs: waitCancelState(ride, rideArrivalMs(ride)).liberaEmMs,
@@ -12512,7 +12514,7 @@ app.get('/api/rides/:rideId/status', async (req, res, next) => {
         if (now - v.at > 60000) rideStatusCache.delete(k);
       }
     }
-    res.json(withLiveLocation(payload, `corridas/${rideId}`));
+    res.json({ ...withLiveLocation(payload, `corridas/${rideId}`), agoraMs: Date.now() });
   } catch (error) {
     next(error);
   }
